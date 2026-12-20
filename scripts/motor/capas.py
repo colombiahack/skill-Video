@@ -328,6 +328,62 @@ class Tanque(Objeto):
         componer(frame, spr, cam.M @ self.matriz(cam.ctx, x, y, rot, esc, spr.img), op)
 
 
+# ---------------------------------------------------------------- atleta articulado
+class Atleta(Objeto):
+    """Persona que hace ejercicios: {"tipo":"atleta","ejercicio":"sentadilla","ritmo":0.4,"cambios":[{"en":"…","ejercicio":"…"}]}"""
+
+    def __init__(self, d, ctx, reloj, idx):
+        from .atleta import EJERCICIOS
+        d = dict(d)
+        d.setdefault("movimiento", "ninguno")
+        d.setdefault("entra", "fundido")
+        self.tramos = [(-1e9, d.get("ejercicio", "quieto"), float(d.get("ritmo", EJERCICIOS.get(d.get("ejercicio"), 0.5))))]
+        for c in d.get("cambios", []) or []:
+            ej = c.get("ejercicio", "quieto")
+            self.tramos.append((reloj.t(c.get("en"), 0.0), ej, float(c.get("ritmo", EJERCICIOS.get(ej, 0.5)))))
+        self.tramos.sort(key=lambda x: x[0])
+        for _, ej, _r in self.tramos:
+            if ej not in EJERCICIOS:
+                reloj.avisar(f"AVISO escena {reloj.escena + 1}: ejercicio '{ej}' no existe. Opciones: {', '.join(EJERCICIOS)}")
+        super().__init__(d, ctx, reloj, idx)
+
+    def _preparar(self, ctx):
+        self.aspecto = 700 / 400
+        self.px = int(self.ancho * ctx.W * 1.35)
+        self.px_por_u = self.px / (self.ancho * ctx.W)
+        self._cache = {}
+        return Sprite(self._raster(()))
+
+    def _raster(self, clave):
+        from .atleta import svg_atleta
+        if clave not in self._cache:
+            if len(self._cache) > 400:
+                self._cache.clear()
+            self._cache[clave] = Sprite(rasterizar(svg_atleta(dict(clave), self.d), self.px, int(self.px * self.aspecto)))
+        return self._cache[clave]
+
+    def dibujar(self, frame, t, cam):
+        from .atleta import cuantizar, pose_ejercicio
+        st = self.estado(t)
+        if st is None:
+            return
+        x, y, rot, esc, op = st
+        t0, ej, ritmo = self.tramos[0]
+        for tramo in self.tramos:
+            if t >= tramo[0]:
+                t0, ej, ritmo = tramo
+        base = max(self.t_in, t0) if t0 > -1e8 else self.t_in
+        fase = ((t - base) * ritmo) % 1.0 if t >= base else 0.0
+        spr = self._raster(cuantizar(pose_ejercicio(ej, fase)))
+        if self.sombra is not None:
+            img = self.sombra.img
+            ctx = cam.ctx
+            gy = y + self.ancho * self.aspecto * esc / 2 * ctx.W / ctx.H * 0.93
+            M = cam.M @ traslacion(x * ctx.W, gy * ctx.H) @ escala(esc * 0.8) @ traslacion(-img.shape[1] / 2, -img.shape[0] / 2)
+            componer(frame, self.sombra, M, op * 0.8)
+        componer(frame, spr, cam.M @ self.matriz(cam.ctx, x, y, rot, esc, spr.img), op)
+
+
 # ---------------------------------------------------------------- documento con resaltador
 COLORES_RESALTE = {"amarillo": (255, 232, 61), "rojo": (255, 138, 128), "verde": (140, 230, 150),
                    "azul": (130, 190, 255), "naranja": (255, 183, 77)}
@@ -778,6 +834,8 @@ def crear_elementos(esc, ctx, reloj):
             objetos.append(Tanque(d, ctx, reloj, i))
         elif tipo == "documento":
             objetos.append(Documento(d, ctx, reloj, i))
+        elif tipo == "atleta":
+            objetos.append(Atleta(d, ctx, reloj, i))
         elif tipo in GENERADORES:
             d2 = dict(d)
             d2["svg"] = GENERADORES[tipo](d)

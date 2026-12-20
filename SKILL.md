@@ -7,6 +7,7 @@ description: Crea videos cortos explicativos en español (cómo funciona algo, o
 
 Dos estilos (se pueden mezclar):
 - **Cómo funciona:** objetos en 3D suave sobre fondos con profundidad (ejemplos `dron.json` y `panel_solar.json`).
+- **Rutinas y movimiento:** un `atleta` articulado que hace ejercicios (ejemplo `calistenia.json`).
 - **¿Dónde dice eso?:** explicador de leyes, normas y trámites. Usa libros y una hoja con el artículo literal sobre un escritorio, resaltador sincronizado con la voz, sello con el número de la norma, personajes sencillos y subtítulos con caja (ejemplo `normas.json`).
 
 Estilo base: un objeto protagonista dibujado en 3D suave (degradados, brillos, sombra) sobre un fondo desenfocado. La cámara se acerca a una parte del objeto y "entra" a la escena siguiente sin cortes. Arriba van subtítulos que se encienden palabra por palabra, y las cifras salen en etiquetas oscuras que cuentan ("200 litros").
@@ -40,7 +41,7 @@ Lee `referencias/guion.md`. Crea una carpeta de trabajo con `guion.json` y una s
 
 ## 4. Dibujar los objetos
 
-Antes de dibujar, revisa si alcanza con los objetos integrados (`documento`, `sello`, `libro`, `calendario`, `persona`, `moneda`, `billete`, `tanque`; ver `referencias/guion.md`). Para lo demás, lee `referencias/dibujo.md` y dibuja cada objeto como un SVG propio. Ese archivo explica el estilo, la paleta, las capas y la lista de verificación. Los SVG de `ejemplos/dron/` son la referencia de calidad. Revisa cada dibujo antes de seguir:
+Antes de dibujar, revisa si alcanza con los objetos integrados (`documento`, `sello`, `libro`, `calendario`, `persona`, `atleta`, `moneda`, `billete`, `tanque`; ver `referencias/guion.md`). Para lo demás, lee `referencias/dibujo.md` y dibuja cada objeto como un SVG propio. Ese archivo explica el estilo, la paleta, las capas y la lista de verificación. Los SVG de `ejemplos/dron/` son la referencia de calidad. Revisa cada dibujo antes de seguir:
 
 ```bash
 python scripts/ver_svg.py carpeta/*.svg     # hoja de contacto en carpeta/_svg.png

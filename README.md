@@ -10,6 +10,7 @@ Incluye:
 - **cámara con zoom continuo** que entra de una escena a la siguiente sin cortes,
 - **subtítulos palabra por palabra** arriba, con la palabra actual resaltada,
 - **cifras animadas** en etiquetas ("200 litros"),
+- **atleta articulado** que hace 12 ejercicios (sentadillas, tijeras, marcha, torsión…) para rutinas,
 - **documentos con resaltador** que barre la frase mientras la voz la lee, **sellos**, libros, calendarios y **personajes** configurables (agentes, ciudadanos),
 - partículas (rociado, gotas, chorro, burbujas, humo, chispas, confeti, brillos),
 - subtítulos estilo `brillo` o `caja` (recuadro de selección en la palabra actual), viñeta de luz,
@@ -66,6 +67,7 @@ ejemplos/dron.json        ejemplo: así fumiga un dron (+ ejemplos/dron/*.svg)
 ejemplos/panel_solar.json ejemplo: así funciona un panel solar (+ ejemplos/panel_solar/*.svg)
 ejemplos/normas.json      ejemplo: ¿dónde dice que puedes viajar libre? (Constitución de Colombia, art. 24)
 ejemplos/moneda.json      ejemplo: historia de la moneda en Colombia (línea de tiempo)
+ejemplos/calistenia.json  ejemplo: calentamiento de 4 minutos con atleta articulado
 scripts/crear_video.py    genera el video
 scripts/instalar.py       instala dependencias y voz
 scripts/ver_svg.py        hoja de contacto de SVG

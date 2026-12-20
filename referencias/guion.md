@@ -139,6 +139,18 @@ Entra con `sello` y suena un golpe; trae `rotacion` de −10 por defecto.
 - `chaleco` y `gorra` sirven para agentes, médicos o trabajadores. Varía `piel`, `ropa` y `cabello` para mostrar gente diversa.
 - Un `ancho` de 0.26–0.3 da una persona de cuerpo entero en 9:16. Con `brazo: extendido`, el `ancho` debe crecer ×1.36 para conservar la escala. La mano queda en x ≈ 0.92 del SVG (o 0.08 volteado) y y ≈ 0.37.
 
+**Atleta** (persona articulada que hace ejercicios en bucle):
+```json
+{"id": "atleta", "tipo": "atleta", "ejercicio": "sentadilla", "ritmo": 0.4, "x": 0.5, "y": 0.58, "ancho": 0.52,
+ "ropa": "#e5533d", "pantalon": "#24314f", "piel": "#b97a4a", "cabello": "#1d1611", "tenis": "#f4f4f4",
+ "banda": "#ffd54a", "numero": "7", "pantalon_largo": false, "sombra": true,
+ "cambios": [{"en": "conmigo", "ejercicio": "saludo"}]}
+```
+- `ejercicio`: `cuello`, `hombros`, `circulos_brazos`, `torsion`, `inclinacion`, `marcha`, `sentadilla`, `tijeras`, `estirar`, `tocar_pies`, `trote`, `saludo` o `quieto`.
+- `ritmo`: ciclos por segundo; cada ejercicio trae uno natural. `cambios`: pasa a otro ejercicio desde la palabra `en`.
+- El dibujo mide 400×700, con los pies al 95 % del alto. Con `"ancho": 0.52` en 9:16 ocupa media pantalla. Ponle una colchoneta debajo con `z` menor.
+- Para una rutina: una escena por ejercicio, el mismo atleta con `"entra": "ninguna"`, transición `corte` y una `cifra` con el número y el nombre (`"valor": "3", "unidad": "Círculos de brazos", "contar": false`).
+
 ## Efectos (partículas)
 
 ```json
@@ -190,6 +202,14 @@ Verifica cada norma con una búsqueda en fuentes oficiales: número, fecha y tex
 5. **Pregunta al público.**
 
 Verifica cada fecha con fuentes oficiales. Si las fuentes no coinciden en el año exacto, di "hacia" o "en la década de".
+
+## Estructura: rutina de ejercicios (40–55 s)
+
+1. **Gancho:** cuánto dura y qué se gana ("4 minutos, sin equipo"), con el atleta saludando.
+2. **Un ejercicio por escena** (6–8): número y nombre en una `cifra`, y una indicación corta de técnica en la narración.
+3. **Cierre:** advertencia de salud breve ("si tienes una lesión, consulta antes a un profesional") y una invitación a repetir.
+
+Usa `vineta` 0.4–0.5 sobre fondos claros para que los subtítulos se lean.
 
 ## Estructura que funciona (25–40 s)
 
