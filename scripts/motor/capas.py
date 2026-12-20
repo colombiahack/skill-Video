@@ -712,9 +712,10 @@ class Cifra(Elemento):
         S = self.size
         su = int(S * 0.42)
         pad, gap = S * 0.38, S * 0.22
-        tw = ancho_texto(self.valor, S)
+        tw_final = ancho_texto(self.valor, S) * 1.05  # holgura: los dígitos cambian de ancho al contar
+        tw = ancho_texto(txt, S)
         uw = ancho_texto(self.unidad, su, 700) if self.unidad else 0
-        w = int(pad * 2 + tw + (gap + uw if self.unidad else 0))
+        w = int(pad * 2 + tw_final + (gap + uw if self.unidad else 0))
         h = int(S * 1.3)
         img = caja_redondeada(w, h, S * 0.28)
         a = texto_sprite(txt, S, self.color, 800, sombra=0)
