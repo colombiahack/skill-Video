@@ -13,3 +13,4 @@ Narración, descripción y hashtags de cada video de ejemplo, listos para copiar
 | [Las frutas con más vitamina C](vitamina_c.md) | Comparativo con datos | `ejemplos/vitamina_c.json` |
 | [Guerra con drones en Colombia: las cifras](ataques_drones.md) | Noticia con cifras | `ejemplos/ataques_drones.json` |
 | [Dónde más llueve en Colombia](lluvia_colombia.md) | Dato curioso con estadísticas | `ejemplos/lluvia_colombia.json` |
+| [Solsticio: ¿cómo se ve en Colombia?](solsticio.md) | Explicador de ciencia (astronomía) | `ejemplos/solsticio.json` |

@@ -12,7 +12,7 @@ Dos estilos (se pueden mezclar):
 
 Estilo base: un objeto protagonista dibujado en 3D suave (degradados, brillos, sombra) sobre un fondo desenfocado. La cámara se acerca a una parte del objeto y "entra" a la escena siguiente sin cortes. Arriba van subtítulos que se encienden palabra por palabra, y las cifras salen en etiquetas oscuras que cuentan ("200 litros").
 
-Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay nueve ejemplos completos en `ejemplos/`, una plantilla por estilo en `plantillas/` y sus textos en `textos/`.
+Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay diez ejemplos completos en `ejemplos/`, una plantilla por estilo en `plantillas/` y sus textos en `textos/`.
 
 ## 1. Preparar (solo la primera vez)
 

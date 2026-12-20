@@ -1,0 +1,437 @@
+{
+  "titulo": "Solsticio: *¿cómo se ve en Colombia?*",
+  "formato": "9:16",
+  "fondo": {
+    "tipo": "noche",
+    "color": "#0b1630"
+  },
+  "vineta": 0.35,
+  "voz": "em_alex",
+  "velocidad": 1.07,
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "Este lunes 21 de diciembre, a las 3:50 p. m. (hora de Colombia), llega el solsticio de diciembre: verano en el hemisferio sur e invierno en el norte. Ocurre dos veces al año, en junio y en diciembre, por la inclinación de la Tierra. En Colombia casi no se nota: en Bogotá el día dura unas 12 h 24 min en junio y 11 h 54 min en diciembre. El próximo solsticio: 21 de junio de 2027.",
+  "hashtags": [
+    "Solsticio",
+    "Astronomia",
+    "Colombia",
+    "SabiasQue",
+    "Ciencia"
+  ],
+  "escenas": [
+    {
+      "narracion": "Este lunes {21|veintiuno} de diciembre, a las {3:50 de la tarde|tres y cincuenta de la tarde}, llega el solsticio.",
+      "fondo": "cielo",
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "id": "cal",
+          "tipo": "calendario",
+          "mes": "Diciembre",
+          "valor": "21",
+          "x": 0.5,
+          "y": 0.5,
+          "ancho": 0.56,
+          "entra": "bajar",
+          "sombra": true,
+          "rotacion": -4
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "3:50 p. m.",
+          "unidad": "hora de Colombia",
+          "x": 0.5,
+          "y": 0.75,
+          "en": "tres",
+          "contar": false,
+          "tamano": 0.72
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "cal"
+      }
+    },
+    {
+      "narracion": "Solsticio quiere decir sol quieto: es el día en que el Sol llega a su punto más al norte, o más al sur, del cielo.",
+      "fondo": "cielo",
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "id": "sol",
+          "svg": "solsticio/sol.svg",
+          "x": 0.5,
+          "y": 0.47,
+          "ancho": 0.62,
+          "entra": "crecer",
+          "movimiento": "girar",
+          "velocidad": 0.04
+        },
+        {
+          "tipo": "sello",
+          "texto": "SOL QUIETO",
+          "color": "#e08a00",
+          "x": 0.5,
+          "y": 0.76,
+          "ancho": 0.6,
+          "en": "quieto",
+          "z": 40
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "Pasa dos veces al año: hacia el {21|veintiuno} de junio, y hacia el {21|veintiuno} de diciembre.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#0b1630"
+      },
+      "objetos": [
+        {
+          "tipo": "calendario",
+          "mes": "Junio",
+          "valor": "21",
+          "x": 0.28,
+          "y": 0.52,
+          "ancho": 0.42,
+          "entra": "bajar",
+          "en": "junio",
+          "rotacion": -5,
+          "sombra": true
+        },
+        {
+          "tipo": "calendario",
+          "mes": "Diciembre",
+          "valor": "21",
+          "x": 0.72,
+          "y": 0.56,
+          "ancho": 0.42,
+          "entra": "bajar",
+          "en": "diciembre",
+          "rotacion": 5,
+          "sombra": true
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "2",
+          "unidad": "veces al año",
+          "x": 0.5,
+          "y": 0.78,
+          "en": "dos"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "narracion": "¿Por qué? La Tierra está inclinada unos {23,4|veintitrés coma cuatro} grados, y al girar alrededor del Sol, cada hemisferio recibe más luz en una época del año.",
+      "objetos": [
+        {
+          "svg": "solsticio/sol.svg",
+          "x": 0.02,
+          "y": 0.5,
+          "ancho": 0.6,
+          "movimiento": "girar",
+          "velocidad": 0.04,
+          "entra": "izquierda"
+        },
+        {
+          "id": "tierra",
+          "svg": "solsticio/tierra.svg",
+          "x": 0.62,
+          "y": 0.55,
+          "ancho": 0.62,
+          "rotacion": 23.4,
+          "movimiento": "ninguno",
+          "entra": "crecer"
+        },
+        {
+          "svg": "solsticio/noche.svg",
+          "x": 0.62,
+          "y": 0.55,
+          "ancho": 0.62,
+          "movimiento": "ninguno",
+          "z": 30,
+          "entra": "fundido",
+          "en": 0.4
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "23,4°",
+          "unidad": "de inclinación",
+          "x": 0.62,
+          "y": 0.86,
+          "en": "veintitres",
+          "contar": false
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "narracion": "Por eso en diciembre es verano en el sur, como en Argentina o Chile, e invierno en el norte, como en Estados Unidos o España.",
+      "objetos": [
+        {
+          "svg": "solsticio/sol.svg",
+          "x": 0.02,
+          "y": 0.5,
+          "ancho": 0.6,
+          "movimiento": "girar",
+          "velocidad": 0.04,
+          "entra": "ninguna"
+        },
+        {
+          "id": "tierra",
+          "svg": "solsticio/tierra.svg",
+          "x": 0.62,
+          "y": 0.55,
+          "ancho": 0.62,
+          "rotacion": 23.4,
+          "movimiento": "ninguno",
+          "entra": "ninguna"
+        },
+        {
+          "svg": "solsticio/noche.svg",
+          "x": 0.62,
+          "y": 0.55,
+          "ancho": 0.62,
+          "movimiento": "ninguno",
+          "z": 30,
+          "entra": "ninguna"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "Sur: verano",
+          "x": 0.62,
+          "y": 0.84,
+          "en": "verano",
+          "contar": false,
+          "color": "#ffd54a",
+          "tamano": 0.6
+        },
+        {
+          "valor": "Norte: invierno",
+          "x": 0.62,
+          "y": 0.27,
+          "en": "invierno",
+          "contar": false,
+          "color": "#9cd0ff",
+          "tamano": 0.6
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.6,
+          0.55
+        ]
+      }
+    },
+    {
+      "narracion": "¿Y en Colombia? Casi todo el país está en el hemisferio norte, pero tan cerca del ecuador que no tenemos estaciones.",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.08
+        ],
+        "foco": [
+          0.55,
+          0.55
+        ]
+      },
+      "objetos": [
+        {
+          "id": "tierra",
+          "svg": "solsticio/tierra.svg",
+          "x": 0.62,
+          "y": 0.55,
+          "ancho": 0.62,
+          "rotacion": 23.4,
+          "movimiento": "ninguno",
+          "entra": "ninguna"
+        },
+        {
+          "svg": "solsticio/noche.svg",
+          "x": 0.62,
+          "y": 0.55,
+          "ancho": 0.62,
+          "movimiento": "ninguno",
+          "z": 30,
+          "entra": "ninguna"
+        },
+        {
+          "svg": "solsticio/pin.svg",
+          "x": 0.5,
+          "y": 0.5,
+          "ancho": 0.1,
+          "entra": "bajar",
+          "en": "colombia",
+          "movimiento": "flotar",
+          "z": 40
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "Colombia",
+          "x": 0.36,
+          "y": 0.42,
+          "en": "colombia",
+          "contar": false,
+          "tamano": 0.5
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "En Bogotá, el día de junio dura unas {12 horas y 24 minutos|doce horas y veinticuatro minutos}, y el de diciembre, unas {11 horas y 54|once horas y cincuenta y cuatro}. Solo media hora de diferencia.",
+      "fondo": "cielo",
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "tipo": "calendario",
+          "mes": "Junio",
+          "valor": "21",
+          "x": 0.28,
+          "y": 0.42,
+          "ancho": 0.36,
+          "entra": "pop",
+          "en": "junio",
+          "sombra": true
+        },
+        {
+          "tipo": "calendario",
+          "mes": "Diciembre",
+          "valor": "21",
+          "x": 0.72,
+          "y": 0.42,
+          "ancho": 0.36,
+          "entra": "pop",
+          "en": "diciembre",
+          "sombra": true
+        },
+        {
+          "tipo": "sello",
+          "texto": "30 MIN",
+          "color": "#c0392b",
+          "x": 0.5,
+          "y": 0.8,
+          "ancho": 0.45,
+          "en": "media",
+          "z": 40
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "12 h 24 min",
+          "x": 0.28,
+          "y": 0.62,
+          "en": "doce",
+          "contar": false,
+          "tamano": 0.55
+        },
+        {
+          "valor": "11 h 54 min",
+          "x": 0.72,
+          "y": 0.62,
+          "en": "once",
+          "contar": false,
+          "tamano": 0.55
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "narracion": "Y en Leticia, que está al sur del ecuador, es al revés: su día más largo llega en diciembre.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f6b3a"
+      },
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "svg": "solsticio/pin.svg",
+          "x": 0.5,
+          "y": 0.45,
+          "ancho": 0.24,
+          "entra": "bajar",
+          "en": "leticia",
+          "movimiento": "flotar"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "Leticia",
+          "unidad": "al sur del ecuador",
+          "x": 0.5,
+          "y": 0.64,
+          "en": "leticia",
+          "contar": false
+        },
+        {
+          "valor": "Día más largo",
+          "unidad": "en diciembre",
+          "x": 0.5,
+          "y": 0.76,
+          "en": "largo",
+          "contar": false,
+          "color": "#ffd54a",
+          "tamano": 0.55
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "narracion": "El próximo solsticio será el {21|veintiuno} de junio de {2027|dos mil veintisiete}. ¿Tú lo notas donde vives? Cuéntanos.",
+      "fondo": "cielo",
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "tipo": "calendario",
+          "mes": "Junio 2027",
+          "valor": "21",
+          "x": 0.5,
+          "y": 0.5,
+          "ancho": 0.56,
+          "entra": "bajar",
+          "sombra": true
+        },
+        {
+          "svg": "solsticio/sol.svg",
+          "x": 0.8,
+          "y": 0.3,
+          "ancho": 0.34,
+          "entra": "crecer",
+          "en": "notas",
+          "movimiento": "girar",
+          "velocidad": 0.04,
+          "z": 5
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.3,
+          "ancho": 0.5,
+          "en": "cuentanos"
+        }
+      ]
+    }
+  ]
+}

@@ -73,6 +73,7 @@ El resultado queda en `videos/<titulo>/`: `video.mp4`, `portada_1..3.png`, `subt
 | `ejemplos/ataques_drones.json` | Noticia con cifras (barras verticales) |
 | `ejemplos/vitamina_c.json` | Comparativo con datos (barras horizontales) |
 | `ejemplos/lluvia_colombia.json` | Dato curioso con estadísticas (lluvia, pluviómetros) |
+| `ejemplos/solsticio.json` | Explicador de ciencia (Tierra inclinada, Sol, calendarios) |
 
 ## Estructura
 
