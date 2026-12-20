@@ -1,0 +1,418 @@
+{
+  "titulo": "Guerra con drones en Colombia: *las cifras*",
+  "formato": "9:16",
+  "fondo": {
+    "tipo": "noche",
+    "color": "#1b2a4a"
+  },
+  "vineta": 0.5,
+  "voz": "em_alex",
+  "velocidad": 1.12,
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "Ataques con drones en Colombia: las cifras de 2026. El Ministerio de Defensa registra 358 ataques entre enero y noviembre, con un aumento del 140 % entre agosto y noviembre frente al mismo periodo de 2025. La Silla Vacía cuenta 390 al 19 de noviembre (2 en 2023, 119 en 2024, 277 en 2025). Víctimas desde 2024 según la Fundación Ideas para la Paz, que advierte subregistro. Fuentes: Ministerio de Defensa (vía AFP), La Silla Vacía, Fundación Ideas para la Paz.",
+  "hashtags": [
+    "Colombia",
+    "Drones",
+    "ConflictoArmado",
+    "Seguridad",
+    "Cifras"
+  ],
+  "escenas": [
+    {
+      "narracion": "Los grupos armados lanzaron {358|trescientos cincuenta y ocho} ataques con drones explosivos de enero a noviembre, según el Ministerio de Defensa.",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.05
+        ]
+      },
+      "objetos": [
+        {
+          "id": "dron",
+          "svg": "ataques_drones/dron_generico.svg",
+          "x": 0.5,
+          "y": 0.46,
+          "ancho": 0.82,
+          "movimiento": "flotar",
+          "entra": "bajar",
+          "dur": 1.0
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "358",
+          "unidad": "ataques en 2026",
+          "x": 0.5,
+          "y": 0.72,
+          "en": "trescientos"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "narracion": "Casi uno por día. Y de agosto a noviembre subieron un {140 %|ciento cuarenta por ciento} frente a {2025|dos mil veinticinco}.",
+      "camara": {
+        "zoom": [
+          1.05,
+          1.1
+        ]
+      },
+      "objetos": [
+        {
+          "id": "dron",
+          "svg": "ataques_drones/dron_generico.svg",
+          "x": 0.5,
+          "y": 0.46,
+          "ancho": 0.82,
+          "movimiento": "flotar",
+          "entra": "ninguna"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "+140%",
+          "unidad": "ago–nov",
+          "x": 0.5,
+          "y": 0.72,
+          "en": "ciento",
+          "color": "#ff8a73"
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "En {2023|dos mil veintitrés} hubo {2|dos}. En {2025|dos mil veinticinco}, {277|doscientos setenta y siete}. Este año ya van {390|trescientos noventa}, según La Silla Vacía.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#14213d"
+      },
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "svg": "ataques_drones/barra_2023.svg",
+          "x": 0.17,
+          "y": 0.7966914062499999,
+          "ancho": 0.17,
+          "entra": "subir",
+          "en": "veintitres",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "ataques_drones/barra_2024.svg",
+          "x": 0.39,
+          "y": 0.75166796875,
+          "ancho": 0.17,
+          "entra": "subir",
+          "en": "veintitres+0.9",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "ataques_drones/barra_2025.svg",
+          "x": 0.61,
+          "y": 0.6887148437499999,
+          "ancho": 0.17,
+          "entra": "subir",
+          "en": "veinticinco",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "ataques_drones/barra_2026.svg",
+          "x": 0.8300000000000001,
+          "y": 0.6436914062499999,
+          "ancho": 0.17,
+          "entra": "subir",
+          "en": "trescientos noventa",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "2",
+          "x": 0.17,
+          "y": 0.7383828124999999,
+          "en": "veintitres+0.4",
+          "tamano": 0.62,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "119",
+          "x": 0.39,
+          "y": 0.6483359374999998,
+          "en": "veintitres+1.3",
+          "tamano": 0.62,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "277",
+          "x": 0.61,
+          "y": 0.5224296875,
+          "en": "veinticinco+0.4",
+          "tamano": 0.62,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "390",
+          "x": 0.8300000000000001,
+          "y": 0.4323828124999999,
+          "en": "trescientos noventa+0.4",
+          "tamano": 0.62,
+          "color": "#ff8a73"
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "narracion": "El {48 %|cuarenta y ocho por ciento} se atribuye a las disidencias de Iván Mordisco, y el {42 %|cuarenta y dos por ciento} al ELN.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#14213d"
+      },
+      "vineta": 0.4,
+      "cifras": [
+        {
+          "valor": "48%",
+          "unidad": "disidencias de Mordisco",
+          "x": 0.5,
+          "y": 0.42,
+          "en": "cuarenta y ocho",
+          "tamano": 1.0,
+          "color": "#ff8a73"
+        },
+        {
+          "valor": "42%",
+          "unidad": "ELN",
+          "x": 0.5,
+          "y": 0.62,
+          "en": "cuarenta y dos",
+          "tamano": 1.0,
+          "color": "#ffd54a"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.55
+        ]
+      }
+    },
+    {
+      "narracion": "El Cauca es el más golpeado: {117|ciento diecisiete} ataques. Le siguen Chocó, Norte de Santander y Valle.",
+      "fondo": "escritorio",
+      "vineta": 0.6,
+      "camara": {
+        "zoom": [
+          1.0,
+          1.06
+        ],
+        "foco": [
+          [
+            0.5,
+            0.55
+          ],
+          [
+            0.5,
+            0.6
+          ]
+        ]
+      },
+      "objetos": [
+        {
+          "tipo": "documento",
+          "x": 0.5,
+          "y": 0.57,
+          "ancho": 0.86,
+          "entra": "subir",
+          "dur": 0.6,
+          "encabezado": "Ataques con drones por departamento",
+          "titulo": "2026",
+          "texto": "Cauca: 117\nChocó: 55\nNorte de Santander: 53\nValle del Cauca: 41\n**Estos cuatro suman el 68 % de los ataques.**\nFuente: La Silla Vacía, corte al 19 de noviembre de 2026.",
+          "resaltes": [
+            {
+              "frase": "Cauca: 117",
+              "en": "cauca",
+              "dur": 0.7,
+              "color": "rojo"
+            },
+            {
+              "frase": "Estos cuatro suman el 68 % de los ataques.",
+              "en": "siguen",
+              "dur": 1.2
+            }
+          ]
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "Desde {2024|dos mil veinticuatro}: {25|veinticinco} uniformados y {6|seis} civiles muertos, y más de {450|cuatrocientos cincuenta} heridos, según la Fundación Ideas para la Paz.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#14213d"
+      },
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "tipo": "persona",
+          "chaleco": "#5b6e3a",
+          "gorra": "#3a4a2a",
+          "ropa": "#4a5a3a",
+          "pantalon": "#3a4630",
+          "x": 0.3,
+          "y": 0.72,
+          "ancho": 0.26,
+          "entra": "fundido",
+          "en": "uniformados",
+          "sombra": true,
+          "movimiento": "ninguno",
+          "opacidad": 0.9
+        },
+        {
+          "tipo": "persona",
+          "ropa": "#8a8f99",
+          "pantalon": "#3c4450",
+          "x": 0.7,
+          "y": 0.72,
+          "ancho": 0.26,
+          "entra": "fundido",
+          "en": "civiles",
+          "sombra": true,
+          "movimiento": "ninguno",
+          "opacidad": 0.9
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "25",
+          "unidad": "uniformados muertos",
+          "x": 0.5,
+          "y": 0.37,
+          "en": "veinticinco",
+          "tamano": 0.62
+        },
+        {
+          "valor": "6",
+          "unidad": "civiles muertos",
+          "x": 0.5,
+          "y": 0.46,
+          "en": "seis",
+          "tamano": 0.62
+        },
+        {
+          "valor": "456",
+          "unidad": "heridos",
+          "x": 0.5,
+          "y": 0.27,
+          "en": "cuatrocientos",
+          "tamano": 0.8,
+          "color": "#ff8a73"
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "narracion": "Solo entre el {9|nueve} y el {15|quince} de diciembre, los ataques dejaron {11|once} muertos, entre ellos un menor de {14|catorce} años.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#14213d"
+      },
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "tipo": "calendario",
+          "mes": "Diciembre",
+          "valor": "9–15",
+          "x": 0.5,
+          "y": 0.47,
+          "ancho": 0.56,
+          "entra": "bajar",
+          "sombra": true
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "11",
+          "unidad": "muertos en 7 días",
+          "x": 0.5,
+          "y": 0.74,
+          "en": "once",
+          "color": "#ff8a73"
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "El escudo antidrones anunciado en enero sigue sin equipos, según el propio Ministerio de Defensa.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#14213d"
+      },
+      "vineta": 0.4,
+      "objetos": [
+        {
+          "svg": "ataques_drones/escudo.svg",
+          "x": 0.5,
+          "y": 0.53,
+          "ancho": 0.5,
+          "entra": "crecer",
+          "movimiento": "latir"
+        },
+        {
+          "tipo": "sello",
+          "texto": "SIN EQUIPOS",
+          "color": "#e53935",
+          "x": 0.5,
+          "y": 0.72,
+          "ancho": 0.62,
+          "en": "equipos",
+          "z": 40
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "narracion": "Las cifras varían según la fuente, pero todas coinciden: {2026|dos mil veintiséis} es el año récord. Comparte para que más gente las conozca.",
+      "camara": {
+        "zoom": [
+          1.08,
+          1.0
+        ]
+      },
+      "objetos": [
+        {
+          "id": "dron",
+          "svg": "ataques_drones/dron_generico.svg",
+          "x": 0.5,
+          "y": 0.44,
+          "ancho": 0.82,
+          "movimiento": "flotar",
+          "entra": "ninguna"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "2026",
+          "unidad": "año récord",
+          "x": 0.5,
+          "y": 0.7,
+          "en": "dos mil",
+          "contar": false,
+          "color": "#ff8a73"
+        }
+      ]
+    }
+  ]
+}

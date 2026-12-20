@@ -843,7 +843,7 @@ def crear_elementos(esc, ctx, reloj):
                 d2.setdefault("entra", "sello")
                 d2.setdefault("movimiento", "ninguno")
                 d2.setdefault("rotacion", -10)
-            if tipo in ("libro", "calendario", "billete", "moneda"):
+            if tipo in ("libro", "calendario", "billete", "moneda", "fruta"):
                 d2.setdefault("movimiento", "ninguno")
             objetos.append(Objeto(d2, ctx, reloj, i))
         else:

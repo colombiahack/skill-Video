@@ -219,5 +219,92 @@ def billete(d):
 </svg>'''
 
 
-GENERADORES = {"libro": libro, "sello": sello, "calendario": calendario, "persona": persona, "moneda": moneda,
+# ---------------------------------------------------------------- frutas
+def _corte(cascara, pulpa, centro, semillas, borde="#ffffff", n=0, gajos=None):
+    """Fruta partida por la mitad (vista de frente)."""
+    out = [f'<circle cx="200" cy="200" r="190" fill="{cascara}"/>',
+           f'<circle cx="200" cy="200" r="172" fill="{borde}"/>',
+           f'<circle cx="200" cy="200" r="160" fill="url(#pulpa)"/>']
+    if gajos:
+        import math
+        for i in range(gajos):
+            a = 2 * math.pi * i / gajos
+            out.append(f'<path d="M200,200 L{200 + 160 * math.cos(a):.1f},{200 + 160 * math.sin(a):.1f}" stroke="{borde}" stroke-width="7" opacity="0.9"/>')
+    if centro:
+        out.append(f'<ellipse cx="200" cy="200" rx="46" ry="40" fill="{centro}"/>')
+    if semillas:
+        import math
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            r = 70 + (i % 3) * 14
+            out.append(f'<ellipse cx="{200 + r * math.cos(a):.1f}" cy="{200 + r * math.sin(a):.1f}" rx="6" ry="10" '
+                       f'transform="rotate({math.degrees(a) + 90:.0f} {200 + r * math.cos(a):.1f} {200 + r * math.sin(a):.1f})" fill="{semillas}"/>')
+    out.append('<ellipse cx="140" cy="120" rx="60" ry="30" fill="#ffffff" opacity="0.28" transform="rotate(-35 140 120)"/>')
+    return "".join(out)
+
+
+def fruta(d):
+    f = str(d.get("fruta", "naranja")).lower()
+    defs = ""
+    if f in ("naranja", "mandarina", "limon", "toronja"):
+        cas, pul, cla = {"naranja": ("#f28c1b", "#ffb347", "#ffd27a"), "mandarina": ("#f57c00", "#ffa040", "#ffc77a"),
+                         "limon": ("#5fae2e", "#c6e86a", "#e8f7b0"), "toronja": ("#f2a65a", "#f77b72", "#ffb3a8")}[f]
+        defs = f'<radialGradient id="pulpa"><stop offset="0" stop-color="{cla}"/><stop offset="1" stop-color="{pul}"/></radialGradient>'
+        cuerpo = _corte(cas, pul, None, None, "#fff6e0", gajos=10)
+        vb = "0 0 400 400"
+    elif f == "kiwi":
+        defs = '<radialGradient id="pulpa"><stop offset="0.25" stop-color="#e8f5c8"/><stop offset="0.45" stop-color="#9ccc3c"/><stop offset="1" stop-color="#5e9e1e"/></radialGradient>'
+        cuerpo = _corte("#7a5a32", None, "#f4f8e0", "#1d1a10", "#6a9e2a", n=42)
+        vb = "0 0 400 400"
+    elif f == "guayaba":
+        defs = '<radialGradient id="pulpa"><stop offset="0.3" stop-color="#ff9aa2"/><stop offset="1" stop-color="#f06277"/></radialGradient>'
+        cuerpo = _corte("#a6c84a", None, "#f7b8c0", "#f4e3b5", "#e9f2c2", n=30)
+        vb = "0 0 400 400"
+    elif f == "papaya":
+        defs = '<linearGradient id="pulpa" x1="0" x2="1"><stop offset="0" stop-color="#ffb14a"/><stop offset="1" stop-color="#f27a1a"/></linearGradient>'
+        semillas = "".join(f'<circle cx="{200 + dx}" cy="{190 + dy}" r="9" fill="#1c1a17"/>'
+                           for dx, dy in [(-14, -60), (10, -48), (-6, -30), (14, -14), (-12, 4), (8, 20), (-8, 40), (12, 58), (-2, 76), (0, -78)])
+        cuerpo = (f'<ellipse cx="200" cy="200" rx="150" ry="210" fill="#9cc43a"/><ellipse cx="200" cy="200" rx="134" ry="194" fill="#ffd27a"/>'
+                  f'<ellipse cx="200" cy="200" rx="124" ry="184" fill="url(#pulpa)"/><ellipse cx="200" cy="200" rx="44" ry="110" fill="#e8a25a"/>'
+                  f'{semillas}<ellipse cx="150" cy="110" rx="36" ry="70" fill="#ffffff" opacity="0.22" transform="rotate(-15 150 110)"/>')
+        vb = "40 -20 320 440"
+    elif f == "fresa":
+        defs = '<radialGradient id="pulpa" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff6b6b"/><stop offset="0.6" stop-color="#e53935"/><stop offset="1" stop-color="#a51f1f"/></radialGradient>'
+        semillas = "".join(f'<ellipse cx="{x}" cy="{y}" rx="5" ry="8" fill="#ffe082"/>'
+                           for x, y in [(140, 170), (200, 160), (260, 170), (120, 230), (180, 220), (240, 220), (290, 235), (160, 280), (220, 280), (270, 290), (190, 340), (240, 340), (210, 390)])
+        cuerpo = (f'<path d="M200,420 C110,360 70,250 90,180 C105,130 160,125 200,140 C240,125 295,130 310,180 C330,250 290,360 200,420 Z" fill="url(#pulpa)"/>'
+                  f'{semillas}<path d="M200,145 L150,100 L185,115 L170,70 L205,108 L235,68 L225,115 L262,98 Z" fill="#3a9a3a"/>'
+                  f'<rect x="195" y="40" width="12" height="50" rx="6" fill="#2e7d32"/>'
+                  f'<ellipse cx="140" cy="200" rx="22" ry="44" fill="#ffffff" opacity="0.25" transform="rotate(20 140 200)"/>')
+        vb = "60 20 280 420"
+    elif f == "pina":
+        defs = '<radialGradient id="pulpa" cx="0.35" cy="0.35" r="0.8"><stop offset="0" stop-color="#ffd54a"/><stop offset="0.7" stop-color="#f5a623"/><stop offset="1" stop-color="#c47a12"/></radialGradient>'
+        rombos = "".join(f'<path d="M{x},{y - 22} L{x + 20},{y} L{x},{y + 22} L{x - 20},{y} Z" fill="none" stroke="#a8630c" stroke-width="4" opacity="0.6"/>'
+                         for y in range(250, 520, 40) for x in range(130 + (20 if (y // 40) % 2 else 0), 290, 40))
+        hojas = ""
+        for dx, ty, c in [(-95, 90, "#2e7d32"), (95, 90, "#2e7d32"), (-55, 50, "#388e3c"), (55, 50, "#388e3c"), (-20, 25, "#43a047"), (20, 25, "#43a047"), (0, 15, "#66bb6a")]:
+            tx = 200 + dx
+            hojas += (f'<path d="M{185 + dx * 0.1:.0f},235 Q{185 + dx * 0.55:.0f},{(235 + ty) / 2:.0f} {tx},{ty} '
+                      f'Q{215 + dx * 0.55:.0f},{(235 + ty) / 2:.0f} {215 + dx * 0.1:.0f},235 Z" fill="{c}"/>')
+        cuerpo = f'{hojas}<ellipse cx="200" cy="380" rx="115" ry="165" fill="url(#pulpa)"/>{rombos}'                  f'<ellipse cx="150" cy="320" rx="24" ry="70" fill="#ffffff" opacity="0.2"/>'
+        vb = "60 20 280 540"
+    elif f == "mango":
+        defs = '<linearGradient id="pulpa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd54a"/><stop offset="0.6" stop-color="#ff9f1a"/><stop offset="1" stop-color="#e5533d"/></linearGradient>'
+        cuerpo = ('<path d="M150,90 C280,60 360,180 330,290 C300,390 180,410 120,340 C60,270 60,120 150,90 Z" fill="url(#pulpa)"/>'
+                  '<path d="M160,92 Q170,50 200,40" stroke="#5a3a1a" stroke-width="10" fill="none" stroke-linecap="round"/>'
+                  '<path d="M200,44 Q270,20 300,70 Q240,90 200,44 Z" fill="#3a9a3a"/>'
+                  '<ellipse cx="140" cy="180" rx="26" ry="60" fill="#ffffff" opacity="0.25" transform="rotate(15 140 180)"/>')
+        vb = "50 10 330 420"
+    else:  # fruta genérica redonda
+        c = d.get("color", "#e53935")
+        defs = f'<radialGradient id="pulpa" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="{_mix(c, "#ffffff", 0.35)}"/><stop offset="1" stop-color="{_mix(c, "#000000", 0.3)}"/></radialGradient>'
+        cuerpo = '<circle cx="200" cy="210" r="170" fill="url(#pulpa)"/><ellipse cx="140" cy="140" rx="50" ry="28" fill="#ffffff" opacity="0.3" transform="rotate(-35 140 140)"/>'
+        vb = "0 0 400 400"
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><defs>{defs}</defs>{cuerpo}</svg>'
+
+
+FRUTAS = ("naranja", "mandarina", "limon", "toronja", "kiwi", "guayaba", "papaya", "fresa", "pina", "mango")
+
+
+GENERADORES = {"fruta": fruta, "libro": libro, "sello": sello, "calendario": calendario, "persona": persona, "moneda": moneda,
                "billete": billete}

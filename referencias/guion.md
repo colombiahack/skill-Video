@@ -126,6 +126,10 @@ Entra con `sello` y suena un golpe; trae `rotacion` de −10 por defecto.
 - `metal`: `plata`, `oro`, `cobre` o `niquel`. `centro`: otro metal para el centro, como las bimetálicas.
 - `irregular`: borde recortado a mano, como las macuquinas coloniales.
 
+**Fruta**: `{"tipo": "fruta", "fruta": "guayaba"}`. Frutas disponibles: `naranja`, `mandarina`, `limon`, `toronja`, `kiwi`, `guayaba` (partidas por la mitad), `papaya`, `fresa`, `pina` y `mango`. Cualquier otro nombre da una fruta redonda del `color` que indiques.
+
+**Comparativo de barras**: genera un SVG por barra con largo proporcional al valor (ver `ejemplos/vitamina_c/barra_*.svg` horizontales y `ejemplos/ataques_drones/barra_*.svg` verticales). Cada barra entra con `izquierda` o `subir` y lleva una `cifra` al final con su valor. Usa una sola fuente para todos los valores.
+
 **Billete** (diseño genérico, sin copiar billetes reales): `{"tipo": "billete", "valor": "50.000", "color": "#8e44ad", "texto": "PESOS", "antiguo": false}`
 - `antiguo: true` lo vuelve sepia con marco punteado. Para un abanico, repite billetes con `rotacion` creciente y `en` escalonado.
 

@@ -1,0 +1,545 @@
+{
+  "titulo": "Las frutas con más *vitamina C*",
+  "formato": "9:16",
+  "fondo": {
+    "tipo": "estudio",
+    "color": "#1f6b4a"
+  },
+  "vineta": 0.45,
+  "voz": "ef_dora",
+  "velocidad": 1.08,
+  "musica": "animada",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "¿La naranja es la fruta con más vitamina C? No. Por cada 100 g, según el USDA: guayaba 228 mg, kiwi 93, papaya 61, fresa 59, naranja 53, piña 48 y mango 36. Un adulto necesita 90 mg al día si es hombre y 75 mg si es mujer (NIH). La vitamina C ayuda a formar colágeno, mejora la absorción del hierro de origen vegetal y apoya al sistema inmunitario. ¿Cuál comes más?",
+  "hashtags": [
+    "VitaminaC",
+    "Frutas",
+    "Nutricion",
+    "Guayaba",
+    "AlimentacionSaludable"
+  ],
+  "escenas": [
+    {
+      "narracion": "¿Crees que la naranja es la fruta con más vitamina C? Ni siquiera está en el podio.",
+      "objetos": [
+        {
+          "id": "nar",
+          "tipo": "fruta",
+          "fruta": "naranja",
+          "x": 0.5,
+          "y": 0.52,
+          "ancho": 0.62,
+          "entra": "pop",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "sello",
+          "texto": "MITO",
+          "x": 0.62,
+          "y": 0.7,
+          "ancho": 0.44,
+          "en": "siquiera",
+          "z": 40
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "nar"
+      }
+    },
+    {
+      "narracion": "La vitamina C protege tus células, ayuda a formar colágeno para cicatrizar, y mejora la absorción del hierro de las plantas.",
+      "objetos": [
+        {
+          "svg": "vitamina_c/escudo.svg",
+          "x": 0.5,
+          "y": 0.33,
+          "ancho": 0.26,
+          "entra": "pop",
+          "en": "protege",
+          "movimiento": "latir"
+        },
+        {
+          "svg": "vitamina_c/curita.svg",
+          "x": 0.5,
+          "y": 0.53,
+          "ancho": 0.4,
+          "entra": "pop",
+          "en": "colageno",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "Fe",
+          "metal": "niquel",
+          "x": 0.5,
+          "y": 0.74,
+          "ancho": 0.2,
+          "entra": "pop",
+          "en": "hierro",
+          "movimiento": "flotar"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "Protege",
+          "x": 0.22,
+          "y": 0.33,
+          "en": "protege",
+          "contar": false,
+          "tamano": 0.42
+        },
+        {
+          "valor": "Colágeno",
+          "x": 0.8,
+          "y": 0.53,
+          "en": "colageno",
+          "contar": false,
+          "tamano": 0.42
+        },
+        {
+          "valor": "Hierro",
+          "x": 0.22,
+          "y": 0.74,
+          "en": "hierro",
+          "contar": false,
+          "tamano": 0.42
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "Un adulto necesita {90 mg|noventa miligramos} al día si es hombre, y {75|setenta y cinco} si es mujer.",
+      "objetos": [
+        {
+          "tipo": "persona",
+          "ropa": "#3d7fc4",
+          "pantalon": "#26324a",
+          "x": 0.3,
+          "y": 0.66,
+          "ancho": 0.27,
+          "entra": "subir",
+          "en": "hombre",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "persona",
+          "ropa": "#d0435a",
+          "falda": "#6b4fb3",
+          "pelo_largo": true,
+          "piel": "#d9a27a",
+          "x": 0.7,
+          "y": 0.66,
+          "ancho": 0.27,
+          "entra": "subir",
+          "en": "mujer",
+          "sombra": true,
+          "movimiento": "ninguno"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "90",
+          "unidad": "mg/día",
+          "x": 0.3,
+          "y": 0.33,
+          "en": "noventa",
+          "tamano": 0.7
+        },
+        {
+          "valor": "75",
+          "unidad": "mg/día",
+          "x": 0.7,
+          "y": 0.33,
+          "en": "setenta",
+          "tamano": 0.7
+        }
+      ],
+      "transicion": "fundido",
+      "pausa": 0.7
+    },
+    {
+      "narracion": "Por cada {100 gramos|cien gramos}, según el {USDA|u ese de a}: guayaba, {228|doscientos veintiocho}. Kiwi, {93|noventa y tres}. Papaya, {61|sesenta y uno}. Fresa, {59|cincuenta y nueve}. Naranja, {53|cincuenta y tres}. Piña, {48|cuarenta y ocho}. Y mango, {36|treinta y seis}.",
+      "objetos": [
+        {
+          "tipo": "fruta",
+          "fruta": "guayaba",
+          "x": 0.13,
+          "y": 0.3,
+          "ancho": 0.11,
+          "entra": "pop",
+          "en": "guayaba",
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "vitamina_c/barra_guayaba.svg",
+          "x": 0.56,
+          "y": 0.3,
+          "ancho": 0.62,
+          "entra": "izquierda",
+          "en": "guayaba",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "kiwi",
+          "x": 0.13,
+          "y": 0.385,
+          "ancho": 0.11,
+          "entra": "pop",
+          "en": "kiwi",
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "vitamina_c/barra_kiwi.svg",
+          "x": 0.3794564279551337,
+          "y": 0.385,
+          "ancho": 0.2589128559102674,
+          "entra": "izquierda",
+          "en": "kiwi",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "papaya",
+          "x": 0.13,
+          "y": 0.47,
+          "ancho": 0.11,
+          "entra": "pop",
+          "en": "papaya",
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "vitamina_c/barra_papaya.svg",
+          "x": 0.3366609145815358,
+          "y": 0.47,
+          "ancho": 0.1733218291630716,
+          "entra": "izquierda",
+          "en": "papaya",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "fresa",
+          "x": 0.13,
+          "y": 0.5549999999999999,
+          "ancho": 0.11,
+          "entra": "pop",
+          "en": "fresa",
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "vitamina_c/barra_fresa.svg",
+          "x": 0.33398619499568594,
+          "y": 0.5549999999999999,
+          "ancho": 0.1679723899913719,
+          "entra": "izquierda",
+          "en": "fresa",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "naranja",
+          "x": 0.13,
+          "y": 0.64,
+          "ancho": 0.11,
+          "entra": "pop",
+          "en": "naranja",
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "vitamina_c/barra_naranja.svg",
+          "x": 0.32596203623813635,
+          "y": 0.64,
+          "ancho": 0.15192407247627265,
+          "entra": "izquierda",
+          "en": "naranja",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "pina",
+          "x": 0.13,
+          "y": 0.7250000000000001,
+          "ancho": 0.11,
+          "entra": "pop",
+          "en": "pina",
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "vitamina_c/barra_pina.svg",
+          "x": 0.31927523727351165,
+          "y": 0.7250000000000001,
+          "ancho": 0.13855047454702332,
+          "entra": "izquierda",
+          "en": "pina",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "mango",
+          "x": 0.13,
+          "y": 0.81,
+          "ancho": 0.11,
+          "entra": "pop",
+          "en": "mango",
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "vitamina_c/barra_mango.svg",
+          "x": 0.3032269197584124,
+          "y": 0.81,
+          "ancho": 0.10645383951682487,
+          "entra": "izquierda",
+          "en": "mango",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "228",
+          "unidad": "mg",
+          "x": 0.86,
+          "y": 0.3,
+          "en": "guayaba+0.3",
+          "tamano": 0.5,
+          "color": "#ffd54a"
+        },
+        {
+          "valor": "93",
+          "unidad": "mg",
+          "x": 0.5889128559102673,
+          "y": 0.385,
+          "en": "kiwi+0.3",
+          "tamano": 0.5,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "61",
+          "unidad": "mg",
+          "x": 0.5033218291630716,
+          "y": 0.47,
+          "en": "papaya+0.3",
+          "tamano": 0.5,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "59",
+          "unidad": "mg",
+          "x": 0.4979723899913719,
+          "y": 0.5549999999999999,
+          "en": "fresa+0.3",
+          "tamano": 0.5,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "53",
+          "unidad": "mg",
+          "x": 0.48192407247627267,
+          "y": 0.64,
+          "en": "naranja+0.3",
+          "tamano": 0.5,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "48",
+          "unidad": "mg",
+          "x": 0.4685504745470233,
+          "y": 0.7250000000000001,
+          "en": "pina+0.3",
+          "tamano": 0.5,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "36",
+          "unidad": "mg",
+          "x": 0.43645383951682487,
+          "y": 0.81,
+          "en": "mango+0.3",
+          "tamano": 0.5,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "mg por 100 g",
+          "x": 0.5,
+          "y": 0.88,
+          "en": 0.3,
+          "contar": false,
+          "tamano": 0.4
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.13,
+          0.3
+        ]
+      }
+    },
+    {
+      "narracion": "La guayaba tiene más de cuatro veces la vitamina C de la naranja. Una sola guayaba mediana ya cubre lo que necesitas en el día.",
+      "objetos": [
+        {
+          "id": "gua",
+          "tipo": "fruta",
+          "fruta": "guayaba",
+          "x": 0.5,
+          "y": 0.5,
+          "ancho": 0.66,
+          "entra": "crecer",
+          "movimiento": "flotar"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "objeto": "gua",
+          "ancho": 0.4,
+          "en": "cuatro"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "x4",
+          "unidad": "vs. naranja",
+          "x": 0.5,
+          "y": 0.78,
+          "en": "cuatro",
+          "contar": false,
+          "color": "#ffd54a"
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "Y ojo: el calor y el tiempo la destruyen. Cómela fresca y recién cortada.",
+      "objetos": [
+        {
+          "tipo": "fruta",
+          "fruta": "kiwi",
+          "x": 0.32,
+          "y": 0.5,
+          "ancho": 0.4,
+          "entra": "pop",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "fresa",
+          "x": 0.7,
+          "y": 0.52,
+          "ancho": 0.3,
+          "entra": "pop",
+          "en": "calor",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "sello",
+          "texto": "FRESCA",
+          "color": "#2e9e55",
+          "x": 0.5,
+          "y": 0.76,
+          "ancho": 0.5,
+          "en": "fresca",
+          "z": 40
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "humo",
+          "x": 0.5,
+          "y": 0.42,
+          "ancho": 0.4,
+          "alto": 0.25,
+          "en": "calor",
+          "hasta": "destruyen"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "narracion": "¿Cuál de estas frutas comes más? Cuéntanos en los comentarios.",
+      "objetos": [
+        {
+          "tipo": "fruta",
+          "fruta": "guayaba",
+          "x": 0.2,
+          "y": 0.4,
+          "ancho": 0.22,
+          "entra": "pop",
+          "en": "cual+0.00",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "kiwi",
+          "x": 0.5,
+          "y": 0.4,
+          "ancho": 0.22,
+          "entra": "pop",
+          "en": "cual+0.15",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "papaya",
+          "x": 0.8,
+          "y": 0.4,
+          "ancho": 0.17,
+          "entra": "pop",
+          "en": "cual+0.30",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "fresa",
+          "x": 0.2,
+          "y": 0.6000000000000001,
+          "ancho": 0.22,
+          "entra": "pop",
+          "en": "cual+0.45",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "naranja",
+          "x": 0.5,
+          "y": 0.6000000000000001,
+          "ancho": 0.22,
+          "entra": "pop",
+          "en": "cual+0.60",
+          "movimiento": "flotar"
+        },
+        {
+          "tipo": "fruta",
+          "fruta": "pina",
+          "x": 0.8,
+          "y": 0.66,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "cual+0.75",
+          "movimiento": "flotar"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.3,
+          "ancho": 0.5,
+          "en": "cuentanos"
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ Dos estilos (se pueden mezclar):
 
 Estilo base: un objeto protagonista dibujado en 3D suave (degradados, brillos, sombra) sobre un fondo desenfocado. La cámara se acerca a una parte del objeto y "entra" a la escena siguiente sin cortes. Arriba van subtítulos que se encienden palabra por palabra, y las cifras salen en etiquetas oscuras que cuentan ("200 litros").
 
-Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay seis ejemplos completos en `ejemplos/`, una plantilla por estilo en `plantillas/` y sus textos en `textos/`.
+Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay ocho ejemplos completos en `ejemplos/`, una plantilla por estilo en `plantillas/` y sus textos en `textos/`.
 
 ## 1. Preparar (solo la primera vez)
 
@@ -41,7 +41,7 @@ Parte de la plantilla que corresponda en `plantillas/` (`como_funciona`, `donde_
 
 ## 4. Dibujar los objetos
 
-Antes de dibujar, revisa si alcanza con los objetos integrados (`documento`, `sello`, `libro`, `calendario`, `persona`, `atleta`, `moneda`, `billete`, `tanque`; ver `referencias/guion.md`). Para lo demás, lee `referencias/dibujo.md` y dibuja cada objeto como un SVG propio. Ese archivo explica el estilo, la paleta, las capas y la lista de verificación. Los SVG de `ejemplos/dron/` son la referencia de calidad. Revisa cada dibujo antes de seguir:
+Antes de dibujar, revisa si alcanza con los objetos integrados (`documento`, `sello`, `libro`, `calendario`, `persona`, `atleta`, `fruta`, `moneda`, `billete`, `tanque`; ver `referencias/guion.md`). Para lo demás, lee `referencias/dibujo.md` y dibuja cada objeto como un SVG propio. Ese archivo explica el estilo, la paleta, las capas y la lista de verificación. Los SVG de `ejemplos/dron/` son la referencia de calidad. Revisa cada dibujo antes de seguir:
 
 ```bash
 python scripts/ver_svg.py carpeta/*.svg     # hoja de contacto en carpeta/_svg.png

@@ -70,6 +70,8 @@ El resultado queda en `videos/<titulo>/`: `video.mp4`, `portada_1..3.png`, `subt
 | `ejemplos/salario_minimo.json` | Noticia con cifras |
 | `ejemplos/moneda.json` | Línea de tiempo |
 | `ejemplos/calistenia.json` | Rutina de ejercicios |
+| `ejemplos/ataques_drones.json` | Noticia con cifras (barras verticales) |
+| `ejemplos/vitamina_c.json` | Comparativo con datos (barras horizontales) |
 
 ## Estructura
 
