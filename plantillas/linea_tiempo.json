@@ -1,0 +1,183 @@
+{
+  "_guia": "Historia en hitos. Una escena por fecha, con el año como cifra sin contar. Si las fuentes no coinciden en el año, di 'hacia' o 'en la década de'.",
+  "titulo": "Así cambió *[TEMA]*",
+  "formato": "9:16",
+  "fondo": "escritorio",
+  "vineta": 0.6,
+  "voz": "em_alex",
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "[De X a Y: N años de historia en un minuto.] ¿[Pregunta]?",
+  "hashtags": [
+    "Historia",
+    "Colombia",
+    "[Tema]"
+  ],
+  "escenas": [
+    {
+      "_paso": "Gancho: antes vs. hoy",
+      "narracion": "Antes de [lo de hoy], [cómo era].",
+      "objetos": [
+        {
+          "id": "antes",
+          "tipo": "moneda",
+          "texto": "8 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.33,
+          "y": 0.5,
+          "ancho": 0.4,
+          "entra": "bajar",
+          "sombra": true
+        },
+        {
+          "tipo": "billete",
+          "valor": "[HOY]",
+          "x": 0.66,
+          "y": 0.62,
+          "ancho": 0.5,
+          "rotacion": 8,
+          "entra": "bajar",
+          "en": 0.8
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "antes"
+      }
+    },
+    {
+      "_paso": "Hito 1",
+      "narracion": "En {1800|mil ochocientos}, [lo que pasó].",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#b08a5a"
+      },
+      "vineta": 0.35,
+      "objetos": [
+        {
+          "tipo": "libro",
+          "titulo": "[Objeto de la época]",
+          "pie": "1800",
+          "color": "#7a4a2a",
+          "x": 0.5,
+          "y": 0.62,
+          "ancho": 0.45,
+          "entra": "subir"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "1800",
+          "x": 0.5,
+          "y": 0.27,
+          "en": "mil",
+          "contar": false,
+          "color": "#ffe2a8"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "Hito 2: la causa del cambio",
+      "narracion": "En {1900|mil novecientos}, [la causa del cambio].",
+      "objetos": [
+        {
+          "tipo": "sello",
+          "texto": "[LEY O EVENTO]",
+          "x": 0.5,
+          "y": 0.55,
+          "ancho": 0.7,
+          "en": 0.6
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "1900",
+          "x": 0.5,
+          "y": 0.27,
+          "en": "mil",
+          "contar": false,
+          "color": "#ffe2a8"
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "_paso": "El presente en cascada",
+      "narracion": "Hoy [cómo es], con [elementos actuales].",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f8f5a"
+      },
+      "vineta": 0.3,
+      "objetos": [
+        {
+          "tipo": "moneda",
+          "texto": "50",
+          "metal": "niquel",
+          "x": 0.2,
+          "y": 0.6,
+          "ancho": 0.2,
+          "entra": "pop",
+          "en": "hoy+0.0",
+          "sombra": true
+        },
+        {
+          "tipo": "moneda",
+          "texto": "100",
+          "metal": "plata",
+          "x": 0.4,
+          "y": 0.6,
+          "ancho": 0.2,
+          "entra": "pop",
+          "en": "hoy+0.2",
+          "sombra": true
+        },
+        {
+          "tipo": "moneda",
+          "texto": "200",
+          "metal": "plata",
+          "x": 0.6000000000000001,
+          "y": 0.6,
+          "ancho": 0.2,
+          "entra": "pop",
+          "en": "hoy+0.4",
+          "sombra": true
+        },
+        {
+          "tipo": "moneda",
+          "texto": "500",
+          "metal": "oro",
+          "x": 0.8,
+          "y": 0.6,
+          "ancho": 0.2,
+          "entra": "pop",
+          "en": "hoy+0.6",
+          "sombra": true
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "Pregunta al público",
+      "narracion": "¿[Pregunta al público]?",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f8f5a"
+      },
+      "vineta": 0.3,
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.3,
+          "ancho": 0.5,
+          "en": 0.2
+        }
+      ]
+    }
+  ]
+}

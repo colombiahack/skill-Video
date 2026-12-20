@@ -12,7 +12,7 @@ Dos estilos (se pueden mezclar):
 
 Estilo base: un objeto protagonista dibujado en 3D suave (degradados, brillos, sombra) sobre un fondo desenfocado. La cámara se acerca a una parte del objeto y "entra" a la escena siguiente sin cortes. Arriba van subtítulos que se encienden palabra por palabra, y las cifras salen en etiquetas oscuras que cuentan ("200 litros").
 
-Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay tres ejemplos completos en `ejemplos/`.
+Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay seis ejemplos completos en `ejemplos/`, una plantilla por estilo en `plantillas/` y sus textos en `textos/`.
 
 ## 1. Preparar (solo la primera vez)
 
@@ -32,7 +32,7 @@ Si el tema son leyes, cifras oficiales, precios o hechos actuales, **verifícalo
 
 ## 3. Escribir el guion
 
-Lee `referencias/guion.md`. Crea una carpeta de trabajo con `guion.json` y una subcarpeta para los SVG. Reglas clave:
+Parte de la plantilla que corresponda en `plantillas/` (`como_funciona`, `donde_dice`, `noticia_cifras`, `linea_tiempo`, `rutina`) y del ejemplo terminado del mismo estilo; en `textos/` está la narración de cada ejemplo como referencia de tono. Lee `referencias/guion.md`. Crea una carpeta de trabajo con `guion.json` y una subcarpeta para los SVG. Reglas clave:
 
 - Primera escena: gancho con una cifra o pregunta. Última escena: cierre con pregunta al público.
 - Cada `narracion` lleva 1–2 frases cortas, de tú. Escribe los números como `{200|doscientos}`: lo de la izquierda sale en pantalla y lo de la derecha lo dice la voz.

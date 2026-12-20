@@ -1,0 +1,159 @@
+{
+  "_guia": "Cómo funciona algo. Reemplaza los textos entre [ ]. Cambia el tanque por tus propios SVG (ver referencias/dibujo.md). Flujo: objeto completo -> zoom a la pieza clave -> proceso -> detalle -> cierre.",
+  "titulo": "Así funciona *[TEMA]*",
+  "formato": "9:16",
+  "fondo": "estudio",
+  "voz": "em_alex",
+  "musica": "suave",
+  "descripcion": "[Una o dos frases con el dato más sorprendente y una pregunta al público.]",
+  "hashtags": [
+    "ComoFunciona",
+    "Ciencia",
+    "[Tema]"
+  ],
+  "escenas": [
+    {
+      "_paso": "Gancho: cifra sorprendente",
+      "narracion": "[Dato sorprendente con una cifra como {40|cuarenta} por ciento].",
+      "objetos": [
+        {
+          "id": "pieza",
+          "tipo": "tanque",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.6,
+          "nivel": [
+            0.1,
+            0.5
+          ],
+          "llenar_en": 0.3,
+          "entra": "crecer"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "40%",
+          "unidad": "[unidad]",
+          "x": 0.5,
+          "y": 0.3,
+          "en": "cuarenta"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "pieza"
+      }
+    },
+    {
+      "_paso": "Por dentro: la pieza clave",
+      "narracion": "[Qué pasa adentro, en una frase corta.]",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2c4fa3"
+      },
+      "objetos": [
+        {
+          "id": "pieza",
+          "tipo": "tanque",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.7,
+          "color": "#4f8ef7",
+          "nivel": [
+            0.3,
+            0.7
+          ],
+          "llenar_en": 0.2,
+          "entra": "ninguna"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "burbujas",
+          "x": 0.5,
+          "y": 0.66,
+          "ancho": 0.5,
+          "alto": 0.14
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "El proceso",
+      "narracion": "[El paso que lo hace funcionar.]",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2c4fa3"
+      },
+      "objetos": [
+        {
+          "id": "pieza",
+          "tipo": "tanque",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.7,
+          "color": "#4f8ef7",
+          "nivel": [
+            0.7,
+            0.4
+          ],
+          "llenar_en": 0.3,
+          "entra": "ninguna"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "chorro",
+          "x": 0.5,
+          "y": 0.85,
+          "x2": 0.5,
+          "y2": 1.05,
+          "color": "#4f8ef7",
+          "en": 0.3
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.85
+        ]
+      }
+    },
+    {
+      "_paso": "El detalle",
+      "narracion": "[El resultado visible, con partículas.]",
+      "efectos": [
+        {
+          "tipo": "rociado",
+          "x": 0.5,
+          "y": 0.35,
+          "ancho": 0.6,
+          "alto": 0.5,
+          "densidad": 2
+        },
+        {
+          "tipo": "brillos",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.3,
+          "en": 0.8
+        }
+      ]
+    },
+    {
+      "_paso": "Cierre con pregunta",
+      "narracion": "[Dónde se usa.] ¿[Pregunta al público]?",
+      "fondo": "cielo",
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.35,
+          "ancho": 0.5,
+          "en": 0.4
+        }
+      ]
+    }
+  ]
+}

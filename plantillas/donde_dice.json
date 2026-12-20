@@ -1,0 +1,191 @@
+{
+  "_guia": "Explicador de leyes y normas. Verifica la norma en una fuente oficial y copia el texto literal en 'texto'. Las frases de 'resaltes' deben estar tal cual en el texto.",
+  "titulo": "¿Dónde dice que *[DERECHO]*?",
+  "formato": "9:16",
+  "fondo": "escritorio",
+  "vineta": 0.6,
+  "voz": "em_alex",
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "¿Dónde dice que [duda]? Aquí está el artículo exacto. Compártelo con quien siempre pregunta: ¿y eso dónde está escrito?",
+  "hashtags": [
+    "TusDerechos",
+    "Colombia",
+    "[Norma]"
+  ],
+  "escenas": [
+    {
+      "_paso": "Pregunta gancho + libros",
+      "narracion": "¿Dónde dice que [duda]? Está en [la norma].",
+      "objetos": [
+        {
+          "id": "libro",
+          "tipo": "libro",
+          "titulo": "[Nombre de la norma]",
+          "pie": "[Año]",
+          "color": "#2347a0",
+          "x": 0.33,
+          "y": 0.56,
+          "ancho": 0.42,
+          "rotacion": -5,
+          "entra": "bajar"
+        },
+        {
+          "tipo": "libro",
+          "titulo": "[Otra norma]",
+          "etiqueta": "[Ley 000]",
+          "pie": "[Año]",
+          "color": "#2f7d4a",
+          "x": 0.72,
+          "y": 0.6,
+          "ancho": 0.4,
+          "rotacion": 6,
+          "entra": "bajar",
+          "en": 0.8
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "libro"
+      }
+    },
+    {
+      "_paso": "El artículo literal con resaltador",
+      "narracion": "El artículo {12|doce} dice que [frase clave].",
+      "objetos": [
+        {
+          "tipo": "documento",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.86,
+          "entra": "ninguna",
+          "encabezado": "[Nombre de la norma]",
+          "titulo": "Artículo 12",
+          "subtitulo": "[Título del artículo].",
+          "texto": "[Texto literal del artículo, con la **frase clave** en negrita.]",
+          "resaltes": [
+            {
+              "frase": "frase clave",
+              "en": "dice",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "La letra pequeña + sello",
+      "narracion": "Pero ojo: [condición o excepción].",
+      "objetos": [
+        {
+          "tipo": "documento",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.86,
+          "entra": "ninguna",
+          "encabezado": "[Nombre de la norma]",
+          "titulo": "Artículo 12",
+          "subtitulo": "[Título del artículo].",
+          "texto": "[Texto literal del artículo, con la **frase clave** en negrita.]",
+          "resaltes": [
+            {
+              "frase": "frase clave",
+              "en": 0,
+              "dur": 0.01
+            },
+            {
+              "frase": "Texto literal",
+              "en": "ojo",
+              "color": "rojo"
+            }
+          ]
+        },
+        {
+          "tipo": "sello",
+          "texto": "ART. 12",
+          "x": 0.66,
+          "y": 0.8,
+          "ancho": 0.42,
+          "en": "ojo+0.6",
+          "z": 40
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "_paso": "Caso real con personajes",
+      "narracion": "[Ejemplo de la vida real.]",
+      "fondo": "carretera",
+      "vineta": 0,
+      "objetos": [
+        {
+          "tipo": "persona",
+          "chaleco": "#c6f432",
+          "texto_chaleco": "[ROL]",
+          "gorra": "#1f2f5c",
+          "ropa": "#22345e",
+          "x": 0.3,
+          "y": 0.66,
+          "ancho": 0.3,
+          "entra": "izquierda",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "persona",
+          "brazo": "extendido",
+          "voltear": true,
+          "x": 0.7,
+          "y": 0.66,
+          "ancho": 0.41,
+          "entra": "derecha",
+          "en": 0.5,
+          "sombra": true,
+          "movimiento": "ninguno"
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "_paso": "Cierre para compartir",
+      "narracion": "[Conclusión.] Compártelo con quien siempre pregunta: ¿y eso dónde está escrito?",
+      "fondo": "barrio",
+      "vineta": 0,
+      "objetos": [
+        {
+          "tipo": "persona",
+          "ropa": "#e8843a",
+          "x": 0.25,
+          "y": 0.72,
+          "ancho": 0.26,
+          "entra": "subir",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "persona",
+          "ropa": "#2f9e6e",
+          "falda": "#2c4f9e",
+          "pelo_largo": true,
+          "brazo": "arriba",
+          "x": 0.72,
+          "y": 0.72,
+          "ancho": 0.26,
+          "entra": "subir",
+          "en": 0.6,
+          "sombra": true,
+          "movimiento": "ninguno"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "_guia": "Rutina de ejercicios con el atleta articulado. Ejercicios: cuello, hombros, circulos_brazos, torsion, inclinacion, marcha, sentadilla, tijeras, estirar, tocar_pies, trote, saludo. Incluye siempre la advertencia de salud.",
+  "titulo": "[RUTINA] para *[OBJETIVO]*",
+  "formato": "9:16",
+  "fondo": {
+    "tipo": "interior",
+    "color": "#c9d6e0"
+  },
+  "vineta": 0.5,
+  "voz": "ef_dora",
+  "musica": "animada",
+  "descripcion": "[Rutina de N minutos para ...]. Si tienes una lesión o dolor, consulta antes a un profesional.",
+  "hashtags": [
+    "Ejercicio",
+    "Calistenia",
+    "[Objetivo]"
+  ],
+  "escenas": [
+    {
+      "_paso": "Gancho: duración y beneficio",
+      "narracion": "[N] minutos para [beneficio], sin equipo.",
+      "objetos": [
+        {
+          "id": "atleta",
+          "tipo": "atleta",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.52,
+          "ropa": "#e5533d",
+          "pantalon": "#24314f",
+          "banda": "#ffd54a",
+          "sombra": true,
+          "z": 20,
+          "ejercicio": "saludo",
+          "entra": "subir",
+          "cambios": [
+            {
+              "en": "sin",
+              "ejercicio": "estirar"
+            }
+          ]
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "Ejercicio 1",
+      "narracion": "Uno: cuello. [Indicación corta de técnica].",
+      "objetos": [
+        {
+          "id": "atleta",
+          "tipo": "atleta",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.52,
+          "ropa": "#e5533d",
+          "pantalon": "#24314f",
+          "banda": "#ffd54a",
+          "sombra": true,
+          "z": 20,
+          "ejercicio": "cuello",
+          "entra": "ninguna"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "1",
+          "unidad": "Cuello",
+          "x": 0.5,
+          "y": 0.27,
+          "en": 0.05,
+          "contar": false,
+          "color": "#ffd54a"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "Ejercicio 2",
+      "narracion": "Dos: círculos de brazos. [Indicación].",
+      "objetos": [
+        {
+          "id": "atleta",
+          "tipo": "atleta",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.52,
+          "ropa": "#e5533d",
+          "pantalon": "#24314f",
+          "banda": "#ffd54a",
+          "sombra": true,
+          "z": 20,
+          "ejercicio": "circulos_brazos",
+          "entra": "ninguna"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "2",
+          "unidad": "Círculos de brazos",
+          "x": 0.5,
+          "y": 0.27,
+          "en": 0.05,
+          "contar": false,
+          "color": "#ffd54a"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "Ejercicio 3",
+      "narracion": "Tres: sentadillas. [Indicación].",
+      "objetos": [
+        {
+          "id": "atleta",
+          "tipo": "atleta",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.52,
+          "ropa": "#e5533d",
+          "pantalon": "#24314f",
+          "banda": "#ffd54a",
+          "sombra": true,
+          "z": 20,
+          "ejercicio": "sentadilla",
+          "entra": "ninguna"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "3",
+          "unidad": "Sentadillas",
+          "x": 0.5,
+          "y": 0.27,
+          "en": 0.05,
+          "contar": false,
+          "color": "#ffd54a"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "Ejercicio 4",
+      "narracion": "Cuatro: saltos de tijera. [Indicación].",
+      "objetos": [
+        {
+          "id": "atleta",
+          "tipo": "atleta",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.52,
+          "ropa": "#e5533d",
+          "pantalon": "#24314f",
+          "banda": "#ffd54a",
+          "sombra": true,
+          "z": 20,
+          "ejercicio": "tijeras",
+          "entra": "ninguna"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "4",
+          "unidad": "Saltos de tijera",
+          "x": 0.5,
+          "y": 0.27,
+          "en": 0.05,
+          "contar": false,
+          "color": "#ffd54a"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "_paso": "Cierre con advertencia",
+      "narracion": "¡Listo! Si tienes una lesión o dolor, consulta antes a un profesional. ¿Lo haces conmigo mañana?",
+      "objetos": [
+        {
+          "id": "atleta",
+          "tipo": "atleta",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.52,
+          "ropa": "#e5533d",
+          "pantalon": "#24314f",
+          "banda": "#ffd54a",
+          "sombra": true,
+          "z": 20,
+          "ejercicio": "estirar",
+          "entra": "ninguna",
+          "cambios": [
+            {
+              "en": "conmigo",
+              "ejercicio": "saludo"
+            }
+          ]
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.3,
+          "ancho": 0.5,
+          "en": "listo"
+        }
+      ]
+    }
+  ]
+}

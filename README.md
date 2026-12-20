@@ -57,6 +57,20 @@ python scripts/ver_svg.py ejemplos/dron/*.svg                     # revisar dibu
 
 El resultado queda en `videos/<titulo>/`: `video.mp4`, `portada_1..3.png`, `subtitulos.srt`.
 
+## Plantillas y textos
+
+- **`plantillas/`**: un modelo listo por tipo de video (cómo funciona, ¿dónde dice eso?, noticia con cifras, línea de tiempo, rutina). Copia uno, cambia lo que está entre `[ ]` y genera el video. Ver `plantillas/README.md`.
+- **`textos/`**: narración, descripción y hashtags de cada video de ejemplo, listos para copiar.
+
+| Ejemplo | Estilo |
+|---|---|
+| `ejemplos/dron.json` | Cómo funciona |
+| `ejemplos/panel_solar.json` | Cómo funciona |
+| `ejemplos/normas.json` | ¿Dónde dice eso? |
+| `ejemplos/salario_minimo.json` | Noticia con cifras |
+| `ejemplos/moneda.json` | Línea de tiempo |
+| `ejemplos/calistenia.json` | Rutina de ejercicios |
+
 ## Estructura
 
 ```
@@ -68,6 +82,9 @@ ejemplos/panel_solar.json ejemplo: así funciona un panel solar (+ ejemplos/pane
 ejemplos/normas.json      ejemplo: ¿dónde dice que puedes viajar libre? (Constitución de Colombia, art. 24)
 ejemplos/moneda.json      ejemplo: historia de la moneda en Colombia (línea de tiempo)
 ejemplos/calistenia.json  ejemplo: calentamiento de 4 minutos con atleta articulado
+ejemplos/salario_minimo.json ejemplo: salario mínimo 2027 en Colombia (noticia con cifras)
+plantillas/               un modelo por tipo de video
+textos/                   narración, descripción y hashtags de cada ejemplo
 scripts/crear_video.py    genera el video
 scripts/instalar.py       instala dependencias y voz
 scripts/ver_svg.py        hoja de contacto de SVG

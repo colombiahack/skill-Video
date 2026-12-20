@@ -1,0 +1,312 @@
+{
+  "titulo": "Salario mínimo *2027*: así quedó",
+  "formato": "9:16",
+  "fondo": "escritorio",
+  "vineta": 0.6,
+  "voz": "em_alex",
+  "velocidad": 1.08,
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "¿Cuánto quedó el salario mínimo en Colombia para 2027? Sube 10,1 % y queda en $1.927.746. Con el auxilio de transporte ($294.254) suma $2.222.000 al mes, antes de descuentos. Rige desde el 1 de enero. ¿Te alcanza? Cuéntanos en los comentarios.",
+  "hashtags": [
+    "SalarioMinimo",
+    "SalarioMinimo2027",
+    "Colombia",
+    "AuxilioDeTransporte"
+  ],
+  "escenas": [
+    {
+      "narracion": "¿Cuánto quedó el salario mínimo en Colombia para {2027|dos mil veintisiete}?",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.06
+        ]
+      },
+      "objetos": [
+        {
+          "id": "cal",
+          "tipo": "calendario",
+          "mes": "Enero",
+          "valor": "2027",
+          "x": 0.5,
+          "y": 0.54,
+          "ancho": 0.6,
+          "rotacion": -4,
+          "entra": "bajar",
+          "dur": 0.7,
+          "sombra": true
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "objeto": "cal",
+          "ancho": 0.36,
+          "en": "salario"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "cal"
+      }
+    },
+    {
+      "narracion": "Quedó en {$1.927.746|un millón novecientos veintisiete mil setecientos cuarenta y seis pesos} al mes.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f8f5a"
+      },
+      "vineta": 0.3,
+      "objetos": [
+        {
+          "id": "billetes",
+          "svg": "salario_minimo/billetes.svg",
+          "x": 0.5,
+          "y": 0.47,
+          "ancho": 0.78,
+          "entra": "pop",
+          "dur": 0.6
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "objeto": "billetes",
+          "ancho": 0.4,
+          "en": "millon"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "$1.927.746",
+          "unidad": "al mes",
+          "x": 0.5,
+          "y": 0.73,
+          "en": "millon",
+          "tamano": 0.9
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "narracion": "Es un {10,1 %|diez coma uno por ciento} más que en {2026|dos mil veintiséis}, cuando era de {$1.750.905|un millón setecientos cincuenta mil novecientos cinco}.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f8f5a"
+      },
+      "vineta": 0.3,
+      "objetos": [
+        {
+          "svg": "salario_minimo/flecha.svg",
+          "x": 0.5,
+          "y": 0.5,
+          "ancho": 0.14,
+          "entra": "bajar",
+          "en": "diez",
+          "movimiento": "latir",
+          "rotacion": 180
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "$1.750.905",
+          "unidad": "2026",
+          "x": 0.5,
+          "y": 0.68,
+          "en": "millon",
+          "tamano": 0.75,
+          "color": "#ffd0c4"
+        },
+        {
+          "valor": "+10,1%",
+          "unidad": "",
+          "x": 0.5,
+          "y": 0.34,
+          "en": "diez",
+          "tamano": 1.1,
+          "color": "#7ee39f"
+        }
+      ],
+      "transicion": {
+        "tipo": "barrido"
+      }
+    },
+    {
+      "narracion": "Y el auxilio de transporte sube a {$294.254|doscientos noventa y cuatro mil doscientos cincuenta y cuatro pesos}.",
+      "fondo": "ciudad",
+      "objetos": [
+        {
+          "id": "bus",
+          "svg": "salario_minimo/bus.svg",
+          "x": 0.5,
+          "y": 0.7,
+          "ancho": 0.9,
+          "entra": "derecha",
+          "dur": 1.0,
+          "movimiento": "vibrar",
+          "sombra": true
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "humo",
+          "objeto": "bus",
+          "dx": 0.45,
+          "dy": 0.04,
+          "ancho": 0.06,
+          "alto": 0.12,
+          "densidad": 0.6
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "$294.254",
+          "unidad": "auxilio",
+          "x": 0.5,
+          "y": 0.4,
+          "en": "doscientos",
+          "tamano": 0.95
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.4
+        ]
+      }
+    },
+    {
+      "narracion": "Sumando el auxilio, el ingreso llega a {$2.222.000|dos millones doscientos veintidós mil pesos} al mes, antes de descuentos.",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.08
+        ],
+        "foco": [
+          [
+            0.5,
+            0.55
+          ],
+          [
+            0.5,
+            0.6
+          ]
+        ]
+      },
+      "objetos": [
+        {
+          "id": "hoja",
+          "tipo": "documento",
+          "x": 0.5,
+          "y": 0.57,
+          "ancho": 0.86,
+          "entra": "subir",
+          "dur": 0.6,
+          "encabezado": "Desprendible de pago · Enero 2027",
+          "titulo": "Salario mínimo",
+          "texto": "Salario básico: $1.927.746\nAuxilio de transporte: $294.254\n**Total: $2.222.000**\nAntes de descuentos de salud y pensión.",
+          "resaltes": [
+            {
+              "frase": "Total: $2.222.000",
+              "en": "dos millones",
+              "dur": 0.9
+            }
+          ]
+        },
+        {
+          "tipo": "sello",
+          "texto": "+10,1 %",
+          "color": "#2e9e55",
+          "x": 0.68,
+          "y": 0.8,
+          "ancho": 0.4,
+          "en": "al mes",
+          "z": 40
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "narracion": "Lo acordaron el Gobierno, los empresarios y la mayoría de las centrales sindicales, y rige desde el primero de enero. ¿Te alcanza? Cuéntanos en los comentarios.",
+      "fondo": "escenario",
+      "vineta": 0.3,
+      "camara": {
+        "zoom": [
+          1.05,
+          1.0
+        ]
+      },
+      "objetos": [
+        {
+          "tipo": "persona",
+          "ropa": "#2b2f36",
+          "pantalon": "#1f232a",
+          "x": 0.2,
+          "y": 0.68,
+          "ancho": 0.26,
+          "entra": "subir",
+          "en": "gobierno",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "persona",
+          "ropa": "#6b7a8f",
+          "pantalon": "#2a3242",
+          "piel": "#e0b48c",
+          "x": 0.5,
+          "y": 0.68,
+          "ancho": 0.26,
+          "entra": "subir",
+          "en": "empresarios",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "persona",
+          "ropa": "#d0435a",
+          "pantalon": "#26324a",
+          "piel": "#8d5a36",
+          "brazo": "arriba",
+          "x": 0.8,
+          "y": 0.68,
+          "ancho": 0.26,
+          "entra": "subir",
+          "en": "centrales",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "calendario",
+          "mes": "Enero",
+          "valor": "1",
+          "x": 0.5,
+          "y": 0.33,
+          "ancho": 0.32,
+          "entra": "pop",
+          "en": "primero",
+          "movimiento": "flotar"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.3,
+          "ancho": 0.45,
+          "en": "alcanza"
+        }
+      ]
+    }
+  ]
+}

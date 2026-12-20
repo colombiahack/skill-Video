@@ -1,0 +1,171 @@
+{
+  "_guia": "Noticia con cifras (salario, precios, tarifas, impuestos). Verifica cada número con al menos dos fuentes y di si es un acuerdo o una norma ya publicada.",
+  "titulo": "[TEMA] *[AÑO]*: así quedó",
+  "formato": "9:16",
+  "fondo": "escritorio",
+  "vineta": 0.6,
+  "voz": "em_alex",
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "[Pregunta + cifra principal + dato secundario + desde cuándo rige.] ¿Te alcanza? Cuéntanos en los comentarios.",
+  "hashtags": [
+    "Colombia",
+    "[Tema]",
+    "[Tema][Año]"
+  ],
+  "escenas": [
+    {
+      "_paso": "Pregunta + calendario",
+      "narracion": "¿Cuánto quedó [el tema] para {2027|dos mil veintisiete}?",
+      "objetos": [
+        {
+          "id": "cal",
+          "tipo": "calendario",
+          "mes": "Enero",
+          "valor": "2027",
+          "x": 0.5,
+          "y": 0.54,
+          "ancho": 0.6,
+          "rotacion": -4,
+          "entra": "bajar",
+          "sombra": true
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "cal"
+      }
+    },
+    {
+      "_paso": "La cifra principal",
+      "narracion": "Quedó en {$1.000.000|un millón de pesos} al mes.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f8f5a"
+      },
+      "vineta": 0.3,
+      "objetos": [
+        {
+          "tipo": "billete",
+          "valor": "[VALOR]",
+          "x": 0.5,
+          "y": 0.47,
+          "ancho": 0.72,
+          "rotacion": -6,
+          "entra": "pop"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "$1.000.000",
+          "unidad": "al mes",
+          "x": 0.5,
+          "y": 0.73,
+          "en": "millon",
+          "tamano": 0.9
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "_paso": "Comparación con el año anterior",
+      "narracion": "Es un {10 %|diez por ciento} más que el año pasado.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f8f5a"
+      },
+      "vineta": 0.3,
+      "cifras": [
+        {
+          "valor": "+10%",
+          "x": 0.5,
+          "y": 0.38,
+          "en": "diez",
+          "tamano": 1.1,
+          "color": "#7ee39f"
+        },
+        {
+          "valor": "$909.091",
+          "unidad": "antes",
+          "x": 0.5,
+          "y": 0.66,
+          "en": 0.2,
+          "tamano": 0.75,
+          "color": "#ffd0c4"
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "_paso": "Resumen en documento",
+      "narracion": "En total, [resumen con la cifra final].",
+      "objetos": [
+        {
+          "tipo": "documento",
+          "x": 0.5,
+          "y": 0.57,
+          "ancho": 0.86,
+          "entra": "subir",
+          "encabezado": "[Encabezado]",
+          "titulo": "[Título]",
+          "texto": "[Concepto 1]: $000\n[Concepto 2]: $000\n**Total: $000**",
+          "resaltes": [
+            {
+              "frase": "Total: $000",
+              "en": "total",
+              "dur": 0.9
+            }
+          ]
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "_paso": "Quién lo decidió + pregunta",
+      "narracion": "[Quién lo decidió y desde cuándo rige.] ¿Te alcanza? Cuéntanos en los comentarios.",
+      "fondo": "escenario",
+      "vineta": 0.3,
+      "objetos": [
+        {
+          "tipo": "persona",
+          "ropa": "#2b2f36",
+          "x": 0.25,
+          "y": 0.68,
+          "ancho": 0.26,
+          "entra": "subir",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "persona",
+          "ropa": "#d0435a",
+          "brazo": "arriba",
+          "x": 0.75,
+          "y": 0.68,
+          "ancho": 0.26,
+          "entra": "subir",
+          "en": 0.6,
+          "sombra": true,
+          "movimiento": "ninguno"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.3,
+          "ancho": 0.45,
+          "en": "alcanza"
+        }
+      ]
+    }
+  ]
+}
