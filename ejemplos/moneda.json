@@ -1,0 +1,629 @@
+{
+  "titulo": "Así cambió la *moneda* en Colombia",
+  "formato": "9:16",
+  "fondo": "escritorio",
+  "vineta": 0.6,
+  "voz": "em_alex",
+  "velocidad": 1.06,
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "De los reales de plata al peso colombiano: 400 años de historia en un minuto. La primera Casa de Moneda, el peso de 1837, el paso al sistema decimal, la inflación del siglo XIX, el Banco de la República y los billetes y monedas de hoy. ¿Cuál es el billete que más usas?",
+  "hashtags": [
+    "Colombia",
+    "PesoColombiano",
+    "Historia",
+    "BancoDeLaRepublica",
+    "Monedas"
+  ],
+  "escenas": [
+    {
+      "narracion": "Antes del peso que usas hoy, en Colombia se pagaba con reales de plata y escudos de oro.",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.06
+        ]
+      },
+      "objetos": [
+        {
+          "id": "real",
+          "tipo": "moneda",
+          "texto": "8 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.33,
+          "y": 0.5,
+          "ancho": 0.4,
+          "rotacion": -8,
+          "entra": "bajar",
+          "en": 0.15,
+          "sombra": true
+        },
+        {
+          "id": "escudo",
+          "tipo": "moneda",
+          "texto": "2 E",
+          "metal": "oro",
+          "irregular": true,
+          "x": 0.68,
+          "y": 0.6,
+          "ancho": 0.36,
+          "rotacion": 10,
+          "entra": "bajar",
+          "en": "plata",
+          "sombra": true
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "objeto": "escudo",
+          "ancho": 0.22,
+          "en": "oro"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "real"
+      }
+    },
+    {
+      "narracion": "Hacia {1620|mil seiscientos veinte}, se fundó en Santa Fe la primera Casa de Moneda del Nuevo Reino de Granada.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#b08a5a"
+      },
+      "vineta": 0.35,
+      "objetos": [
+        {
+          "svg": "moneda/casa_moneda.svg",
+          "x": 0.5,
+          "y": 0.63,
+          "ancho": 0.92,
+          "entra": "subir",
+          "dur": 0.8,
+          "movimiento": "ninguno",
+          "sombra": true
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "1620",
+          "unidad": "",
+          "x": 0.5,
+          "y": 0.33,
+          "en": "mil",
+          "contar": false,
+          "color": "#ffe2a8"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.72
+        ]
+      }
+    },
+    {
+      "narracion": "En {1837|mil ochocientos treinta y siete} llegó el peso, que valía ocho reales.",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "objetos": [
+        {
+          "id": "peso",
+          "tipo": "moneda",
+          "texto": "1",
+          "subtexto": "PESO",
+          "metal": "plata",
+          "x": 0.5,
+          "y": 0.47,
+          "ancho": 0.5,
+          "movimiento": "flotar",
+          "entra": "pop",
+          "en": "llego"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.17,
+          "y": 0.76,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "ocho+0.00",
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.39,
+          "y": 0.76,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "ocho+0.12",
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.61,
+          "y": 0.76,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "ocho+0.24",
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.8300000000000001,
+          "y": 0.76,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "ocho+0.36",
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.17,
+          "y": 0.86,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "ocho+0.48",
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.39,
+          "y": 0.86,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "ocho+0.60",
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.61,
+          "y": 0.86,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "ocho+0.72",
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1 R",
+          "metal": "plata",
+          "irregular": true,
+          "x": 0.8300000000000001,
+          "y": 0.86,
+          "ancho": 0.15,
+          "entra": "pop",
+          "en": "ocho+0.84",
+          "movimiento": "ninguno"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "1837",
+          "unidad": "",
+          "x": 0.5,
+          "y": 0.25,
+          "en": "mil",
+          "contar": false,
+          "color": "#ffe2a8"
+        }
+      ],
+      "transicion": "corte",
+      "pausa": 1.0
+    },
+    {
+      "narracion": "En {1847|mil ochocientos cuarenta y siete} se volvió decimal: diez reales por peso, y luego, cien centavos.",
+      "camara": {
+        "zoom": [
+          1.04,
+          1.08
+        ]
+      },
+      "objetos": [
+        {
+          "id": "peso",
+          "tipo": "moneda",
+          "texto": "1",
+          "subtexto": "PESO",
+          "metal": "plata",
+          "x": 0.5,
+          "y": 0.47,
+          "ancho": 0.5,
+          "movimiento": "flotar",
+          "entra": "ninguna"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "1847",
+          "unidad": "",
+          "x": 0.5,
+          "y": 0.25,
+          "en": "mil",
+          "contar": false,
+          "color": "#ffe2a8"
+        },
+        {
+          "valor": "10",
+          "unidad": "reales",
+          "x": 0.5,
+          "y": 0.73,
+          "en": "diez"
+        },
+        {
+          "valor": "100",
+          "unidad": "centavos",
+          "x": 0.5,
+          "y": 0.85,
+          "en": "cien",
+          "color": "#7ee39f"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "peso"
+      }
+    },
+    {
+      "narracion": "A finales del siglo {XIX|diecinueve} se imprimieron tantos billetes, que cien pesos de papel llegaron a valer un peso de metal.",
+      "objetos": [
+        {
+          "tipo": "billete",
+          "valor": "50",
+          "antiguo": true,
+          "texto": "PESOS",
+          "color": "#b8936a",
+          "x": 0.32,
+          "y": 0.42,
+          "ancho": 0.54,
+          "rotacion": -14,
+          "entra": "bajar",
+          "en": "imprimieron+0.00",
+          "dur": 0.6,
+          "movimiento": "ninguno",
+          "z": 10
+        },
+        {
+          "tipo": "billete",
+          "valor": "100",
+          "antiguo": true,
+          "texto": "PESOS",
+          "color": "#c9a46a",
+          "x": 0.62,
+          "y": 0.4,
+          "ancho": 0.54,
+          "rotacion": 10,
+          "entra": "bajar",
+          "en": "imprimieron+0.22",
+          "dur": 0.6,
+          "movimiento": "ninguno",
+          "z": 11
+        },
+        {
+          "tipo": "billete",
+          "valor": "50",
+          "antiguo": true,
+          "texto": "PESOS",
+          "color": "#b8936a",
+          "x": 0.45,
+          "y": 0.55,
+          "ancho": 0.54,
+          "rotacion": 4,
+          "entra": "bajar",
+          "en": "imprimieron+0.44",
+          "dur": 0.6,
+          "movimiento": "ninguno",
+          "z": 12
+        },
+        {
+          "tipo": "billete",
+          "valor": "100",
+          "antiguo": true,
+          "texto": "PESOS",
+          "color": "#c9a46a",
+          "x": 0.3,
+          "y": 0.66,
+          "ancho": 0.54,
+          "rotacion": -8,
+          "entra": "bajar",
+          "en": "imprimieron+0.66",
+          "dur": 0.6,
+          "movimiento": "ninguno",
+          "z": 13
+        },
+        {
+          "tipo": "billete",
+          "valor": "50",
+          "antiguo": true,
+          "texto": "PESOS",
+          "color": "#b8936a",
+          "x": 0.64,
+          "y": 0.63,
+          "ancho": 0.54,
+          "rotacion": 14,
+          "entra": "bajar",
+          "en": "imprimieron+0.88",
+          "dur": 0.6,
+          "movimiento": "ninguno",
+          "z": 14
+        },
+        {
+          "tipo": "billete",
+          "valor": "100",
+          "antiguo": true,
+          "texto": "PESOS",
+          "color": "#c9a46a",
+          "x": 0.48,
+          "y": 0.74,
+          "ancho": 0.54,
+          "rotacion": -3,
+          "entra": "bajar",
+          "en": "imprimieron+1.10",
+          "dur": 0.6,
+          "movimiento": "ninguno",
+          "z": 15
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "100 = 1",
+          "unidad": "",
+          "x": 0.5,
+          "y": 0.87,
+          "en": "valer",
+          "color": "#ff7a5c"
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "En {1923|mil novecientos veintitrés} nació el Banco de la República, el único que puede emitir la moneda del país.",
+      "fondo": "ciudad",
+      "vineta": 0,
+      "objetos": [
+        {
+          "id": "banco",
+          "svg": "moneda/banco.svg",
+          "x": 0.5,
+          "y": 0.64,
+          "ancho": 0.88,
+          "entra": "subir",
+          "dur": 0.8,
+          "movimiento": "ninguno",
+          "sombra": true
+        },
+        {
+          "tipo": "sello",
+          "texto": "LEY 25 DE 1923",
+          "color": "#c0392b",
+          "x": 0.5,
+          "y": 0.34,
+          "ancho": 0.74,
+          "en": "unico",
+          "z": 40
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.62
+        ]
+      }
+    },
+    {
+      "narracion": "Hoy usamos el peso colombiano, código {COP|ce, o, pe}. Sus monedas actuales circulan desde {2012|dos mil doce}.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f8f5a"
+      },
+      "vineta": 0.3,
+      "objetos": [
+        {
+          "tipo": "moneda",
+          "texto": "50",
+          "metal": "niquel",
+          "x": 0.16,
+          "y": 0.6,
+          "ancho": 0.18,
+          "entra": "pop",
+          "en": "monedas+0.0",
+          "movimiento": "flotar",
+          "sombra": true
+        },
+        {
+          "tipo": "moneda",
+          "texto": "100",
+          "metal": "niquel",
+          "x": 0.33,
+          "y": 0.6599999999999999,
+          "ancho": 0.192,
+          "entra": "pop",
+          "en": "monedas+0.2",
+          "movimiento": "flotar",
+          "sombra": true
+        },
+        {
+          "tipo": "moneda",
+          "texto": "200",
+          "metal": "plata",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.204,
+          "entra": "pop",
+          "en": "monedas+0.4",
+          "movimiento": "flotar",
+          "sombra": true
+        },
+        {
+          "tipo": "moneda",
+          "texto": "500",
+          "metal": "oro",
+          "x": 0.67,
+          "y": 0.6599999999999999,
+          "ancho": 0.216,
+          "entra": "pop",
+          "en": "monedas+0.6",
+          "movimiento": "flotar",
+          "sombra": true
+        },
+        {
+          "tipo": "moneda",
+          "texto": "1000",
+          "metal": "oro",
+          "x": 0.8400000000000001,
+          "y": 0.6,
+          "ancho": 0.22799999999999998,
+          "entra": "pop",
+          "en": "monedas+0.8",
+          "movimiento": "flotar",
+          "sombra": true,
+          "centro": "plata"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "COP",
+          "unidad": "",
+          "x": 0.5,
+          "y": 0.33,
+          "en": "codigo",
+          "contar": false
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "Y sus billetes, desde {2016|dos mil dieciséis}, van de dos mil a cien mil pesos. ¿Cuál es el que más usas?",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f8f5a"
+      },
+      "vineta": 0.3,
+      "camara": {
+        "zoom": [
+          1.0,
+          1.06
+        ]
+      },
+      "objetos": [
+        {
+          "tipo": "billete",
+          "valor": "2.000",
+          "color": "#2a9d8f",
+          "x": 0.4125,
+          "y": 0.56,
+          "ancho": 0.72,
+          "rotacion": -22.0,
+          "entra": "pop",
+          "en": "billetes+0.00",
+          "movimiento": "ninguno",
+          "z": 10
+        },
+        {
+          "tipo": "billete",
+          "valor": "5.000",
+          "color": "#b5651d",
+          "x": 0.4475,
+          "y": 0.548,
+          "ancho": 0.72,
+          "rotacion": -13.2,
+          "entra": "pop",
+          "en": "billetes+0.18",
+          "movimiento": "ninguno",
+          "z": 11
+        },
+        {
+          "tipo": "billete",
+          "valor": "10.000",
+          "color": "#c0392b",
+          "x": 0.4825,
+          "y": 0.536,
+          "ancho": 0.72,
+          "rotacion": -4.399999999999999,
+          "entra": "pop",
+          "en": "billetes+0.36",
+          "movimiento": "ninguno",
+          "z": 12
+        },
+        {
+          "tipo": "billete",
+          "valor": "20.000",
+          "color": "#e67e22",
+          "x": 0.5175,
+          "y": 0.536,
+          "ancho": 0.72,
+          "rotacion": 4.400000000000002,
+          "entra": "pop",
+          "en": "billetes+0.54",
+          "movimiento": "ninguno",
+          "z": 13
+        },
+        {
+          "tipo": "billete",
+          "valor": "50.000",
+          "color": "#8e44ad",
+          "x": 0.5525,
+          "y": 0.548,
+          "ancho": 0.72,
+          "rotacion": 13.200000000000003,
+          "entra": "pop",
+          "en": "billetes+0.72",
+          "movimiento": "ninguno",
+          "z": 14
+        },
+        {
+          "tipo": "billete",
+          "valor": "100.000",
+          "color": "#2e8b57",
+          "x": 0.5875,
+          "y": 0.56,
+          "ancho": 0.72,
+          "rotacion": 22.0,
+          "entra": "pop",
+          "en": "billetes+0.90",
+          "movimiento": "ninguno",
+          "z": 15
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.3,
+          "ancho": 0.5,
+          "en": "usas"
+        }
+      ]
+    }
+  ]
+}

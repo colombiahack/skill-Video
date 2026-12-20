@@ -40,7 +40,7 @@ Lee `referencias/guion.md`. Crea una carpeta de trabajo con `guion.json` y una s
 
 ## 4. Dibujar los objetos
 
-Antes de dibujar, revisa si alcanza con los objetos integrados (`documento`, `sello`, `libro`, `calendario`, `persona`, `tanque`; ver `referencias/guion.md`). Para lo demás, lee `referencias/dibujo.md` y dibuja cada objeto como un SVG propio. Ese archivo explica el estilo, la paleta, las capas y la lista de verificación. Los SVG de `ejemplos/dron/` son la referencia de calidad. Revisa cada dibujo antes de seguir:
+Antes de dibujar, revisa si alcanza con los objetos integrados (`documento`, `sello`, `libro`, `calendario`, `persona`, `moneda`, `billete`, `tanque`; ver `referencias/guion.md`). Para lo demás, lee `referencias/dibujo.md` y dibuja cada objeto como un SVG propio. Ese archivo explica el estilo, la paleta, las capas y la lista de verificación. Los SVG de `ejemplos/dron/` son la referencia de calidad. Revisa cada dibujo antes de seguir:
 
 ```bash
 python scripts/ver_svg.py carpeta/*.svg     # hoja de contacto en carpeta/_svg.png

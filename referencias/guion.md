@@ -76,7 +76,7 @@ Zonas en 9:16: los subtítulos ocupan y 0,10–0,20; el centro útil va de y 0,2
 |---|---|
 | `svg` | Archivo `.svg` o código `<svg …>` en línea |
 | `id` | Nombre para que efectos y transiciones lo sigan |
-| `en` | Cuándo aparece: una palabra de la narración (`"tractor"`, `"cada hoja"`, `"agua#2"` = segunda vez) o segundos (`1.2`) |
+| `en` | Cuándo aparece: una palabra de la narración (`"tractor"`, `"cada hoja"`, `"agua#2"` = segunda vez), una palabra con retraso (`"monedas+0.4"`, para entradas en cascada) o segundos (`1.2`) |
 | `entra` | `pop`, `bajar`, `subir`, `izquierda`, `derecha`, `fundido`, `crecer`, `ninguna` (ya estaba: continuidad tras un `corte`) |
 | `dur` | Duración de la entrada (0.55 s) |
 | `movimiento` | Movimiento continuo: `flotar`, `vibrar` (motor), `balancear`, `girar`, `latir`, `ninguno` |
@@ -121,6 +121,13 @@ Entra con `sello` y suena un golpe; trae `rotacion` de −10 por defecto.
 ```
 
 **Calendario**: `{"tipo": "calendario", "mes": "Octubre", "valor": "2025", "color": "#e53935"}`
+
+**Moneda**: `{"tipo": "moneda", "texto": "8 R", "subtexto": "", "metal": "plata", "irregular": true}`
+- `metal`: `plata`, `oro`, `cobre` o `niquel`. `centro`: otro metal para el centro, como las bimetálicas.
+- `irregular`: borde recortado a mano, como las macuquinas coloniales.
+
+**Billete** (diseño genérico, sin copiar billetes reales): `{"tipo": "billete", "valor": "50.000", "color": "#8e44ad", "texto": "PESOS", "antiguo": false}`
+- `antiguo: true` lo vuelve sepia con marco punteado. Para un abanico, repite billetes con `rotacion` creciente y `en` escalonado.
 
 **Persona** (personaje sencillo tipo muñeco):
 ```json
@@ -173,6 +180,16 @@ El estilo de "¿dónde dice eso?", con `fondo: escritorio`, `vineta: 0.6` y `sub
 6. **Cierre para compartir:** "Compártelo con quien siempre pregunta…". Escribe también `descripcion` y `hashtags`.
 
 Verifica cada norma con una búsqueda en fuentes oficiales: número, fecha y texto exacto. Si la norma es de otro país, nómbralo.
+
+## Estructura: línea de tiempo histórica (40–55 s)
+
+1. **Gancho:** el objeto del pasado contra el de hoy.
+2. **Una escena por hito,** con el año como `cifra` (`"contar": false`) arriba y el objeto de la época. Usa `corte` entre hitos de la misma toma y `zoom` o `barrido` al cambiar de época.
+3. **La causa del cambio** (crisis, ley, invento), con un `sello` o un `documento`.
+4. **El presente,** con objetos en cascada (`"en": "palabra+0.2"`).
+5. **Pregunta al público.**
+
+Verifica cada fecha con fuentes oficiales. Si las fuentes no coinciden en el año exacto, di "hacia" o "en la década de".
 
 ## Estructura que funciona (25–40 s)
 

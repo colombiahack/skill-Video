@@ -149,4 +149,75 @@ def persona(d):
 </svg>'''
 
 
-GENERADORES = {"libro": libro, "sello": sello, "calendario": calendario, "persona": persona}
+# ---------------------------------------------------------------- moneda
+METALES = {"plata": ("#f4f6f8", "#b9c2ca", "#6e7a84"), "oro": ("#fff1a8", "#e8b923", "#9a6c0c"),
+           "cobre": ("#f6c3a0", "#c8743f", "#7a3d17"), "niquel": ("#eef1f3", "#aab3ba", "#5f6870")}
+
+
+def moneda(d):
+    import math
+    import random
+    metal = d.get("metal", "plata")
+    l, b, s = METALES.get(metal, METALES["plata"])
+    texto = str(d.get("texto", "$"))
+    sub = str(d.get("subtexto", ""))
+    if d.get("irregular"):  # macuquina: borde recortado a mano
+        rng = random.Random(len(texto) * 7 + 3)
+        pts = []
+        for i in range(14):
+            a = 2 * math.pi * i / 14
+            r = 140 * rng.uniform(0.86, 1.0)
+            pts.append(f"{150 + r * math.cos(a):.0f},{150 + r * math.sin(a):.0f}")
+        borde = f'<polygon points="{" ".join(pts)}" fill="url(#m)" stroke="{s}" stroke-width="6" stroke-linejoin="round"/>'
+        aro = '<path d="M150,70 V230 M70,150 H230" stroke="{s}" stroke-width="10" opacity="0.5"/>'.replace("{s}", s)
+    else:
+        borde = f'<circle cx="150" cy="150" r="140" fill="url(#m)" stroke="{s}" stroke-width="6"/>'
+        aro = f'<circle cx="150" cy="150" r="114" fill="none" stroke="{s}" stroke-width="4" stroke-dasharray="2 9" opacity="0.8"/>'
+    centro = ""
+    if metal == "bimetal" or d.get("centro"):
+        cl, cb, cs = METALES.get(d.get("centro", "plata"), METALES["plata"])
+        centro = (f'<defs><radialGradient id="c" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="{cl}"/>'
+                  f'<stop offset="0.6" stop-color="{cb}"/><stop offset="1" stop-color="{cs}"/></radialGradient></defs>'
+                  f'<circle cx="150" cy="150" r="92" fill="url(#c)" stroke="{cs}" stroke-width="4"/>')
+    fs = 110 if len(texto) <= 2 else 84 if len(texto) <= 3 else 64 if len(texto) <= 4 else 52
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs><radialGradient id="m" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="{l}"/><stop offset="0.55" stop-color="{b}"/>
+<stop offset="1" stop-color="{s}"/></radialGradient></defs>
+{borde}{aro}{centro}
+<text x="150" y="{165 + fs * 0.3 - (18 if sub else 0):.0f}" text-anchor="middle" font-size="{fs}" font-weight="800" font-family="Montserrat" fill="{s}" opacity="0.92">{_e(texto)}</text>
+{f'<text x="150" y="222" text-anchor="middle" font-size="28" font-weight="800" font-family="Montserrat" fill="{s}" opacity="0.85">{_e(sub)}</text>' if sub else ''}
+<ellipse cx="108" cy="92" rx="46" ry="24" fill="#ffffff" opacity="0.35" transform="rotate(-30 108 92)"/>
+</svg>'''
+
+
+# ---------------------------------------------------------------- billete (diseño genérico, no copia billetes reales)
+def billete(d):
+    valor = str(d.get("valor", "1.000"))
+    antiguo = bool(d.get("antiguo"))
+    c = d.get("color", "#c9a46a" if antiguo else "#3f9a63")
+    texto = str(d.get("texto", "PESOS"))
+    claro, osc = _mix(c, "#ffffff", 0.55 if antiguo else 0.45), _mix(c, "#000000", 0.35)
+    ondas = "".join(f'<path d="M30,{60 + i * 18} Q150,{40 + i * 18} 300,{60 + i * 18} T570,{60 + i * 18}" stroke="{osc}" '
+                    f'stroke-width="1.5" fill="none" opacity="0.25"/>' for i in range(10))
+    fs = 64 if len(valor) <= 5 else 54 if len(valor) <= 7 else 46
+    marco = (f'<rect x="22" y="22" width="556" height="246" rx="10" fill="none" stroke="{osc}" stroke-width="4"/>'
+             f'<rect x="32" y="32" width="536" height="226" rx="6" fill="none" stroke="{osc}" stroke-width="1.5" '
+             f'stroke-dasharray="{"6 4" if antiguo else "0"}"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{claro}"/><stop offset="0.6" stop-color="{c}"/>
+<stop offset="1" stop-color="{_mix(c, "#000000", 0.15)}"/></linearGradient>
+<radialGradient id="r" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<rect x="10" y="10" width="580" height="270" rx="16" fill="url(#g)"/>
+{ondas}{marco}
+<circle cx="150" cy="150" r="78" fill="url(#r)" stroke="{osc}" stroke-width="3" opacity="0.9"/>
+<circle cx="150" cy="128" r="28" fill="{osc}" opacity="0.55"/>
+<path d="M100,200 Q150,150 200,200 Z" fill="{osc}" opacity="0.55"/>
+<text x="555" y="{85 if not antiguo else 95}" text-anchor="end" font-size="{fs}" font-weight="800" font-family="Montserrat" fill="{osc}">{_e(valor)}</text>
+<text x="555" y="235" text-anchor="end" font-size="34" font-weight="800" font-family="Montserrat" fill="{osc}" opacity="0.85">{_e(texto)}</text>
+<rect x="250" y="180" width="140" height="10" rx="5" fill="{osc}" opacity="0.35"/>
+<rect x="18" y="16" width="560" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
+</svg>'''
+
+
+GENERADORES = {"libro": libro, "sello": sello, "calendario": calendario, "persona": persona, "moneda": moneda,
+               "billete": billete}

@@ -65,6 +65,7 @@ referencias/dibujo.md     cómo dibujar objetos en 3D suave
 ejemplos/dron.json        ejemplo: así fumiga un dron (+ ejemplos/dron/*.svg)
 ejemplos/panel_solar.json ejemplo: así funciona un panel solar (+ ejemplos/panel_solar/*.svg)
 ejemplos/normas.json      ejemplo: ¿dónde dice que puedes viajar libre? (Constitución de Colombia, art. 24)
+ejemplos/moneda.json      ejemplo: historia de la moneda en Colombia (línea de tiempo)
 scripts/crear_video.py    genera el video
 scripts/instalar.py       instala dependencias y voz
 scripts/ver_svg.py        hoja de contacto de SVG

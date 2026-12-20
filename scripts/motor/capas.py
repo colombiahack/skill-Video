@@ -48,6 +48,9 @@ class Reloj:
             return defecto
         if isinstance(en, (int, float)):
             return float(en)
+        m = re.match(r"^(.*?)\s*\+\s*([\d.]+)$", str(en))
+        if m and m.group(1):  # "palabra+0.3": medio segundo... después de la palabra
+            return self.t(m.group(1), defecto) + float(m.group(2))
         clave, n = str(en), 1
         if "#" in clave:
             clave, k = clave.rsplit("#", 1)
@@ -782,7 +785,7 @@ def crear_elementos(esc, ctx, reloj):
                 d2.setdefault("entra", "sello")
                 d2.setdefault("movimiento", "ninguno")
                 d2.setdefault("rotacion", -10)
-            if tipo in ("libro", "calendario"):
+            if tipo in ("libro", "calendario", "billete", "moneda"):
                 d2.setdefault("movimiento", "ninguno")
             objetos.append(Objeto(d2, ctx, reloj, i))
         else:
