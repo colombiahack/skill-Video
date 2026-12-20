@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 760">
+  <defs>
+    <linearGradient id="tq" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1b1f23"/>
+      <stop offset="0.35" stop-color="#4b535b"/>
+      <stop offset="1" stop-color="#15181b"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5d666e"/>
+      <stop offset="0.3" stop-color="#e3e8ec"/>
+      <stop offset="0.55" stop-color="#9aa4ac"/>
+      <stop offset="1" stop-color="#4a5258"/>
+    </linearGradient>
+    <linearGradient id="cabeza" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7ced4"/>
+      <stop offset="1" stop-color="#6a737a"/>
+    </linearGradient>
+  </defs>
+  <!-- fondo del tanque -->
+  <rect x="120" y="0" width="260" height="250" rx="30" fill="url(#tq)"/>
+  <rect x="140" y="10" width="220" height="10" rx="5" fill="#7c858d" opacity="0.6"/>
+  <!-- tubo -->
+  <rect x="226" y="245" width="48" height="260" fill="url(#metal)"/>
+  <!-- cuerpo de la boquilla -->
+  <rect x="180" y="490" width="140" height="80" rx="16" fill="url(#metal)"/>
+  <!-- disco giratorio -->
+  <ellipse cx="250" cy="625" rx="200" ry="44" fill="url(#cabeza)" stroke="#3d4449" stroke-width="6"/>
+  <ellipse cx="250" cy="612" rx="200" ry="44" fill="url(#metal)" stroke="#3d4449" stroke-width="6"/>
+  <g stroke="#3d4449" stroke-width="6" stroke-linecap="round">
+    <path d="M110,584 L106,640 M165,572 L163,650 M220,568 L220,655 M280,568 L280,655 M335,572 L337,650 M390,584 L394,640"/>
+  </g>
+  <rect x="205" y="568" width="90" height="24" rx="8" fill="#5d666e"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 420">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e7a35"/>
+      <stop offset="0.35" stop-color="#46c062"/>
+      <stop offset="0.6" stop-color="#2fa04a"/>
+      <stop offset="1" stop-color="#145a26"/>
+    </linearGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2f33"/>
+      <stop offset="0.4" stop-color="#5b646c"/>
+      <stop offset="1" stop-color="#1c2023"/>
+    </linearGradient>
+  </defs>
+  <rect x="75" y="10" width="70" height="55" rx="10" fill="url(#t)"/>
+  <path d="M85,62 L135,62 L140,95 Q200,110 205,160 L205,385 Q205,412 178,412 L42,412 Q15,412 15,385 L15,160 Q20,110 80,95 Z" fill="url(#b)"/>
+  <rect x="35" y="150" width="14" height="220" rx="7" fill="#ffffff" opacity="0.35"/>
+  <rect x="50" y="185" width="120" height="160" rx="12" fill="#f7f7f2"/>
+  <text x="110" y="232" text-anchor="middle" font-size="27" font-weight="800" font-family="Montserrat" fill="#1e7a35">ABONO</text>
+  <rect x="68" y="252" width="84" height="8" rx="4" fill="#9aa3a9"/>
+  <rect x="68" y="270" width="64" height="8" rx="4" fill="#9aa3a9"/>
+  <rect x="68" y="288" width="76" height="8" rx="4" fill="#9aa3a9"/>
+</svg>

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+videos/
+shorts/
+_svg.png
+.DS_Store

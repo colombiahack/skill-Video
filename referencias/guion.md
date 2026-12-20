@@ -1,0 +1,129 @@
+# Formato del guion
+
+Un guion es un JSON con opciones generales y una lista de `escenas`. Las rutas de los SVG son relativas a la carpeta del guion. El ejemplo completo está en `ejemplos/dron.json`.
+
+```json
+{
+  "titulo": "Así *fumiga* un dron",
+  "formato": "9:16",
+  "fondo": "campo",
+  "primer_plano": "cultivo",
+  "voz": "es_MX-claude-high",
+  "velocidad": 1.05,
+  "musica": "suave",
+  "subtitulos": {"y": 0.15, "tamano": 1.0},
+  "escenas": [ ... ]
+}
+```
+
+| Campo | Valores | Por defecto |
+|---|---|---|
+| `titulo` | Texto de portadas y nombre de la carpeta. `*palabra*` sale en amarillo. | — |
+| `formato` | `9:16`, `4:5`, `1:1`, `16:9` | `9:16` |
+| `fondo` | `campo`, `cielo`, `estudio`, `ciudad`, `oceano`, `noche`, `interior`, o un objeto (ver abajo) | `estudio` |
+| `primer_plano` | Follaje delante de los objetos, con paralaje: `cultivo`, `pasto`, `hojas`, o `null` | ninguno |
+| `voz` | `es_MX-claude-high`, `es_AR-daniela-high`, `es_MX-ald-medium`, `es_ES-davefx-medium`, `es_ES-sharvard-medium` | `es_MX-claude-high` |
+| `velocidad` | 0.6 a 1.6 | 1.05 |
+| `musica` | `suave`, `animada`, `electronica`, `false` | `suave` |
+| `subtitulos` | `false` para quitarlos, o `{"y": 0.15, "tamano": 1.0}` | arriba |
+
+**Fondo como objeto:** `{"tipo": "estudio", "color": "#5fb36a", "desenfoque": 1.0}`. `color` tiñe `estudio`, `cielo`, `oceano`, `noche`, `interior` y `ciudad`. `desenfoque` va de 0 a 2. Para un fondo propio usa `{"svg": "fondos/taller.svg"}`; dibújalo con viewBox del tamaño del video, ya que se estira para cubrir el margen del zoom.
+
+Cada escena puede cambiar `fondo` y `primer_plano`. Usa `"primer_plano": null` para quitarlo en una escena.
+
+## Escena
+
+```json
+{
+  "narracion": "Un tractor gasta unos {200|doscientos} litros.",
+  "fondo": "campo",
+  "camara": {"zoom": [1.0, 1.06], "foco": [0.5, 0.5]},
+  "objetos": [ ... ],
+  "efectos": [ ... ],
+  "cifras": [ ... ],
+  "transicion": {"tipo": "zoom", "hacia": "dron"}
+}
+```
+
+- **`narracion`** (obligatoria): lo que dice la voz. La escena dura lo que dura la narración, más una pausa (`"pausa": 0.35`) y un mínimo (`"duracion_min": 1.6`).
+- **`{pantalla|voz}`**: `{200|doscientos}`, `{3,5 km|tres kilómetros y medio}`, `{CO₂|ce o dos}`. Úsalo con todas las cifras.
+- **`camara`**: `zoom` es `[inicio, fin]` (1 = normal; usa entre 0.95 y 1.25). `foco` es el punto al que mira, `[x, y]` o `[[x0, y0], [x1, y1]]` para desplazarse. Para continuidad con una escena que termina en `corte`, empieza con el zoom con que acabó la anterior.
+- **`transicion`** (hacia la escena siguiente):
+  - `zoom` (por defecto): entra con desenfoque hacia `"hacia": "id_objeto"` o `"foco": [x, y]`, y la escena siguiente llega desde lejos. Es la firma del estilo.
+  - `corte`: cambio instantáneo. Úsalo cuando dos escenas comparten fondo y posición, así parece la misma toma con algo nuevo.
+  - `fundido`: mezcla suave.
+  - `barrido`: paneo lateral rápido con desenfoque de movimiento.
+
+### Coordenadas
+
+`x`, `y` van de 0 a 1 sobre el ancho y el alto del video (0,0 arriba a la izquierda). `ancho` es la fracción del ancho del video; el alto sale de la proporción del SVG. En 9:16, un objeto de `"ancho": 0.8` con viewBox 900×520 mide 0.8 × 0.578 × 1080 = 500 px de alto, unas 0.26 del alto del video.
+
+Zonas en 9:16: los subtítulos ocupan y 0,10–0,20; el centro útil va de y 0,25 a 0,85. Las plataformas tapan el borde inferior (y > 0,88) y la derecha (x > 0,88).
+
+## Objetos
+
+```json
+{"id": "dron", "svg": "dibujos/dron.svg", "x": 0.5, "y": 0.42, "ancho": 0.8,
+ "entra": "bajar", "en": "dron", "dur": 0.8, "movimiento": "flotar",
+ "anima": [{"en": "tractor", "y": 0.34, "escala": 0.8, "dur": 0.8}],
+ "sale_en": "cierre", "sale": "fundido", "z": 10, "sombra": false, "desenfoque": 0,
+ "rotacion": 0, "voltear": false, "opacidad": 1}
+```
+
+| Campo | Qué hace |
+|---|---|
+| `svg` | Archivo `.svg` o código `<svg …>` en línea |
+| `id` | Nombre para que efectos y transiciones lo sigan |
+| `en` | Cuándo aparece: una palabra de la narración (`"tractor"`, `"cada hoja"`, `"agua#2"` = segunda vez) o segundos (`1.2`) |
+| `entra` | `pop`, `bajar`, `subir`, `izquierda`, `derecha`, `fundido`, `crecer`, `ninguna` (ya estaba: continuidad tras un `corte`) |
+| `dur` | Duración de la entrada (0.55 s) |
+| `movimiento` | Movimiento continuo: `flotar`, `vibrar` (motor), `balancear`, `girar`, `latir`, `ninguno` |
+| `anima` | Fotogramas clave. Cada uno cambia `x`, `y`, `rotacion` (grados, + = horario), `escala` u `opacidad` a partir de `en` durante `dur` |
+| `sale_en` / `sale` | Desaparece en esa palabra: `fundido`, `pop`, `bajar`, `subir`, `izquierda`, `derecha` |
+| `z` | Orden de capas: objetos 10+, efectos 50+, primer plano 90, cifras 95. Con `z` > 90 el objeto queda delante del follaje |
+| `sombra` | Sombra suave en el piso, bajo el objeto |
+| `desenfoque` | Píxeles de desenfoque, para dar profundidad a objetos lejanos o muy cercanos |
+
+**Tanque integrado** (recipiente de vidrio que se llena):
+```json
+{"id": "tanque", "tipo": "tanque", "x": 0.5, "y": 0.6, "ancho": 0.6, "proporcion": 0.78,
+ "color": "#3cb371", "nivel": [0.1, 0.6], "llenar_en": "agua", "dur_llenado": 2.0}
+```
+
+## Efectos (partículas)
+
+```json
+{"tipo": "rociado", "objeto": "dron", "dx": -0.11, "dy": 0.09, "ancho": 0.15, "alto": 0.28,
+ "en": "fumigar", "hasta": "litros", "densidad": 1.0, "color": "#ffffff", "z": 50}
+```
+
+| `tipo` | Para qué |
+|---|---|
+| `rociado` | Niebla fina que cae y se abre en cono (fumigar, regar, rociar) |
+| `gotas` | Gotas que caen con gravedad |
+| `chorro` | Líquido que va de (`x`, `y`) a (`x2`, `y2`); usa `grosor` (0.02) |
+| `burbujas` | Suben dentro de un área (centro `x`, `y`; tamaño `ancho` × `alto`) |
+| `humo` | Bocanadas que suben y crecen |
+| `chispas` / `confeti` | Estallido desde un punto (energía, celebrar) |
+| `brillos` | Destellos que titilan alrededor (algo nuevo, limpio, mágico) |
+
+- **Seguir un objeto:** `"objeto": "id"` más `dx`, `dy` (fracciones del ancho y alto del video, desde el centro del objeto). El desplazamiento gira y escala con el objeto. Para ubicar un punto del SVG: `dx = (px / ancho_viewbox − 0.5) × ancho_objeto` y `dy = (py / alto_viewbox − 0.5) × alto_objeto × W / H`. Ejemplo: boquilla del dron en (325, 448) de 900×520 con `ancho` 0.8 → dx = −0.11, dy = 0.094.
+- `en` / `hasta`: palabra o segundos.
+
+## Cifras
+
+```json
+{"valor": "200", "unidad": "litros", "x": 0.5, "y": 0.6, "en": "doscientos",
+ "color": "#ff7a5c", "tamano": 1.0, "contar": true, "hasta": "tractor"}
+```
+
+Una etiqueta oscura y redondeada que cuenta desde 0 hasta `valor` ("1.500", "3,5", "40%", "x10"). Usa `color` para contrastar: blanco para lo bueno y coral (`#ff7a5c`) para lo malo. Pon `en` en la palabra que dice la cifra.
+
+## Estructura que funciona (25–40 s)
+
+1. **Gancho:** el objeto entra y aparece la cifra sorprendente.
+2. **Contraste:** `corte` a la misma toma y entra el rival con su cifra.
+3. **Zoom al interior:** `zoom` hacia la pieza clave y se muestra cómo funciona por dentro (tanque, motor, circuito).
+4. **El proceso:** 1–2 escenas con la acción (verter, mezclar, girar), con `corte` entre ellas para mantener la toma.
+5. **El detalle:** `zoom` a un primer plano (boquilla, chip, raíz) con partículas.
+6. **Cierre:** `zoom` de vuelta a la escena amplia, con usos y una pregunta al público.

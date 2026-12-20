@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500">
+  <defs>
+    <linearGradient id="verde" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4cc25a"/>
+      <stop offset="0.5" stop-color="#2a9a3b"/>
+      <stop offset="1" stop-color="#1b6e2a"/>
+    </linearGradient>
+    <linearGradient id="tanque" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e3e8ec"/>
+      <stop offset="1" stop-color="#aab4bc"/>
+    </linearGradient>
+    <radialGradient id="llanta" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#3b3f44"/>
+      <stop offset="1" stop-color="#121416"/>
+    </radialGradient>
+    <radialGradient id="rin" cx="0.4" cy="0.35" r="0.65">
+      <stop offset="0" stop-color="#ffe680"/>
+      <stop offset="0.7" stop-color="#f2c21b"/>
+      <stop offset="1" stop-color="#b8890c"/>
+    </radialGradient>
+    <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7f0ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#7fb3d1" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- tanque de fumigación (atrás) -->
+  <rect x="20" y="170" width="250" height="140" rx="60" fill="url(#tanque)" stroke="#8d989f" stroke-width="4"/>
+  <rect x="40" y="186" width="210" height="16" rx="8" fill="#ffffff" opacity="0.8"/>
+  <rect x="120" y="148" width="50" height="28" rx="8" fill="#3c4348"/>
+  <rect x="60" y="300" width="20" height="40" fill="#5b646b"/>
+  <rect x="210" y="300" width="20" height="40" fill="#5b646b"/>
+  <!-- barra de aspersión -->
+  <rect x="0" y="330" width="290" height="12" rx="6" fill="#4b545b"/>
+
+  <!-- cabina -->
+  <path d="M300,90 L470,90 Q490,90 492,110 L500,260 L290,260 L292,110 Q295,90 300,90 Z" fill="url(#verde)"/>
+  <rect x="285" y="78" width="225" height="22" rx="10" fill="#1d7a2c"/>
+  <path d="M312,112 L470,112 L478,230 L310,230 Z" fill="url(#vidrio)"/>
+  <path d="M325,120 L380,120 L340,220 L318,220 Z" fill="#ffffff" opacity="0.35"/>
+  <rect x="388" y="112" width="10" height="118" fill="#1d7a2c"/>
+
+  <!-- capó -->
+  <path d="M480,200 L690,215 Q720,220 722,250 L725,330 L470,330 Z" fill="url(#verde)"/>
+  <path d="M490,212 L688,226 L690,240 L492,228 Z" fill="#ffffff" opacity="0.22"/>
+  <g fill="#14501f">
+    <rect x="600" y="250" width="90" height="8" rx="4"/>
+    <rect x="600" y="266" width="90" height="8" rx="4"/>
+    <rect x="600" y="282" width="90" height="8" rx="4"/>
+  </g>
+  <rect x="560" y="140" width="14" height="70" rx="5" fill="#2e3439"/>
+  <rect x="556" y="132" width="22" height="14" rx="4" fill="#1b1f22"/>
+  <circle cx="715" cy="240" r="10" fill="#fff6c2"/>
+
+  <!-- chasis -->
+  <rect x="280" y="300" width="450" height="40" rx="10" fill="#1f6b2b"/>
+
+  <!-- rueda trasera grande -->
+  <circle cx="370" cy="370" r="125" fill="url(#llanta)"/>
+  <g stroke="#0c0d0e" stroke-width="10" opacity="0.7">
+    <path d="M370,245 L370,262 M370,478 L370,495 M245,370 L262,370 M478,370 L495,370"/>
+    <path d="M282,282 L294,294 M446,446 L458,458 M458,282 L446,294 M294,446 L282,458"/>
+  </g>
+  <circle cx="370" cy="370" r="70" fill="url(#rin)"/>
+  <circle cx="370" cy="370" r="28" fill="#c99a12"/>
+  <g fill="#8a6a08">
+    <circle cx="370" cy="325" r="7"/><circle cx="415" cy="370" r="7"/>
+    <circle cx="370" cy="415" r="7"/><circle cx="325" cy="370" r="7"/>
+  </g>
+
+  <!-- rueda delantera -->
+  <circle cx="640" cy="405" r="88" fill="url(#llanta)"/>
+  <circle cx="640" cy="405" r="48" fill="url(#rin)"/>
+  <circle cx="640" cy="405" r="18" fill="#c99a12"/>
+</svg>

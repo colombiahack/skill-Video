@@ -1,0 +1,361 @@
+{
+  "titulo": "Así *fumiga* un dron",
+  "formato": "9:16",
+  "fondo": "campo",
+  "primer_plano": "cultivo",
+  "velocidad": 1.05,
+  "musica": "suave",
+  "escenas": [
+    {
+      "narracion": "Un dron puede fumigar una hectárea con apenas {15|quince} litros.",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      },
+      "objetos": [
+        {
+          "id": "dron",
+          "svg": "dron/dron.svg",
+          "x": 0.5,
+          "y": 0.42,
+          "ancho": 0.8,
+          "entra": "bajar",
+          "dur": 0.9
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "rociado",
+          "objeto": "dron",
+          "dx": -0.11,
+          "dy": 0.1,
+          "ancho": 0.16,
+          "alto": 0.3,
+          "en": "fumigar"
+        },
+        {
+          "tipo": "rociado",
+          "objeto": "dron",
+          "dx": 0.11,
+          "dy": 0.1,
+          "ancho": 0.16,
+          "alto": 0.3,
+          "en": "fumigar"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "15",
+          "unidad": "litros",
+          "x": 0.5,
+          "y": 0.66,
+          "en": "quince"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "narracion": "Un tractor, para el mismo trabajo, gasta unos {200|doscientos}.",
+      "camara": {
+        "zoom": [
+          1.04,
+          1.08
+        ]
+      },
+      "objetos": [
+        {
+          "id": "dron",
+          "svg": "dron/dron.svg",
+          "x": 0.5,
+          "y": 0.42,
+          "ancho": 0.8,
+          "entra": "ninguna",
+          "anima": [
+            {
+              "en": "tractor",
+              "y": 0.34,
+              "escala": 0.8,
+              "dur": 0.8
+            }
+          ]
+        },
+        {
+          "id": "tractor",
+          "svg": "dron/tractor.svg",
+          "x": 0.42,
+          "y": 0.72,
+          "ancho": 0.85,
+          "entra": "izquierda",
+          "en": "tractor",
+          "dur": 1.1,
+          "movimiento": "vibrar",
+          "z": 92
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "rociado",
+          "objeto": "dron",
+          "dx": -0.11,
+          "dy": 0.1,
+          "ancho": 0.14,
+          "alto": 0.25
+        },
+        {
+          "tipo": "rociado",
+          "objeto": "dron",
+          "dx": 0.11,
+          "dy": 0.1,
+          "ancho": 0.14,
+          "alto": 0.25
+        },
+        {
+          "tipo": "rociado",
+          "objeto": "tractor",
+          "dx": -0.3,
+          "dy": 0.08,
+          "ancho": 0.3,
+          "alto": 0.12,
+          "densidad": 1.6,
+          "z": 93
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "200",
+          "unidad": "litros",
+          "x": 0.5,
+          "y": 0.56,
+          "en": "doscientos",
+          "color": "#ff7a5c"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "dron"
+      }
+    },
+    {
+      "narracion": "El secreto está en el tanque: poca agua, con la dosis exacta.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#5fb36a"
+      },
+      "primer_plano": null,
+      "objetos": [
+        {
+          "id": "tanque",
+          "tipo": "tanque",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.6,
+          "proporcion": 0.78,
+          "color": "#3cb371",
+          "nivel": [
+            0.12,
+            0.35
+          ],
+          "llenar_en": "agua",
+          "entra": "crecer",
+          "dur": 0.6
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "burbujas",
+          "x": 0.5,
+          "y": 0.68,
+          "ancho": 0.45,
+          "alto": 0.12,
+          "en": "agua"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "narracion": "Abono, fungicida o insecticida: todo va en la misma mezcla.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#5fb36a"
+      },
+      "primer_plano": null,
+      "camara": {
+        "zoom": [
+          1.0,
+          1.05
+        ],
+        "foco": [
+          0.5,
+          0.55
+        ]
+      },
+      "objetos": [
+        {
+          "id": "tanque",
+          "tipo": "tanque",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.6,
+          "proporcion": 0.78,
+          "color": "#3cb371",
+          "nivel": [
+            0.35,
+            0.62
+          ],
+          "llenar_en": "abono",
+          "dur_llenado": 3.0,
+          "entra": "ninguna"
+        },
+        {
+          "id": "abono",
+          "svg": "dron/abono.svg",
+          "x": 0.27,
+          "y": 0.3,
+          "ancho": 0.2,
+          "entra": "bajar",
+          "en": "abono",
+          "movimiento": "ninguno",
+          "anima": [
+            {
+              "en": "abono",
+              "rotacion": 70,
+              "x": 0.3,
+              "dur": 0.6
+            }
+          ]
+        },
+        {
+          "id": "fungicida",
+          "svg": "dron/fungicida.svg",
+          "x": 0.73,
+          "y": 0.29,
+          "ancho": 0.18,
+          "entra": "bajar",
+          "en": "fungicida",
+          "movimiento": "ninguno",
+          "anima": [
+            {
+              "en": "fungicida",
+              "rotacion": -70,
+              "x": 0.7,
+              "dur": 0.6
+            }
+          ]
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "chorro",
+          "x": 0.41,
+          "y": 0.32,
+          "x2": 0.47,
+          "y2": 0.58,
+          "color": "#36b45a",
+          "en": "abono"
+        },
+        {
+          "tipo": "chorro",
+          "x": 0.59,
+          "y": 0.31,
+          "x2": 0.53,
+          "y2": 0.58,
+          "color": "#3f7fe0",
+          "en": "fungicida"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.78
+        ]
+      }
+    },
+    {
+      "narracion": "Y la suelta en gotas tan finas, que cubren cada hoja.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#5fb36a"
+      },
+      "primer_plano": null,
+      "objetos": [
+        {
+          "id": "boquilla",
+          "svg": "dron/boquilla.svg",
+          "x": 0.5,
+          "y": 0.32,
+          "ancho": 0.62,
+          "entra": "ninguna",
+          "movimiento": "vibrar"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "rociado",
+          "x": 0.5,
+          "y": 0.51,
+          "ancho": 0.7,
+          "alto": 0.5,
+          "densidad": 2.0,
+          "en": "gotas"
+        },
+        {
+          "tipo": "gotas",
+          "x": 0.5,
+          "y": 0.51,
+          "ancho": 0.5,
+          "alto": 0.45,
+          "en": "finas",
+          "color": "#c8f5d8"
+        }
+      ]
+    },
+    {
+      "narracion": "Ya se usa en arroz, café, banano y caña. ¿Lo usarías en tu finca?",
+      "camara": {
+        "zoom": [
+          1.08,
+          1.0
+        ]
+      },
+      "objetos": [
+        {
+          "id": "dron",
+          "svg": "dron/dron.svg",
+          "x": 0.5,
+          "y": 0.4,
+          "ancho": 0.7,
+          "entra": "subir",
+          "dur": 0.9,
+          "anima": [
+            {
+              "en": "usarias",
+              "escala": 1.12,
+              "dur": 0.8
+            }
+          ]
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "rociado",
+          "objeto": "dron",
+          "dx": -0.11,
+          "dy": 0.1,
+          "ancho": 0.14,
+          "alto": 0.28
+        },
+        {
+          "tipo": "rociado",
+          "objeto": "dron",
+          "dx": 0.11,
+          "dy": 0.1,
+          "ancho": 0.14,
+          "alto": 0.28
+        }
+      ]
+    }
+  ]
+}
