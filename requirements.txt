@@ -4,3 +4,5 @@ opencv-python-headless>=4.8
 imageio-ffmpeg>=0.4.9
 resvg-py>=0.2
 piper-tts>=1.2
+kokoro-onnx>=0.4
+soundfile>=0.12

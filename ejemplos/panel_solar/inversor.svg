@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560">
+  <defs>
+    <linearGradient id="caja" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#dfe5ea"/><stop offset="1" stop-color="#aab5be"/>
+    </linearGradient>
+    <linearGradient id="lado" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9aa6af"/><stop offset="1" stop-color="#6d7982"/>
+    </linearGradient>
+    <linearGradient id="pant" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14202b"/><stop offset="1" stop-color="#0a1218"/>
+    </linearGradient>
+  </defs>
+  <path d="M340,30 L380,55 L380,475 L340,500 Z" fill="url(#lado)"/>
+  <rect x="30" y="30" width="320" height="470" rx="26" fill="url(#caja)"/>
+  <rect x="44" y="42" width="16" height="430" rx="8" fill="#ffffff" opacity="0.8"/>
+  <rect x="80" y="90" width="220" height="130" rx="14" fill="url(#pant)"/>
+  <path d="M100,160 Q125,115 150,160 T200,160 T250,160 T280,150" stroke="#4dff88" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <text x="190" y="205" text-anchor="middle" font-size="26" font-weight="800" font-family="Montserrat" fill="#4dff88">AC</text>
+  <circle cx="110" cy="265" r="11" fill="#4dff88"/><circle cx="110" cy="265" r="20" fill="#4dff88" opacity="0.25"/>
+  <circle cx="150" cy="265" r="11" fill="#ffd54a"/>
+  <g fill="#9aa6af">
+    <rect x="80" y="320" width="220" height="10" rx="5"/><rect x="80" y="345" width="220" height="10" rx="5"/>
+    <rect x="80" y="370" width="220" height="10" rx="5"/><rect x="80" y="395" width="220" height="10" rx="5"/>
+  </g>
+  <rect x="110" y="500" width="34" height="50" rx="8" fill="#2a2f34"/>
+  <rect x="236" y="500" width="34" height="50" rx="8" fill="#c0392b"/>
+</svg>

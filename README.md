@@ -10,10 +10,22 @@ Skill para Claude (Claude Code, Codex o cualquier agente que lea skills y ejecut
 - **cifras animadas** en etiquetas ("200 litros"),
 - partículas (rociado, gotas, chorro, burbujas, humo, chispas, confeti, brillos),
 - **fondos con profundidad de campo** (campo, cielo, estudio, ciudad, océano, noche, interior) y follaje en primer plano con paralaje,
-- voz en español (Piper, local y gratis), música generada y efectos de sonido,
+- **voz humana en español** (Kokoro: Alex, Dora o Santa; local y gratis), música generada y efectos de sonido, audio a −14 LUFS,
 - formatos 9:16, 4:5, 1:1 y 16:9, más portadas y subtítulos `.srt`.
 
 Todo corre en tu computador y no se sube nada a ningún servidor.
+
+## Voces
+
+Tres voces humanas en español (Kokoro), locales y gratis. Elígelas con `"voz"` en el guion:
+
+| Voz | Tipo | Muestra |
+|---|---|---|
+| `em_alex` | Hombre, cálida (por defecto) | [escuchar](assets/voces/em_alex.mp3) |
+| `ef_dora` | Mujer, clara | [escuchar](assets/voces/ef_dora.mp3) |
+| `em_santa` | Hombre, grave | [escuchar](assets/voces/em_santa.mp3) |
+
+De respaldo, la skill puede usar Piper (`es_MX-claude-high`, `es_AR-daniela-high`, `es_ES-davefx-medium`) o la voz del sistema. Usa `"velocidad"` (0.6–1.6) para el ritmo; 1.05 suena ágil para shorts.
 
 ## Instalar
 
@@ -25,7 +37,7 @@ cd cortos-zoom
 python scripts/instalar.py --probar
 ```
 
-El instalador crea un entorno propio en `.venv`, instala las dependencias, descarga la voz y hace un video de prueba.
+El instalador crea un entorno propio en `.venv`, instala las dependencias, descarga la voz Kokoro (~340 MB, una sola vez) y hace un video de prueba.
 
 **Como skill de Claude Code:** copia la carpeta a `~/.claude/skills/cortos-zoom/` (o a `.claude/skills/` de tu proyecto) y pide: *"hazme un short de cómo funciona un panel solar"*.
 
@@ -45,7 +57,8 @@ El resultado queda en `videos/<titulo>/`: `video.mp4`, `portada_1..3.png`, `subt
 SKILL.md                  instrucciones para el agente
 referencias/guion.md      formato completo del guion JSON
 referencias/dibujo.md     cómo dibujar objetos en 3D suave
-ejemplos/dron.json        ejemplo completo (+ ejemplos/dron/*.svg)
+ejemplos/dron.json        ejemplo: así fumiga un dron (+ ejemplos/dron/*.svg)
+ejemplos/panel_solar.json ejemplo: así funciona un panel solar (+ ejemplos/panel_solar/*.svg)
 scripts/crear_video.py    genera el video
 scripts/instalar.py       instala dependencias y voz
 scripts/ver_svg.py        hoja de contacto de SVG

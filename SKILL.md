@@ -7,7 +7,7 @@ description: Crea videos cortos explicativos de "cómo funciona" en español, co
 
 Estilo: un objeto protagonista dibujado en 3D suave (degradados, brillos, sombra) sobre un fondo desenfocado. La cámara se acerca a una parte del objeto y "entra" a la escena siguiente sin cortes. Arriba van subtítulos que se encienden palabra por palabra, y las cifras salen en etiquetas oscuras que cuentan ("200 litros").
 
-Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill.
+Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay dos ejemplos completos: `ejemplos/dron.json` y `ejemplos/panel_solar.json`.
 
 ## 1. Preparar (solo la primera vez)
 
@@ -15,7 +15,7 @@ Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local
 python scripts/instalar.py --verificar
 ```
 
-Si dice `INCOMPLETO` o la voz aparece "sin descargar", ejecuta `python scripts/instalar.py`. Sin voz descargada, usa la voz del sistema (en Linux, `espeak-ng`) o sale sin narración. Avísale al usuario.
+Si dice `INCOMPLETO` o la voz Kokoro aparece "sin descargar", ejecuta `python scripts/instalar.py`. La voz humana es Kokoro (`em_alex` por defecto, `ef_dora` mujer, `em_santa` grave), y se descarga una vez desde GitHub (~340 MB). Si no está, usa Piper o la voz del sistema, que suena robótica. Avísale al usuario si el `RESULTADO` dice `"voz": "sistema"` o `"silencio"`.
 
 ## 2. Planear con el usuario
 
@@ -57,11 +57,11 @@ Salida en `videos/<titulo>/`: `video.mp4`, `portada_1..3.png`, `subtitulos.srt`,
 
 ## 6. Entregar
 
-Entrega el video y una portada. Di en una línea qué voz se usó y ofrece un ajuste concreto (otra escena, más zoom, acortar).
+Entrega el video y una portada. El audio sale normalizado a −14 LUFS, listo para redes. Di en una línea qué voz se usó y ofrece un ajuste concreto (otra escena, más zoom, acortar).
 
 ## Problemas comunes
 
 - **Faltan dependencias** → `python scripts/instalar.py`.
-- **Voz `silencio` o robótica** → no se descargó Piper; reintenta `instalar.py` con internet.
+- **Voz `silencio` o robótica** → no se descargó Kokoro; reintenta `instalar.py` con internet (necesita acceso a github.com).
 - **Partículas que no salen del lugar correcto** → `dx`/`dy` son relativos al centro del objeto (ver `referencias/guion.md`).
 - **Render lento** → usa `--calidad rapida` para pruebas y baja `densidad` en los efectos.

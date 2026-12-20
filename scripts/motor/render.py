@@ -283,7 +283,7 @@ class Produccion:
         self.voz = Voz(guion.get("voz"), guion.get("velocidad", 1.05), sin_voz=sin_voz, avisar=avisar)
 
     def preparar(self):
-        self.avisar(f"Voz: {self.voz.motor}" + (f" ({self.voz.nombre})" if self.voz.motor == "piper" else ""))
+        self.avisar(f"Voz: {self.voz.motor}" + (f" ({self.voz.nombre})" if self.voz.motor in ("piper", "kokoro") else ""))
         self.tomas, pistas, t = [], [], 0.0
         for i, esc in enumerate(self.g["escenas"]):
             dicho, grupos = separar(esc.get("narracion", ""))
@@ -428,7 +428,7 @@ class Produccion:
             raise RuntimeError("No se encontró ffmpeg. Ejecuta scripts/instalar.py")
         cmd = [ff, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.W}x{self.H}", "-r", str(FPS),
                "-i", "-", "-i", str(ruta_wav), "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
-               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(ruta_mp4)]
+               "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(ruta_mp4)]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         total = int(round(self.total * FPS))
         inicio, aviso = time.time(), 0

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680">
+  <defs>
+    <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbeedc"/><stop offset="1" stop-color="#d9c2a3"/>
+    </linearGradient>
+    <linearGradient id="lado" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9ad8a"/><stop offset="1" stop-color="#a88b68"/>
+    </linearGradient>
+    <linearGradient id="techo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8553d"/><stop offset="1" stop-color="#8a2f20"/>
+    </linearGradient>
+    <linearGradient id="celda" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d6fd1"/><stop offset="0.5" stop-color="#1d3f8f"/><stop offset="1" stop-color="#132c66"/>
+    </linearGradient>
+    <linearGradient id="luz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2b8"/><stop offset="1" stop-color="#ffc94a"/>
+    </linearGradient>
+    <radialGradient id="pasto" cx="0.5" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#7cc55a"/><stop offset="1" stop-color="#3f8a34"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="400" cy="640" rx="400" ry="45" fill="url(#pasto)"/>
+  <!-- costado -->
+  <path d="M560,330 L720,250 L720,560 L560,630 Z" fill="url(#lado)"/>
+  <path d="M600,380 L680,342 L680,430 L600,468 Z" fill="url(#luz)"/>
+  <!-- frente -->
+  <rect x="100" y="330" width="460" height="300" fill="url(#pared)"/>
+  <!-- techo -->
+  <path d="M70,345 L330,150 L590,345 Z" fill="#7a2a1c"/>
+  <path d="M330,150 L620,95 L760,255 L590,345 Z" fill="url(#techo)"/>
+  <path d="M60,350 L330,140 L600,350 L585,362 L330,165 L75,362 Z" fill="#6b2418"/>
+  <!-- paneles solares en el techo -->
+  <g>
+    <path d="M375,165 L585,128 L690,245 L480,290 Z" fill="#c9d1d8"/>
+    <path d="M385,170 L580,136 L678,243 L485,283 Z" fill="url(#celda)"/>
+    <g stroke="#9fb6e0" stroke-width="3" opacity="0.8">
+      <path d="M418,164 L517,277"/><path d="M451,158 L550,270"/><path d="M484,152 L583,264"/>
+      <path d="M517,147 L616,257"/><path d="M549,141 L648,250"/>
+      <path d="M408,196 L604,160"/><path d="M432,222 L628,185"/><path d="M457,251 L653,214"/>
+    </g>
+    <path d="M395,175 L470,162 L560,262 L490,276 Z" fill="#ffffff" opacity="0.18"/>
+  </g>
+  <!-- puerta y ventanas -->
+  <rect x="290" y="470" width="90" height="160" rx="10" fill="#6b3f26"/>
+  <circle cx="365" cy="555" r="6" fill="#f2c21b"/>
+  <rect x="140" y="400" width="110" height="100" rx="8" fill="url(#luz)" stroke="#ffffff" stroke-width="8"/>
+  <path d="M195,400 V500 M140,450 H250" stroke="#ffffff" stroke-width="6"/>
+  <rect x="420" y="400" width="110" height="100" rx="8" fill="url(#luz)" stroke="#ffffff" stroke-width="8"/>
+  <path d="M475,400 V500 M420,450 H530" stroke="#ffffff" stroke-width="6"/>
+  <rect x="100" y="330" width="460" height="14" fill="#000000" opacity="0.12"/>
+</svg>

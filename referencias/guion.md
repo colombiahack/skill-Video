@@ -8,7 +8,7 @@ Un guion es un JSON con opciones generales y una lista de `escenas`. Las rutas d
   "formato": "9:16",
   "fondo": "campo",
   "primer_plano": "cultivo",
-  "voz": "es_MX-claude-high",
+  "voz": "em_alex",
   "velocidad": 1.05,
   "musica": "suave",
   "subtitulos": {"y": 0.15, "tamano": 1.0},
@@ -22,7 +22,7 @@ Un guion es un JSON con opciones generales y una lista de `escenas`. Las rutas d
 | `formato` | `9:16`, `4:5`, `1:1`, `16:9` | `9:16` |
 | `fondo` | `campo`, `cielo`, `estudio`, `ciudad`, `oceano`, `noche`, `interior`, o un objeto (ver abajo) | `estudio` |
 | `primer_plano` | Follaje delante de los objetos, con paralaje: `cultivo`, `pasto`, `hojas`, o `null` | ninguno |
-| `voz` | `es_MX-claude-high`, `es_AR-daniela-high`, `es_MX-ald-medium`, `es_ES-davefx-medium`, `es_ES-sharvard-medium` | `es_MX-claude-high` |
+| `voz` | Voz humana Kokoro: `em_alex` (hombre, cálida), `ef_dora` (mujer), `em_santa` (hombre, grave). De respaldo, Piper: `es_MX-claude-high`, `es_AR-daniela-high`, `es_ES-davefx-medium` | `em_alex` |
 | `velocidad` | 0.6 a 1.6 | 1.05 |
 | `musica` | `suave`, `animada`, `electronica`, `false` | `suave` |
 | `subtitulos` | `false` para quitarlos, o `{"y": 0.15, "tamano": 1.0}` | arriba |

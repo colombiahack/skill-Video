@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b8ef0"/><stop offset="1" stop-color="#2f5fc4"/>
+    </linearGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5cd6"/><stop offset="1" stop-color="#5a3399"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f8"/><stop offset="0.5" stop-color="#b8c1c9"/><stop offset="1" stop-color="#7a858e"/>
+    </linearGradient>
+    <linearGradient id="cobre" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf9a"/><stop offset="0.5" stop-color="#d9823b"/><stop offset="1" stop-color="#8f4a17"/>
+    </linearGradient>
+    <linearGradient id="union" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- cable de salida -->
+  <rect x="780" y="58" width="120" height="22" rx="11" fill="url(#cobre)"/>
+  <!-- capa N -->
+  <rect x="40" y="90" width="780" height="165" rx="14" fill="url(#n)"/>
+  <!-- capa P -->
+  <rect x="40" y="250" width="780" height="235" rx="14" fill="url(#p)"/>
+  <!-- unión -->
+  <rect x="40" y="236" width="780" height="30" fill="url(#union)"/>
+  <!-- contacto trasero -->
+  <rect x="30" y="480" width="800" height="50" rx="12" fill="url(#metal)"/>
+  <!-- dedos metálicos superiores -->
+  <g fill="url(#metal)">
+    <rect x="95" y="62" width="40" height="34" rx="6"/><rect x="255" y="62" width="40" height="34" rx="6"/>
+    <rect x="415" y="62" width="40" height="34" rx="6"/><rect x="575" y="62" width="40" height="34" rx="6"/>
+    <rect x="735" y="62" width="40" height="34" rx="6"/>
+  </g>
+  <rect x="95" y="52" width="700" height="16" rx="8" fill="url(#metal)"/>
+  <!-- brillos -->
+  <rect x="60" y="100" width="740" height="12" rx="6" fill="#ffffff" opacity="0.3"/>
+  <rect x="60" y="262" width="740" height="10" rx="5" fill="#ffffff" opacity="0.18"/>
+  <!-- etiquetas -->
+  <circle cx="110" cy="170" r="34" fill="#ffffff" opacity="0.92"/>
+  <text x="110" y="183" text-anchor="middle" font-size="38" font-weight="800" font-family="Montserrat" fill="#2f5fc4">N</text>
+  <circle cx="110" cy="380" r="34" fill="#ffffff" opacity="0.92"/>
+  <text x="110" y="393" text-anchor="middle" font-size="38" font-weight="800" font-family="Montserrat" fill="#5a3399">P</text>
+</svg>

@@ -3,11 +3,12 @@
 
 - Crea un entorno virtual propio en <skill>/.venv (no toca tu Python del sistema).
 - Instala Pillow, NumPy, OpenCV, resvg e imageio-ffmpeg (trae su propio ffmpeg).
-- Instala Piper y descarga la voz en español (~60-110 MB, una sola vez).
+- Instala Kokoro y descarga su voz humana en español (~340 MB desde GitHub, una sola vez).
+- Piper queda como voz de respaldo (opcional).
 
 Uso:
     python instalar.py                       # instala con la voz por defecto
-    python instalar.py --voz es_AR-daniela-high
+    python instalar.py --voz es_AR-daniela-high   # además descarga esa voz de Piper
     python instalar.py --probar              # además crea un video de prueba
     python instalar.py --verificar           # solo revisa el estado
 """
@@ -22,6 +23,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 VENV = RAIZ / ".venv"
 BASE = ["pillow>=10", "numpy>=1.24", "opencv-python-headless>=4.8", "imageio-ffmpeg>=0.4.9", "resvg-py>=0.2"]
 VOZ = ["piper-tts>=1.2"]
+KOKORO = ["kokoro-onnx>=0.4", "soundfile>=0.12"]
 
 
 def py_venv():
@@ -35,7 +37,7 @@ def pip(py, paquetes):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--voz", default="es_MX-claude-high")
+    ap.add_argument("--voz", default="em_alex")
     ap.add_argument("--probar", action="store_true")
     ap.add_argument("--verificar", action="store_true")
     a = ap.parse_args()
@@ -57,11 +59,21 @@ def main():
     if not pip(py, BASE):
         sys.exit("No se pudieron instalar las librerías base. Revisa tu conexión a internet y vuelve a intentar.")
 
-    print("Instalando la voz (Piper)...")
+    print("Instalando la voz humana (Kokoro)...")
+    if pip(py, KOKORO):
+        r = subprocess.run([str(py), "-c",
+                            "import sys; sys.path.insert(0, %r)\nfrom motor.voz import descargar_kokoro\ntry:\n    descargar_kokoro()\nexcept Exception as e:\n    print('Error:', getattr(e, 'reason', e)); sys.exit(1)"
+                            % str(RAIZ / "scripts")])
+        if r.returncode != 0:
+            print("AVISO: no se pudo descargar Kokoro. Se reintentará al crear el primer video.")
+    else:
+        print("AVISO: Kokoro no se pudo instalar; se usará Piper o la voz del sistema.")
+
+    print("Instalando la voz de respaldo (Piper)...")
     voz_ok = pip(py, VOZ)
     if not voz_ok:
-        print("AVISO: Piper no se pudo instalar en este equipo. Los videos usarán la voz del sistema o saldrán sin narración.")
-    else:
+        print("AVISO: Piper no se pudo instalar en este equipo (es opcional).")
+    elif a.voz.startswith("es_"):
         r = subprocess.run([str(py), "-c",
                             "import sys; sys.path.insert(0, %r)\nfrom motor.voz import descargar_voz\ntry:\n    descargar_voz(%r)\nexcept Exception as e:\n    print('Error:', getattr(e, 'reason', e)); sys.exit(1)"
                             % (str(RAIZ / "scripts"), a.voz)])
@@ -96,9 +108,16 @@ try:
     print('  [ok] piper')
 except Exception:
     print('  [opcional] piper no instalado')
-from motor.voz import CARPETA_VOCES
-v = CARPETA_VOCES / ({voz!r} + '.onnx')
-print('  [ok] voz ' + {voz!r} if v.exists() else '  [opcional] voz ' + {voz!r} + ' sin descargar')
+from motor.voz import CARPETA_VOCES, ARCHIVOS_KOKORO
+try:
+    import kokoro_onnx; k = True
+except Exception:
+    k = False
+kf = all((CARPETA_VOCES / f).exists() for f in ARCHIVOS_KOKORO)
+print('  [ok] voz humana Kokoro' if k and kf else '  [falta] voz Kokoro ' + ('sin descargar' if k else 'no instalada'))
+if {voz!r}.startswith('es_'):
+    v = CARPETA_VOCES / ({voz!r} + '.onnx')
+    print('  [ok] voz ' + {voz!r} if v.exists() else '  [opcional] voz ' + {voz!r} + ' sin descargar')
 print('LISTO' if ok else 'INCOMPLETO')
 """
     print("\n== Verificación")

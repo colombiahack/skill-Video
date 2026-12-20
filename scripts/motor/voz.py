@@ -1,9 +1,10 @@
 """Narración en español.
 
 Orden de preferencia:
-  1. Piper (voz neuronal local y gratuita).
-  2. Voz del sistema (macOS `say`, Windows SAPI, Linux `espeak-ng`).
-  3. Sin voz: el video sale con música y subtítulos.
+  1. Kokoro (voz neuronal humana, local y gratuita): ef_dora (mujer), em_alex y em_santa (hombres).
+  2. Piper (voces es_MX-claude-high, es_AR-daniela-high, ...).
+  3. Voz del sistema (macOS `say`, Windows SAPI, Linux `espeak-ng`).
+  4. Sin voz: el video sale con música y subtítulos.
 """
 import base64
 import io
@@ -23,7 +24,10 @@ from .util import ruta_ffmpeg
 
 SR = 44100
 CARPETA_VOCES = Path(os.environ.get("CORTOS_VOCES", Path.home() / ".cortos-animados" / "voces"))
-VOZ_DEFECTO = "es_MX-claude-high"
+VOZ_DEFECTO = "em_alex"
+VOCES_KOKORO = {"em_alex": "hombre, cálida (recomendada)", "ef_dora": "mujer, clara", "em_santa": "hombre, grave"}
+URL_KOKORO = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
+ARCHIVOS_KOKORO = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
 URL_VOCES = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0"
 VOCES = {
     "es_MX-claude-high": "México, voz masculina (recomendada)",
@@ -51,6 +55,20 @@ def descargar_voz(nombre, avisar=print):
             shutil.copyfileobj(r, f)
         tmp.replace(destino)
     return CARPETA_VOCES / f"{nombre}.onnx"
+
+
+def descargar_kokoro(avisar=print):
+    CARPETA_VOCES.mkdir(parents=True, exist_ok=True)
+    for f in ARCHIVOS_KOKORO:
+        destino = CARPETA_VOCES / f
+        if destino.exists() and destino.stat().st_size > 1_000_000:
+            continue
+        avisar(f"Descargando voz Kokoro: {f} (una sola vez, ~{'310' if f.endswith('onnx') else '27'} MB)...")
+        tmp = destino.with_suffix(destino.suffix + ".part")
+        with urllib.request.urlopen(f"{URL_KOKORO}/{f}", timeout=120) as r, open(tmp, "wb") as fh:
+            shutil.copyfileobj(r, fh)
+        tmp.replace(destino)
+    return CARPETA_VOCES / ARCHIVOS_KOKORO[0], CARPETA_VOCES / ARCHIVOS_KOKORO[1]
 
 
 def _wav_a_float(datos_wav):
@@ -103,13 +121,41 @@ class Voz:
         self._piper = None
         if sin_voz:
             return
-        if self._cargar_piper():
+        es_piper = self.nombre.startswith("es_")
+        if not es_piper and self._cargar_kokoro():
+            self.motor = "kokoro"
+        elif self._cargar_piper():
             self.motor = "piper"
+        elif es_piper and self._cargar_kokoro(VOZ_DEFECTO):
+            self.motor = "kokoro"
         elif self._detectar_sistema():
             self.motor = "sistema"
         else:
             avisar("AVISO: no hay voz disponible; el video saldrá sin narración (con música y subtítulos). "
                    "Ejecuta scripts/instalar.py para instalar la voz.")
+
+    # ---------------------------------------------------------------- kokoro
+    def _cargar_kokoro(self, nombre=None):
+        try:
+            from kokoro_onnx import Kokoro
+        except Exception:
+            return False
+        try:
+            modelo, voces = descargar_kokoro(self.avisar)
+            self._kokoro = Kokoro(str(modelo), str(voces))
+        except Exception as e:
+            self.avisar(f"AVISO: no se pudo preparar la voz Kokoro: {getattr(e, 'reason', e)}")
+            return False
+        nombre = nombre or self.nombre
+        if nombre not in self._kokoro.get_voices():
+            self.avisar(f"AVISO: la voz '{nombre}' no existe; uso {VOZ_DEFECTO}.")
+            nombre = VOZ_DEFECTO
+        self.nombre = nombre
+        return True
+
+    def _kokoro_frase(self, texto):
+        a, sr = self._kokoro.create(texto, voice=self.nombre, speed=self.velocidad, lang="es")
+        return remuestrear(np.asarray(a, np.float32), sr)
 
     # ---------------------------------------------------------------- piper
     def _cargar_piper(self):
@@ -199,7 +245,12 @@ class Voz:
         if not texto or self.motor == "silencio":
             return None
         try:
-            a = self._piper_frase(texto) if self.motor == "piper" else self._sistema_frase(texto)
+            if self.motor == "kokoro":
+                a = self._kokoro_frase(texto)
+            elif self.motor == "piper":
+                a = self._piper_frase(texto)
+            else:
+                a = self._sistema_frase(texto)
         except Exception as e:
             self.avisar(f"AVISO: falló la voz ({e}); se continúa sin narración en esta frase.")
             return None

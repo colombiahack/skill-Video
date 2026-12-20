@@ -1,0 +1,446 @@
+{
+  "titulo": "Así funciona un *panel solar*",
+  "formato": "9:16",
+  "fondo": "campo",
+  "velocidad": 1.05,
+  "musica": "suave",
+  "escenas": [
+    {
+      "narracion": "En {1,5 horas|hora y media}, el sol nos manda más energía de la que todo el mundo usa en un año.",
+      "primer_plano": "pasto",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.05
+        ]
+      },
+      "objetos": [
+        {
+          "id": "sol",
+          "svg": "panel_solar/sol.svg",
+          "x": 0.25,
+          "y": 0.29,
+          "ancho": 0.38,
+          "entra": "crecer",
+          "dur": 0.8,
+          "movimiento": "girar",
+          "velocidad": 0.05
+        },
+        {
+          "id": "casa",
+          "svg": "panel_solar/casa.svg",
+          "x": 0.5,
+          "y": 0.64,
+          "ancho": 0.9,
+          "entra": "subir",
+          "dur": 0.9,
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "panel_solar/rayo.svg",
+          "x": 0.43,
+          "y": 0.43,
+          "ancho": 0.11,
+          "rotacion": -40,
+          "entra": "fundido",
+          "en": "sol",
+          "movimiento": "latir"
+        },
+        {
+          "svg": "panel_solar/rayo.svg",
+          "x": 0.52,
+          "y": 0.39,
+          "ancho": 0.11,
+          "rotacion": -48,
+          "entra": "fundido",
+          "en": "manda",
+          "movimiento": "latir"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "x": 0.646,
+          "y": 0.56,
+          "ancho": 0.14,
+          "en": "energia"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "1,5",
+          "unidad": "horas",
+          "x": 0.7,
+          "y": 0.3,
+          "en": "hora"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.646,
+          0.558
+        ]
+      }
+    },
+    {
+      "narracion": "Cada panel tiene celdas de silicio que convierten cerca del {20%|veinte por ciento} de esa luz en electricidad.",
+      "fondo": "cielo",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.07
+        ]
+      },
+      "objetos": [
+        {
+          "id": "panel",
+          "svg": "panel_solar/panel.svg",
+          "x": 0.5,
+          "y": 0.53,
+          "ancho": 0.92,
+          "entra": "ninguna",
+          "movimiento": "ninguno"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "x": 0.35,
+          "y": 0.47,
+          "ancho": 0.2,
+          "en": "silicio"
+        },
+        {
+          "tipo": "brillos",
+          "x": 0.68,
+          "y": 0.6,
+          "ancho": 0.2,
+          "en": "luz"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "20%",
+          "unidad": "de la luz",
+          "x": 0.5,
+          "y": 0.82,
+          "en": "veinte"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.29,
+          0.49
+        ]
+      }
+    },
+    {
+      "narracion": "Cuando la luz golpea una celda, saca electrones de sus átomos.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2c4fa3"
+      },
+      "objetos": [
+        {
+          "id": "celda",
+          "svg": "panel_solar/celda_corte.svg",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.92,
+          "entra": "ninguna",
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "panel_solar/rayo.svg",
+          "x": 0.3,
+          "y": 0.44,
+          "ancho": 0.1,
+          "entra": "bajar",
+          "en": "luz",
+          "dur": 0.5,
+          "movimiento": "ninguno",
+          "sale_en": "atomos",
+          "z": 30
+        },
+        {
+          "svg": "panel_solar/rayo.svg",
+          "x": 0.5,
+          "y": 0.44,
+          "ancho": 0.1,
+          "entra": "bajar",
+          "en": "golpea",
+          "dur": 0.5,
+          "movimiento": "ninguno",
+          "sale_en": "atomos",
+          "z": 30
+        },
+        {
+          "svg": "panel_solar/rayo.svg",
+          "x": 0.7,
+          "y": 0.44,
+          "ancho": 0.1,
+          "entra": "bajar",
+          "en": "una celda",
+          "dur": 0.5,
+          "movimiento": "ninguno",
+          "sale_en": "atomos",
+          "z": 30
+        },
+        {
+          "id": "e1",
+          "svg": "panel_solar/electron.svg",
+          "x": 0.3,
+          "y": 0.6,
+          "ancho": 0.1,
+          "entra": "pop",
+          "en": "saca",
+          "movimiento": "vibrar",
+          "z": 40
+        },
+        {
+          "id": "e2",
+          "svg": "panel_solar/electron.svg",
+          "x": 0.5,
+          "y": 0.63,
+          "ancho": 0.1,
+          "entra": "pop",
+          "en": "electrones",
+          "movimiento": "vibrar",
+          "z": 40
+        },
+        {
+          "id": "e3",
+          "svg": "panel_solar/electron.svg",
+          "x": 0.7,
+          "y": 0.6,
+          "ancho": 0.1,
+          "entra": "pop",
+          "en": "atomos",
+          "movimiento": "vibrar",
+          "z": 40
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "chispas",
+          "x": 0.3,
+          "y": 0.53,
+          "ancho": 0.09,
+          "en": "saca"
+        },
+        {
+          "tipo": "chispas",
+          "x": 0.5,
+          "y": 0.53,
+          "ancho": 0.09,
+          "en": "electrones"
+        },
+        {
+          "tipo": "chispas",
+          "x": 0.7,
+          "y": 0.53,
+          "ancho": 0.09,
+          "en": "atomos"
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "narracion": "Sus dos capas los empujan hacia un solo lado, y así nace la corriente.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2c4fa3"
+      },
+      "objetos": [
+        {
+          "id": "celda",
+          "svg": "panel_solar/celda_corte.svg",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.92,
+          "entra": "ninguna",
+          "movimiento": "ninguno"
+        },
+        {
+          "id": "e1",
+          "svg": "panel_solar/electron.svg",
+          "x": 0.3,
+          "y": 0.6,
+          "ancho": 0.1,
+          "entra": "ninguna",
+          "movimiento": "vibrar",
+          "z": 40,
+          "anima": [
+            {
+              "en": "empujan",
+              "y": 0.462,
+              "dur": 0.6
+            },
+            {
+              "en": "corriente",
+              "x": 1.15,
+              "dur": 1.0
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "svg": "panel_solar/electron.svg",
+          "x": 0.5,
+          "y": 0.63,
+          "ancho": 0.1,
+          "entra": "ninguna",
+          "movimiento": "vibrar",
+          "z": 40,
+          "anima": [
+            {
+              "en": "empujan",
+              "y": 0.462,
+              "dur": 0.7
+            },
+            {
+              "en": "corriente",
+              "x": 1.15,
+              "dur": 1.3
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "svg": "panel_solar/electron.svg",
+          "x": 0.7,
+          "y": 0.6,
+          "ancho": 0.1,
+          "entra": "ninguna",
+          "movimiento": "vibrar",
+          "z": 40,
+          "anima": [
+            {
+              "en": "empujan",
+              "y": 0.462,
+              "dur": 0.8
+            },
+            {
+              "en": "corriente",
+              "x": 1.15,
+              "dur": 1.6
+            }
+          ]
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "x": 0.88,
+          "y": 0.467,
+          "ancho": 0.1,
+          "en": "nace"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.92,
+          0.467
+        ]
+      }
+    },
+    {
+      "narracion": "Un inversor la adapta a los {120 voltios|ciento veinte voltios} de tu casa.",
+      "fondo": "interior",
+      "objetos": [
+        {
+          "id": "inversor",
+          "svg": "panel_solar/inversor.svg",
+          "x": 0.3,
+          "y": 0.58,
+          "ancho": 0.4,
+          "entra": "izquierda",
+          "dur": 0.7,
+          "movimiento": "ninguno",
+          "sombra": true
+        },
+        {
+          "id": "bombillo",
+          "svg": "panel_solar/bombillo.svg",
+          "x": 0.73,
+          "y": 0.43,
+          "ancho": 0.36,
+          "entra": "pop",
+          "en": "adapta",
+          "movimiento": "flotar"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "chorro",
+          "x": 0.47,
+          "y": 0.6,
+          "x2": 0.73,
+          "y2": 0.56,
+          "color": "#ffd54a",
+          "grosor": 0.008,
+          "en": "inversor"
+        },
+        {
+          "tipo": "brillos",
+          "objeto": "bombillo",
+          "ancho": 0.2,
+          "en": "adapta"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "120",
+          "unidad": "voltios",
+          "x": 0.5,
+          "y": 0.83,
+          "en": "ciento"
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "narracion": "Y lo que sobra se guarda en baterías para la noche. ¿Pondrías paneles en tu casa?",
+      "fondo": "noche",
+      "camara": {
+        "zoom": [
+          1.08,
+          1.0
+        ]
+      },
+      "objetos": [
+        {
+          "id": "casa",
+          "svg": "panel_solar/casa.svg",
+          "x": 0.44,
+          "y": 0.6,
+          "ancho": 0.9,
+          "entra": "fundido",
+          "movimiento": "ninguno"
+        },
+        {
+          "id": "bateria",
+          "svg": "panel_solar/bateria.svg",
+          "x": 0.85,
+          "y": 0.78,
+          "ancho": 0.2,
+          "entra": "pop",
+          "en": "baterias",
+          "movimiento": "latir",
+          "z": 20
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "objeto": "bateria",
+          "ancho": 0.13,
+          "en": "baterias"
+        }
+      ]
+    }
+  ]
+}
