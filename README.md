@@ -2,14 +2,19 @@
 
 <p align="center"><img src="assets/portada.jpg" width="270" alt="Ejemplo: así fumiga un dron"></p>
 
-Skill para Claude (Claude Code, Codex o cualquier agente que lea skills y ejecute comandos). Convierte un tema en un video corto de "cómo funciona", en español:
+Skill para Claude (Claude Code, Codex o cualquier agente que lea skills y ejecute comandos). Convierte un tema en un video corto explicativo en español. Tiene dos estilos: **cómo funciona** (dron, panel solar) y **¿dónde dice eso?**, un explicador de leyes y normas con documentos resaltados, sellos y personajes.
+
+Incluye:
 
 - objetos ilustrados en **3D suave** (SVG que dibuja el propio agente),
 - **cámara con zoom continuo** que entra de una escena a la siguiente sin cortes,
 - **subtítulos palabra por palabra** arriba, con la palabra actual resaltada,
 - **cifras animadas** en etiquetas ("200 litros"),
+- **documentos con resaltador** que barre la frase mientras la voz la lee, **sellos**, libros, calendarios y **personajes** configurables (agentes, ciudadanos),
 - partículas (rociado, gotas, chorro, burbujas, humo, chispas, confeti, brillos),
-- **fondos con profundidad de campo** (campo, cielo, estudio, ciudad, océano, noche, interior) y follaje en primer plano con paralaje,
+- subtítulos estilo `brillo` o `caja` (recuadro de selección en la palabra actual), viñeta de luz,
+- texto del post listo (`publicacion.txt` con descripción y hashtags),
+- **11 fondos**: con profundidad (campo, cielo, estudio, ciudad, océano, noche, interior) e ilustrados (escritorio, carretera, barrio, escenario), y follaje en primer plano con paralaje,
 - **voz humana en español** (Kokoro: Alex, Dora o Santa; local y gratis), música generada y efectos de sonido, audio a −14 LUFS,
 - formatos 9:16, 4:5, 1:1 y 16:9, más portadas y subtítulos `.srt`.
 
@@ -59,10 +64,11 @@ referencias/guion.md      formato completo del guion JSON
 referencias/dibujo.md     cómo dibujar objetos en 3D suave
 ejemplos/dron.json        ejemplo: así fumiga un dron (+ ejemplos/dron/*.svg)
 ejemplos/panel_solar.json ejemplo: así funciona un panel solar (+ ejemplos/panel_solar/*.svg)
+ejemplos/normas.json      ejemplo: ¿dónde dice que puedes viajar libre? (Constitución de Colombia, art. 24)
 scripts/crear_video.py    genera el video
 scripts/instalar.py       instala dependencias y voz
 scripts/ver_svg.py        hoja de contacto de SVG
-scripts/motor/            motor de render (fondos, capas, cámara, voz, música)
+scripts/motor/            motor de render (fondos, capas, objetos integrados, cámara, voz, música)
 fuentes/                  Montserrat (licencia OFL)
 ```
 

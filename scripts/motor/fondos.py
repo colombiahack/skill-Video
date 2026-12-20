@@ -12,7 +12,7 @@ import numpy as np
 from .lienzo import desenfocar, rasterizar
 
 MARGEN = 0.25
-FONDOS = ("campo", "cielo", "estudio", "ciudad", "oceano", "noche", "interior")
+FONDOS = ("campo", "cielo", "estudio", "ciudad", "oceano", "noche", "interior", "escritorio", "carretera", "barrio", "escenario")
 PRIMEROS_PLANOS = ("cultivo", "pasto", "hojas")
 
 
@@ -239,6 +239,110 @@ def svg_interior(rng, Hs, color=None):
     return _svg(Hs, cuerpo, defs)
 
 
+def svg_escritorio(rng, Hs, color=None):
+    """Mesa de madera vista desde arriba con luz de lámpara."""
+    c = color or "#8a5a32"
+    x0, y0, w, h = _vb(Hs)
+    defs = ('<radialGradient id="luz" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd9a0" stop-opacity="0.45"/>'
+            '<stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>')
+    cuerpo = f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="{c}"/>'
+    y = y0
+    while y < y0 + h:
+        alto = rng.uniform(110, 170)
+        tono = _mix(c, "#000000", rng.uniform(0.0, 0.2)) if rng.random() < 0.5 else _mix(c, "#ffffff", rng.uniform(0.0, 0.08))
+        cuerpo += f'<rect x="{x0}" y="{y:.0f}" width="{w}" height="{alto:.0f}" fill="{tono}"/>'
+        for _ in range(9):
+            yy = y + rng.uniform(5, alto - 5)
+            cuerpo += (f'<path d="M{x0},{yy:.0f} Q{rng.uniform(0, 500):.0f},{yy + rng.uniform(-12, 12):.0f} 500,{yy + rng.uniform(-6, 6):.0f} '
+                       f'T{x0 + w},{yy + rng.uniform(-10, 10):.0f}" stroke="{_mix(c, "#000000", 0.35)}" stroke-width="{rng.uniform(1, 3):.1f}" '
+                       f'fill="none" opacity="{rng.uniform(0.15, 0.4):.2f}"/>')
+        cuerpo += f'<rect x="{x0}" y="{y + alto - 3:.0f}" width="{w}" height="4" fill="#2a160a" opacity="0.5"/>'
+        y += alto
+    cuerpo += f'<ellipse cx="500" cy="{0.5 * Hs:.0f}" rx="800" ry="{0.6 * Hs:.0f}" fill="url(#luz)"/>'
+    return _svg(Hs, cuerpo, defs)
+
+
+def _arbolitos(rng, Hs, base, color, n=10):
+    out = ""
+    for _ in range(n):
+        x, a = rng.uniform(-250, 1250), rng.uniform(140, 260)
+        out += (f'<rect x="{x - 6:.0f}" y="{base - 40:.0f}" width="12" height="60" fill="{color}"/>'
+                f'<ellipse cx="{x:.0f}" cy="{base - a * 0.6:.0f}" rx="{a * 0.38:.0f}" ry="{a * 0.6:.0f}" fill="{color}"/>')
+    return out
+
+
+def svg_carretera(rng, Hs, color=None):
+    """Carretera de noche con árboles, ideal para retenes, viajes y tránsito."""
+    cielo = color or "#1b2a6b"
+    x0, y0, w, h = _vb(Hs)
+    hz = 0.6 * Hs
+    defs = (f'<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1e"/>'
+            f'<stop offset="0.6" stop-color="{cielo}"/><stop offset="1" stop-color="{_mix(cielo, "#ffffff", 0.15)}"/></linearGradient>'
+            '<linearGradient id="via" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d48"/>'
+            '<stop offset="1" stop-color="#22242b"/></linearGradient>')
+    cuerpo = f'<rect x="{x0}" y="{y0}" width="{w}" height="{hz - y0 + 10:.0f}" fill="url(#n)"/>'
+    for _ in range(120):
+        cuerpo += (f'<circle cx="{rng.uniform(-250, 1250):.0f}" cy="{rng.uniform(-0.25, 0.5) * Hs:.0f}" r="{rng.uniform(0.8, 2.4):.1f}" '
+                   f'fill="#ffffff" opacity="{rng.uniform(0.3, 0.9):.2f}"/>')
+    cuerpo += _cordillera(rng, Hs, hz, 0.08 * Hs, _mix(cielo, "#000000", 0.35), pasos=8)
+    cuerpo += _arbolitos(rng, Hs, hz + 5, _mix(cielo, "#000000", 0.55), 12)
+    cuerpo += f'<rect x="{x0}" y="{hz:.0f}" width="{w}" height="{0.04 * Hs:.0f}" fill="#2b3a2e"/>'
+    cuerpo += f'<rect x="{x0}" y="{hz + 0.04 * Hs:.0f}" width="{w}" height="{Hs * 1.3:.0f}" fill="url(#via)"/>'
+    cuerpo += f'<rect x="{x0}" y="{hz + 0.045 * Hs:.0f}" width="{w}" height="8" fill="#e8e8e8"/>'
+    x = x0
+    while x < 1250:
+        cuerpo += f'<rect x="{x:.0f}" y="{0.93 * Hs:.0f}" width="90" height="12" rx="3" fill="#f2c14e"/>'
+        x += 160
+    return _svg(Hs, cuerpo, defs)
+
+
+def svg_barrio(rng, Hs, color=None):
+    """Calle de ciudad con edificios de colores y vitrinas iluminadas."""
+    x0, y0, w, h = _vb(Hs)
+    acera = 0.66 * Hs
+    defs = ('<linearGradient id="vit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/>'
+            '<stop offset="1" stop-color="#ffd27a"/></linearGradient>')
+    cuerpo = f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="#1a1630"/>'
+    colores = ["#d98a2b", "#2f8f94", "#c94a5a", "#6b4fb3", "#3d7fc4", "#d46a3a"]
+    x = x0
+    k = rng.randint(0, 5)
+    while x < 1250:
+        bw = rng.uniform(230, 330)
+        c = colores[k % len(colores)]
+        k += 1
+        top = rng.uniform(-0.3, -0.05) * Hs
+        cuerpo += f'<rect x="{x:.0f}" y="{top:.0f}" width="{bw:.0f}" height="{acera - top:.0f}" fill="{_mix(c, "#000000", 0.25)}"/>'
+        for vy in np.arange(top + 60, acera - 0.17 * Hs, 120):
+            for vx in np.arange(x + 30, x + bw - 60, 85):
+                luz = rng.random() < 0.55
+                cuerpo += (f'<rect x="{vx:.0f}" y="{vy:.0f}" width="52" height="66" rx="4" '
+                           f'fill="{"#f7d58a" if luz else _mix(c, "#000000", 0.55)}" opacity="{0.9 if luz else 1}"/>')
+        cuerpo += f'<rect x="{x + 12:.0f}" y="{acera - 0.15 * Hs:.0f}" width="{bw - 24:.0f}" height="20" fill="{_mix(c, "#ffffff", 0.35)}"/>'
+        cuerpo += f'<rect x="{x + 22:.0f}" y="{acera - 0.14 * Hs:.0f}" width="{bw - 44:.0f}" height="{0.14 * Hs:.0f}" fill="url(#vit)" opacity="0.9"/>'
+        x += bw
+    cuerpo += f'<rect x="{x0}" y="{acera:.0f}" width="{w}" height="{0.04 * Hs:.0f}" fill="#9a9aa6"/>'
+    cuerpo += f'<rect x="{x0}" y="{acera + 0.04 * Hs:.0f}" width="{w}" height="{Hs:.0f}" fill="#4a4b57"/>'
+    for _ in range(30):
+        cx, cy = rng.uniform(-250, 1250), rng.uniform(acera + 0.06 * Hs, 1.2 * Hs)
+        cuerpo += f'<path d="M{cx:.0f},{cy:.0f} l{rng.uniform(20, 60):.0f},{rng.uniform(-10, 10):.0f} l{rng.uniform(10, 40):.0f},{rng.uniform(5, 20):.0f}" stroke="#3a3b45" stroke-width="3" fill="none"/>'
+    return _svg(Hs, cuerpo, defs)
+
+
+def svg_escenario(rng, Hs, color=None):
+    """Fondo institucional: cortina azul a franjas con un foco de luz (ruedas de prensa, anuncios)."""
+    c = color or "#1d4fa8"
+    x0, y0, w, h = _vb(Hs)
+    defs = ('<radialGradient id="foco" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#9cc4ff" stop-opacity="0.75"/>'
+            '<stop offset="1" stop-color="#9cc4ff" stop-opacity="0"/></radialGradient>')
+    cuerpo = f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="{_mix(c, "#000000", 0.35)}"/>'
+    x = x0
+    while x < 1250:
+        cuerpo += f'<rect x="{x:.0f}" y="{y0}" width="62" height="{h}" fill="{c}"/><rect x="{x + 62:.0f}" y="{y0}" width="6" height="{h}" fill="{_mix(c, "#ffffff", 0.25)}" opacity="0.5"/>'
+        x += 120
+    cuerpo += f'<ellipse cx="500" cy="{0.45 * Hs:.0f}" rx="420" ry="{0.4 * Hs:.0f}" fill="url(#foco)"/>'
+    return _svg(Hs, cuerpo, defs)
+
+
 # ---------------------------------------------------------------- primeros planos (capa delante de los objetos)
 def svg_primer_plano(tipo, rng, Hs):
     """Franja de follaje para la parte baja de la escena, con fondo transparente."""
@@ -263,8 +367,10 @@ def svg_primer_plano(tipo, rng, Hs):
 
 
 GENERADORES = {"campo": svg_campo, "cielo": svg_cielo, "estudio": svg_estudio, "ciudad": svg_ciudad,
-               "oceano": svg_oceano, "noche": svg_noche, "interior": svg_interior}
-DESENFOQUE = {"campo": 1.0, "cielo": 1.0, "estudio": 2.2, "ciudad": 1.2, "oceano": 1.0, "noche": 0.6, "interior": 1.5}
+               "oceano": svg_oceano, "noche": svg_noche, "interior": svg_interior, "escritorio": svg_escritorio,
+               "carretera": svg_carretera, "barrio": svg_barrio, "escenario": svg_escenario}
+DESENFOQUE = {"campo": 1.0, "cielo": 1.0, "estudio": 2.2, "ciudad": 1.2, "oceano": 1.0, "noche": 0.6, "interior": 1.5,
+              "escritorio": 0.35, "carretera": 0.3, "barrio": 0.45, "escenario": 0.6}
 
 
 def crear_fondo(spec, W, H, semilla, svg_propio=None):
@@ -288,8 +394,10 @@ def crear_fondo(spec, W, H, semilla, svg_propio=None):
         # más desenfoque arriba (lejos) que abajo (cerca)
         ys = np.linspace(-MARGEN, 1 + MARGEN, Hb)
         m = np.clip((ys - 0.42) / 0.45, 0, 1).astype(np.float32)
-        if tipo in ("estudio", "noche", "interior", "cielo", "propio"):
+        if tipo in ("estudio", "noche", "interior", "cielo", "propio", "escritorio", "escenario"):
             m[:] = 0.2
+        elif tipo in ("carretera", "barrio"):
+            m = np.clip(m + 0.5, 0, 1)
         m3 = np.repeat(m[:, None, None], 1, 0)
         rgb = (lejos * (1 - m3) + cerca * m3).astype(np.uint8)
     return rgb

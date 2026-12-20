@@ -20,12 +20,14 @@ Un guion es un JSON con opciones generales y una lista de `escenas`. Las rutas d
 |---|---|---|
 | `titulo` | Texto de portadas y nombre de la carpeta. `*palabra*` sale en amarillo. | — |
 | `formato` | `9:16`, `4:5`, `1:1`, `16:9` | `9:16` |
-| `fondo` | `campo`, `cielo`, `estudio`, `ciudad`, `oceano`, `noche`, `interior`, o un objeto (ver abajo) | `estudio` |
+| `fondo` | Con profundidad: `campo`, `cielo`, `estudio`, `ciudad`, `oceano`, `noche`, `interior`. Ilustrados nítidos: `escritorio` (mesa de madera vista desde arriba), `carretera` (vía de noche), `barrio` (calle con edificios de colores), `escenario` (cortina azul con foco, para anuncios oficiales). O un objeto (ver abajo) | `estudio` |
+| `vineta` | 0–1. Oscurece bordes y la franja de subtítulos, como luz de lámpara (0.6 va bien con `escritorio`). También por escena | 0 |
+| `descripcion`, `hashtags` | Texto del post y lista de hashtags. Se guardan en `publicacion.txt` | — |
 | `primer_plano` | Follaje delante de los objetos, con paralaje: `cultivo`, `pasto`, `hojas`, o `null` | ninguno |
 | `voz` | Voz humana Kokoro: `em_alex` (hombre, cálida), `ef_dora` (mujer), `em_santa` (hombre, grave). De respaldo, Piper: `es_MX-claude-high`, `es_AR-daniela-high`, `es_ES-davefx-medium` | `em_alex` |
 | `velocidad` | 0.6 a 1.6 | 1.05 |
 | `musica` | `suave`, `animada`, `electronica`, `false` | `suave` |
-| `subtitulos` | `false` para quitarlos, o `{"y": 0.15, "tamano": 1.0}` | arriba |
+| `subtitulos` | `false` para quitarlos, o `{"y": 0.15, "tamano": 1.0, "estilo": "brillo"}`. `estilo`: `brillo` (la palabra actual se enciende) o `caja` (recuadro azul de selección alrededor de la palabra actual) | arriba, `brillo` |
 
 **Fondo como objeto:** `{"tipo": "estudio", "color": "#5fb36a", "desenfoque": 1.0}`. `color` tiñe `estudio`, `cielo`, `oceano`, `noche`, `interior` y `ciudad`. `desenfoque` va de 0 a 2. Para un fondo propio usa `{"svg": "fondos/taller.svg"}`; dibújalo con viewBox del tamaño del video, ya que se estira para cubrir el margen del zoom.
 
@@ -90,6 +92,46 @@ Zonas en 9:16: los subtítulos ocupan y 0,10–0,20; el centro útil va de y 0,2
  "color": "#3cb371", "nivel": [0.1, 0.6], "llenar_en": "agua", "dur_llenado": 2.0}
 ```
 
+## Objetos integrados (sin dibujar)
+
+Se crean desde parámetros. Aceptan todos los campos de un objeto (`x`, `y`, `ancho`, `en`, `entra`, `anima`, `sombra`…).
+
+**Documento** (hoja con texto y resaltador sincronizado con la voz):
+```json
+{"id": "hoja", "tipo": "documento", "x": 0.5, "y": 0.58, "ancho": 0.86,
+ "encabezado": "Constitución Política de Colombia", "titulo": "Artículo 24", "subtitulo": "Libre circulación.",
+ "texto": "Todo colombiano, con las limitaciones que establezca la ley, tiene derecho a **circular libremente** …",
+ "resaltes": [{"frase": "circular libremente", "en": "circular", "dur": 1.0, "color": "amarillo"}]}
+```
+- `texto`: `**negrita**` y `\n` para separar párrafos. El alto de la hoja se ajusta al texto; fíjalo con `proporcion` (alto/ancho) y cambia la letra con `tamano_letra`.
+- `resaltes`: el marcador barre la `frase` (copiada tal cual del texto) desde la palabra `en` durante `dur`. Colores: `amarillo`, `rojo`, `verde`, `azul`, `naranja` o hex. Para que un resalte ya esté puesto en la escena siguiente (tras un `corte`), usa `"en": 0, "dur": 0.01`.
+- Opcionales: `papel`, `tinta`, `color_encabezado`.
+- **Cita textos reales.** Copia el artículo o la norma literal desde una fuente oficial; no lo resumas dentro de la hoja.
+
+**Sello** (cae y golpea la página):
+```json
+{"tipo": "sello", "texto": "54-2021", "color": "#e53935", "x": 0.68, "y": 0.78, "ancho": 0.42, "en": "resolución"}
+```
+Entra con `sello` y suena un golpe; trae `rotacion` de −10 por defecto.
+
+**Libro** (portada con título en dorado):
+```json
+{"tipo": "libro", "titulo": "Constitución Política de Colombia", "etiqueta": "Ley 769", "pie": "1991",
+ "color": "#2347a0", "color_texto": "#f7d774", "x": 0.32, "y": 0.56, "ancho": 0.42, "rotacion": -5}
+```
+
+**Calendario**: `{"tipo": "calendario", "mes": "Octubre", "valor": "2025", "color": "#e53935"}`
+
+**Persona** (personaje sencillo tipo muñeco):
+```json
+{"tipo": "persona", "ropa": "#22345e", "pantalon": "#1a2747", "piel": "#b97a4a", "cabello": "#1d1611",
+ "chaleco": "#c6f432", "texto_chaleco": "TRÁNSITO", "gorra": "#1f2f5c", "brazo": "extendido",
+ "falda": "#2c4f9e", "pelo_largo": true, "voltear": true}
+```
+- `brazo`: `abajo`, `extendido` (entrega algo) o `arriba` (saluda o levanta la mano). `voltear` la refleja para que mire al otro lado.
+- `chaleco` y `gorra` sirven para agentes, médicos o trabajadores. Varía `piel`, `ropa` y `cabello` para mostrar gente diversa.
+- Un `ancho` de 0.26–0.3 da una persona de cuerpo entero en 9:16. Con `brazo: extendido`, el `ancho` debe crecer ×1.36 para conservar la escala. La mano queda en x ≈ 0.92 del SVG (o 0.08 volteado) y y ≈ 0.37.
+
 ## Efectos (partículas)
 
 ```json
@@ -118,6 +160,19 @@ Zonas en 9:16: los subtítulos ocupan y 0,10–0,20; el centro útil va de y 0,2
 ```
 
 Una etiqueta oscura y redondeada que cuenta desde 0 hasta `valor` ("1.500", "3,5", "40%", "x10"). Usa `color` para contrastar: blanco para lo bueno y coral (`#ff7a5c`) para lo malo. Pon `en` en la palabra que dice la cifra.
+
+## Estructura: explicador de normas y trámites (25–35 s)
+
+El estilo de "¿dónde dice eso?", con `fondo: escritorio`, `vineta: 0.6` y `subtitulos.estilo: caja`:
+
+1. **Pregunta gancho** con el mito o la duda: libros de las normas que entran sobre el escritorio.
+2. **La fuente:** `zoom` hacia el libro, que se abre en un `documento` con el artículo literal; se resalta la frase clave mientras la voz la lee.
+3. **El dato duro:** `corte`, un segundo resalte (rojo si es una condición o excepción) y un `sello` con el número de la norma.
+4. **En la vida real:** `zoom` o `barrido` a una escena con `persona`s (`carretera`, `barrio`, `escenario`) que muestra el caso.
+5. **"Ojo:"** la aclaración o el error común.
+6. **Cierre para compartir:** "Compártelo con quien siempre pregunta…". Escribe también `descripcion` y `hashtags`.
+
+Verifica cada norma con una búsqueda en fuentes oficiales: número, fecha y texto exacto. Si la norma es de otro país, nómbralo.
 
 ## Estructura que funciona (25–40 s)
 

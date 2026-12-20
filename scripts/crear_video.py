@@ -24,9 +24,10 @@ if _PY.exists() and Path(sys.prefix).resolve() != _VENV.resolve() and not os.env
     sys.exit(subprocess.run([str(_PY), str(Path(__file__).resolve()), *sys.argv[1:]]).returncode)
 
 FORMATOS = ("9:16", "4:5", "1:1", "16:9")
-FONDOS = ("campo", "cielo", "estudio", "ciudad", "oceano", "noche", "interior")
+FONDOS = ("campo", "cielo", "estudio", "ciudad", "oceano", "noche", "interior", "escritorio", "carretera", "barrio", "escenario")
 PRIMEROS = ("cultivo", "pasto", "hojas")
-ENTRADAS = ("pop", "bajar", "subir", "izquierda", "derecha", "fundido", "crecer", "ninguna")
+ENTRADAS = ("pop", "bajar", "subir", "izquierda", "derecha", "fundido", "crecer", "sello", "ninguna")
+TIPOS = ("svg", "tanque", "documento", "libro", "sello", "calendario", "persona")
 MOVIMIENTOS = ("flotar", "vibrar", "balancear", "girar", "latir", "ninguno")
 EFECTOS = ("rociado", "gotas", "chorro", "burbujas", "humo", "chispas", "brillos", "confeti")
 TRANSICIONES = ("zoom", "corte", "fundido", "barrido")
@@ -67,6 +68,8 @@ def validar(g, carpeta):
         ids = set()
         for j, o in enumerate(e.get("objetos", []) or [], 1):
             ids.add(o.get("id"))
+            if o.get("tipo", "svg") not in TIPOS:
+                E.append(f"escena {i}, objeto {j}: tipo debe ser uno de {TIPOS}")
             if o.get("tipo", "svg") == "svg":
                 s = str(o.get("svg", ""))
                 if not s:

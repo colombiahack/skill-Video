@@ -183,6 +183,10 @@ class Objeto(Elemento):
                 op *= ease_out(p)
             elif e == "crecer":
                 esc *= ease_out(p)
+            elif e == "sello":
+                q = min(1.0, p / 0.45)
+                esc *= 1 + 1.3 * (1 - q) ** 2 + (0.06 * math.sin((p - 0.45) * 18) * (1 - p) if p > 0.45 else 0)
+                op *= min(1.0, p * 4)
         # salida
         if self.t_out is not None:
             q = (t - self.t_out) / 0.45
@@ -318,6 +322,154 @@ class Tanque(Objeto):
         nivel = self.niv[0] + (self.niv[1] - self.niv[0]) * p
         nivel += 0.004 * math.sin(t * 6)
         spr = self._compuesto(nivel)
+        componer(frame, spr, cam.M @ self.matriz(cam.ctx, x, y, rot, esc, spr.img), op)
+
+
+# ---------------------------------------------------------------- documento con resaltador
+COLORES_RESALTE = {"amarillo": (255, 232, 61), "rojo": (255, 138, 128), "verde": (140, 230, 150),
+                   "azul": (130, 190, 255), "naranja": (255, 183, 77)}
+
+
+class Documento(Objeto):
+    """Página con título, texto (**negrita**) y frases que se resaltan con marcador al ritmo de la voz."""
+
+    def __init__(self, d, ctx, reloj, idx):
+        d = dict(d)
+        d.setdefault("movimiento", "ninguno")
+        d.setdefault("entra", "fundido")
+        self.reloj = reloj
+        self.auto = False
+        super().__init__(d, ctx, reloj, idx)
+
+    def _preparar(self, ctx):
+        if "proporcion" not in self.d and not getattr(self, "_midiendo", False):
+            self._midiendo, self.auto = True, True
+            self.d["proporcion"] = 3.0
+            self._preparar(ctx)
+            px = int(self.ancho * ctx.W * 1.35)
+            self.d["proporcion"] = round((self._alto_texto + px * 0.06) / px, 3)
+            self._midiendo, self.auto = False, False
+        self.auto = getattr(self, "_midiendo", False)
+        from PIL import Image, ImageDraw, ImageFilter
+        from .lienzo import fuente, premultiplicar
+        d = self.d
+        px = int(self.ancho * ctx.W * 1.35)
+        self.aspecto = float(d.get("proporcion", 1.3))
+        ph = int(px * self.aspecto)
+        m = int(px * 0.03)  # margen para la sombra
+        W, H = px + 2 * m, ph + 2 * m
+        k = float(d.get("tamano_letra", 1.0))
+        papel = tuple(int(str(d.get("papel", "#fbf7ec")).lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+        tinta = tuple(int(str(d.get("tinta", "#2b2622")).lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+        # papel con sombra
+        base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sh = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(sh).rounded_rectangle((m + m // 3, m + m // 2, m + px + m // 3, m + ph + m // 2), radius=m, fill=110)
+        base.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(m * 0.6)))
+        pap = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(pap).rounded_rectangle((m, m, m + px, m + ph), radius=int(px * 0.015), fill=papel + (255,))
+        base = Image.alpha_composite(base, pap)
+        # texto
+        capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(capa)
+        mx = m + px * 0.08
+        ancho_util = px * 0.84
+        y = m + ph * 0.07 if not self.auto else m + px * 0.08
+        self.cajas = []  # (palabra_norm, x0, y0, x1, y1)
+        if d.get("encabezado"):
+            f = fuente(int(px * 0.038 * k), 800)
+            col = tuple(int(str(d.get("color_encabezado", "#2e7d4f")).lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+            dr.text((mx, y), str(d["encabezado"]).upper(), font=f, fill=col)
+            y += px * 0.07 * k
+        bloques = []
+        if d.get("titulo"):
+            bloques.append((str(d["titulo"]), int(px * 0.09 * k), 800, 1.15, px * 0.03))
+        if d.get("subtitulo"):
+            bloques.append((str(d["subtitulo"]), int(px * 0.062 * k), 800, 1.2, px * 0.035))
+        for par in str(d.get("texto", "")).split("\n"):
+            if par.strip():
+                bloques.append((par, int(px * 0.056 * k), 500, 1.42, px * 0.03))
+        for texto, size, peso, inter, despues in bloques:
+            toks = []
+            for j, parte in enumerate(re.split(r"\*\*", texto)):
+                pegado = parte[:1] and not parte[:1].isspace()
+                for n, w in enumerate(parte.split()):
+                    toks.append((w, j % 2 == 1 or peso >= 800, pegado and n == 0))
+            esp = size * 0.28
+            x = mx
+            for w, neg, pegado in toks:
+                f = fuente(size, 800 if neg else peso)
+                aw = f.getlength(w)
+                if pegado and not re.search(r"\w", w) and x > mx:
+                    x -= esp  # signo de puntuación pegado a la palabra anterior
+                if x > mx and x + aw > mx + ancho_util:
+                    x = mx
+                    y += size * inter
+                dr.text((x, y), w, font=f, fill=tinta + (255,))
+                self.cajas.append((norm(w), x - size * 0.08, y + size * 0.05, x + aw + size * 0.08, y + size * 1.22))
+                x += aw + esp
+            y += size * inter + despues
+        if not self.auto and y > m + ph * 0.97:
+            self.reloj.avisar(f"AVISO escena {self.reloj.escena + 1}: el texto del documento no cabe; "
+                              f"sube 'proporcion' o baja 'tamano_letra'.")
+        self._alto_texto = y - m
+        self.papel = premultiplicar(np.array(base))
+        self.texto = premultiplicar(np.array(capa))
+        # resaltes
+        self.resaltes = []
+        for r in d.get("resaltes", []) or []:
+            frase = [norm(w) for w in str(r.get("frase", "")).replace("**", "").split()]
+            idx = None
+            for i in range(len(self.cajas)):
+                if [c[0] for c in self.cajas[i:i + len(frase)]] == frase:
+                    idx = i
+                    break
+            if idx is None:
+                self.reloj.avisar(f"AVISO escena {self.reloj.escena + 1}: no encontré '{r.get('frase')}' en el documento.")
+                continue
+            cajas = [list(c) for c in self.cajas[idx:idx + len(frase)]]
+            for a, b in zip(cajas, cajas[1:]):
+                if abs(a[2] - b[2]) < 2:  # misma línea: cubre el espacio
+                    a[3] = b[1]
+            col = r.get("color", "amarillo")
+            col = COLORES_RESALTE.get(col) or tuple(int(str(col).lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+            self.resaltes.append(dict(cajas=cajas, t=self.reloj.t(r.get("en"), 0.5), dur=float(r.get("dur", 0.6)), color=col))
+        self.px_por_u = px / (self.ancho * ctx.W)
+        self._cache = {}
+        return Sprite(self._componer(()))
+
+    def _componer(self, progresos):
+        img = self.papel.copy()
+        rgb = img[..., :3]
+        for r, p in zip(self.resaltes, progresos):
+            if p <= 0:
+                continue
+            cajas = r["cajas"]
+            total = sum(c[3] - c[1] for c in cajas)
+            resto = total * p
+            for _, x0, y0, x1, y1 in cajas:
+                if resto <= 0:
+                    break
+                xe = x0 + min(x1 - x0, resto)
+                resto -= x1 - x0
+                a, b = int(x0), int(xe)
+                c0, c1 = int(y0), int(y1)
+                zona = rgb[c0:c1, a:b]
+                zona[:] = (zona.astype(np.uint16) * np.array(r["color"], np.uint16) // 255).astype(np.uint8)
+        mezclar_en(img, self.texto, 0, 0)
+        return img
+
+    def dibujar(self, frame, t, cam):
+        st = self.estado(t)
+        if st is None:
+            return
+        x, y, rot, esc, op = st
+        prog = tuple(round(min(1, max(0, (t - r["t"]) / r["dur"])) * 24) / 24 for r in self.resaltes)
+        if prog not in self._cache:
+            if len(self._cache) > 120:
+                self._cache.clear()
+            self._cache[prog] = Sprite(self._componer(prog))
+        spr = self._cache[prog]
         componer(frame, spr, cam.M @ self.matriz(cam.ctx, x, y, rot, esc, spr.img), op)
 
 
@@ -614,10 +766,26 @@ def mezclar_en(dst, src, x, y):
 
 # ---------------------------------------------------------------- fábrica
 def crear_elementos(esc, ctx, reloj):
+    from .integrados import GENERADORES
     objetos = []
     for i, d in enumerate(esc.get("objetos", []) or []):
         tipo = d.get("tipo", "svg")
-        objetos.append(Tanque(d, ctx, reloj, i) if tipo == "tanque" else Objeto(d, ctx, reloj, i))
+        if tipo == "tanque":
+            objetos.append(Tanque(d, ctx, reloj, i))
+        elif tipo == "documento":
+            objetos.append(Documento(d, ctx, reloj, i))
+        elif tipo in GENERADORES:
+            d2 = dict(d)
+            d2["svg"] = GENERADORES[tipo](d)
+            if tipo == "sello":
+                d2.setdefault("entra", "sello")
+                d2.setdefault("movimiento", "ninguno")
+                d2.setdefault("rotacion", -10)
+            if tipo in ("libro", "calendario"):
+                d2.setdefault("movimiento", "ninguno")
+            objetos.append(Objeto(d2, ctx, reloj, i))
+        else:
+            objetos.append(Objeto(d, ctx, reloj, i))
     efectos = [Efecto(d, ctx, reloj, i, objetos) for i, d in enumerate(esc.get("efectos", []) or [])]
     cifras = esc.get("cifras") or ([esc["cifra"]] if esc.get("cifra") else [])
     cif = [Cifra(d, ctx, reloj, i) for i, d in enumerate(cifras)]

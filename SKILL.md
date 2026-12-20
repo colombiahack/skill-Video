@@ -1,13 +1,17 @@
 ---
 name: cortos-zoom
-description: Crea videos cortos explicativos de "cómo funciona" en español, con objetos ilustrados en 3D suave, cámara con zoom continuo de una escena a otra, voz, subtítulos palabra por palabra, cifras animadas y música (MP4 vertical). Úsala cuando pidan un short, reel o TikTok explicativo en ese estilo, o "como el video del dron".
+description: Crea videos cortos explicativos en español (cómo funciona algo, o qué dice una ley o norma), con objetos ilustrados, cámara con zoom continuo, voz humana, subtítulos palabra por palabra, documentos con resaltador, sellos, personajes, cifras animadas y música (MP4 vertical). Úsala cuando pidan un short, reel o TikTok explicativo o informativo.
 ---
 
 # Cortos con zoom continuo
 
-Estilo: un objeto protagonista dibujado en 3D suave (degradados, brillos, sombra) sobre un fondo desenfocado. La cámara se acerca a una parte del objeto y "entra" a la escena siguiente sin cortes. Arriba van subtítulos que se encienden palabra por palabra, y las cifras salen en etiquetas oscuras que cuentan ("200 litros").
+Dos estilos (se pueden mezclar):
+- **Cómo funciona:** objetos en 3D suave sobre fondos con profundidad (ejemplos `dron.json` y `panel_solar.json`).
+- **¿Dónde dice eso?:** explicador de leyes, normas y trámites. Usa libros y una hoja con el artículo literal sobre un escritorio, resaltador sincronizado con la voz, sello con el número de la norma, personajes sencillos y subtítulos con caja (ejemplo `normas.json`).
 
-Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay dos ejemplos completos: `ejemplos/dron.json` y `ejemplos/panel_solar.json`.
+Estilo base: un objeto protagonista dibujado en 3D suave (degradados, brillos, sombra) sobre un fondo desenfocado. La cámara se acerca a una parte del objeto y "entra" a la escena siguiente sin cortes. Arriba van subtítulos que se encienden palabra por palabra, y las cifras salen en etiquetas oscuras que cuentan ("200 litros").
+
+Flujo: **guion → dibujos SVG → vista previa → video**. Todo corre en local y gratis. Las rutas son relativas a la carpeta de esta skill. Hay tres ejemplos completos en `ejemplos/`.
 
 ## 1. Preparar (solo la primera vez)
 
@@ -23,6 +27,8 @@ Necesitas el **tema**. Si no dice más, usa 9:16, 25–40 s, 5–7 escenas, y me
 
 Piensa el video como **un viaje de cámara**: cada escena muestra un objeto o una parte, y la transición `zoom` entra hacia el detalle que explica la escena siguiente (dron → su tanque → la boquilla → el campo).
 
+Si el tema son leyes, cifras oficiales, precios o hechos actuales, **verifícalos con una búsqueda web antes de escribir** y usa el texto literal de la norma. Di de qué país es. No inventes artículos ni números.
+
 ## 3. Escribir el guion
 
 Lee `referencias/guion.md`. Crea una carpeta de trabajo con `guion.json` y una subcarpeta para los SVG. Reglas clave:
@@ -34,7 +40,7 @@ Lee `referencias/guion.md`. Crea una carpeta de trabajo con `guion.json` y una s
 
 ## 4. Dibujar los objetos
 
-Lee `referencias/dibujo.md` y dibuja cada objeto como un SVG propio. Ese archivo explica el estilo, la paleta, las capas y la lista de verificación. Los SVG de `ejemplos/dron/` son la referencia de calidad. Revisa cada dibujo antes de seguir:
+Antes de dibujar, revisa si alcanza con los objetos integrados (`documento`, `sello`, `libro`, `calendario`, `persona`, `tanque`; ver `referencias/guion.md`). Para lo demás, lee `referencias/dibujo.md` y dibuja cada objeto como un SVG propio. Ese archivo explica el estilo, la paleta, las capas y la lista de verificación. Los SVG de `ejemplos/dron/` son la referencia de calidad. Revisa cada dibujo antes de seguir:
 
 ```bash
 python scripts/ver_svg.py carpeta/*.svg     # hoja de contacto en carpeta/_svg.png
@@ -53,11 +59,11 @@ Opciones: `--calidad rapida` (720p), `--sin-voz`, `--salida carpeta`. En un port
 
 Revisa la vista previa y corrige posiciones, tamaños, encimados y sincronías antes del render final. Los avisos `AVISO escena N: no encontré la palabra …` significan que un `en` no coincide con la narración.
 
-Salida en `videos/<titulo>/`: `video.mp4`, `portada_1..3.png`, `subtitulos.srt`, `guion.json`. La última línea es `RESULTADO {...}`.
+Salida en `videos/<titulo>/`: `video.mp4`, `portada_1..3.png`, `subtitulos.srt`, `publicacion.txt` (título, descripción y hashtags para el post), `guion.json`. La última línea es `RESULTADO {...}`.
 
 ## 6. Entregar
 
-Entrega el video y una portada. El audio sale normalizado a −14 LUFS, listo para redes. Di en una línea qué voz se usó y ofrece un ajuste concreto (otra escena, más zoom, acortar).
+Entrega el video, una portada y el texto de `publicacion.txt`. El audio sale normalizado a −14 LUFS, listo para redes. Di en una línea qué voz se usó y ofrece un ajuste concreto (otra escena, más zoom, acortar).
 
 ## Problemas comunes
 

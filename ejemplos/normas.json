@@ -1,0 +1,280 @@
+{
+  "titulo": "¿Dónde dice que puedes *viajar libre*?",
+  "formato": "9:16",
+  "fondo": "escritorio",
+  "vineta": 0.6,
+  "voz": "em_alex",
+  "velocidad": 1.05,
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "¿Dónde dice que puedes viajar libremente por Colombia? Aquí está el artículo exacto de la Constitución, y su letra pequeña. Compártelo con quien siempre pregunta: ¿y eso dónde está escrito?",
+  "hashtags": [
+    "Colombia",
+    "Constitucion",
+    "TusDerechos",
+    "Articulo24"
+  ],
+  "escenas": [
+    {
+      "narracion": "¿Dónde dice que puedes viajar libremente por Colombia? Está en la Constitución.",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.06
+        ]
+      },
+      "objetos": [
+        {
+          "id": "constitucion",
+          "tipo": "libro",
+          "titulo": "Constitución Política de Colombia",
+          "pie": "1991",
+          "color": "#2347a0",
+          "x": 0.32,
+          "y": 0.56,
+          "ancho": 0.42,
+          "rotacion": -5,
+          "entra": "bajar",
+          "dur": 0.7
+        },
+        {
+          "id": "transito",
+          "tipo": "libro",
+          "titulo": "Código Nacional de Tránsito",
+          "etiqueta": "Ley 769",
+          "pie": "2002",
+          "color": "#2f7d4a",
+          "x": 0.72,
+          "y": 0.6,
+          "ancho": 0.4,
+          "rotacion": 6,
+          "entra": "bajar",
+          "en": "viajar",
+          "dur": 0.7
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "hacia": "constitucion"
+      }
+    },
+    {
+      "narracion": "El artículo {24|veinticuatro} dice que puedes circular libremente por el territorio nacional.",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "foco": [
+          [
+            0.5,
+            0.55
+          ],
+          [
+            0.5,
+            0.6
+          ]
+        ]
+      },
+      "objetos": [
+        {
+          "id": "hoja",
+          "tipo": "documento",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.86,
+          "entra": "ninguna",
+          "encabezado": "Constitución Política de Colombia",
+          "titulo": "Artículo 24",
+          "subtitulo": "Libre circulación.",
+          "texto": "Todo colombiano, con las limitaciones que establezca la ley, tiene derecho a **circular libremente por el territorio nacional**, a entrar y salir de él, y a permanecer y residenciarse en Colombia.",
+          "resaltes": [
+            {
+              "frase": "circular libremente por el territorio nacional",
+              "en": "circular",
+              "dur": 1.0
+            }
+          ]
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "narracion": "Pero ojo: dice con las limitaciones que establezca la ley.",
+      "camara": {
+        "zoom": [
+          1.1,
+          1.14
+        ],
+        "foco": [
+          0.5,
+          0.6
+        ]
+      },
+      "objetos": [
+        {
+          "id": "hoja",
+          "tipo": "documento",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.86,
+          "entra": "ninguna",
+          "encabezado": "Constitución Política de Colombia",
+          "titulo": "Artículo 24",
+          "subtitulo": "Libre circulación.",
+          "texto": "Todo colombiano, con las limitaciones que establezca la ley, tiene derecho a **circular libremente por el territorio nacional**, a entrar y salir de él, y a permanecer y residenciarse en Colombia.",
+          "resaltes": [
+            {
+              "frase": "circular libremente por el territorio nacional",
+              "en": 0,
+              "dur": 0.01
+            },
+            {
+              "frase": "con las limitaciones que establezca la ley",
+              "en": "limitaciones",
+              "dur": 1.1,
+              "color": "rojo"
+            }
+          ]
+        },
+        {
+          "tipo": "sello",
+          "texto": "ART. 24",
+          "x": 0.66,
+          "y": 0.79,
+          "ancho": 0.42,
+          "en": "establezca",
+          "z": 40
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      },
+      "pausa": 0.9
+    },
+    {
+      "narracion": "Por eso, en un control de tránsito, te pueden pedir la licencia y el {SOAT|soat}.",
+      "fondo": "carretera",
+      "vineta": 0,
+      "objetos": [
+        {
+          "id": "agente",
+          "tipo": "persona",
+          "chaleco": "#c6f432",
+          "texto_chaleco": "TRÁNSITO",
+          "gorra": "#1f2f5c",
+          "ropa": "#22345e",
+          "pantalon": "#1a2747",
+          "x": 0.3,
+          "y": 0.66,
+          "ancho": 0.3,
+          "entra": "izquierda",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "id": "conductor",
+          "tipo": "persona",
+          "brazo": "extendido",
+          "voltear": true,
+          "ropa": "#f1f1f1",
+          "pantalon": "#35558f",
+          "x": 0.7,
+          "y": 0.66,
+          "ancho": 0.41,
+          "entra": "derecha",
+          "en": "control",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "id": "licencia",
+          "svg": "normas/licencia.svg",
+          "x": 0.52,
+          "y": 0.6,
+          "ancho": 0.2,
+          "entra": "pop",
+          "en": "licencia",
+          "rotacion": -6,
+          "z": 30,
+          "movimiento": "flotar"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "brillos",
+          "objeto": "licencia",
+          "ancho": 0.14,
+          "en": "licencia"
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "Circular es tu derecho; cumplir la ley, también. Compártelo con quien siempre pregunta: ¿y eso dónde está escrito?",
+      "fondo": "barrio",
+      "vineta": 0,
+      "camara": {
+        "zoom": [
+          1.06,
+          1.0
+        ]
+      },
+      "objetos": [
+        {
+          "tipo": "persona",
+          "ropa": "#e8843a",
+          "pantalon": "#2b3550",
+          "x": 0.2,
+          "y": 0.72,
+          "ancho": 0.26,
+          "entra": "subir",
+          "en": 0.1,
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "persona",
+          "ropa": "#2f9e6e",
+          "falda": "#2c4f9e",
+          "pelo_largo": true,
+          "x": 0.5,
+          "y": 0.71,
+          "ancho": 0.26,
+          "entra": "subir",
+          "en": "derecho",
+          "sombra": true,
+          "movimiento": "ninguno"
+        },
+        {
+          "tipo": "persona",
+          "ropa": "#d0435a",
+          "pantalon": "#26324a",
+          "brazo": "arriba",
+          "x": 0.8,
+          "y": 0.72,
+          "ancho": 0.26,
+          "entra": "subir",
+          "en": "ley",
+          "sombra": true,
+          "movimiento": "ninguno"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "confeti",
+          "x": 0.5,
+          "y": 0.35,
+          "ancho": 0.5,
+          "en": "comparte"
+        }
+      ]
+    }
+  ]
+}

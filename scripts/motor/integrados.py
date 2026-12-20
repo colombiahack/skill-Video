@@ -1,0 +1,152 @@
+"""Objetos integrados que se generan desde parámetros (sin dibujar SVG a mano):
+libro, sello, calendario y persona.
+"""
+import html
+import textwrap
+
+
+def _e(s):
+    return html.escape(str(s), quote=True)
+
+
+def _mix(c1, c2, t):
+    a = [int(c1.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    b = [int(c2.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#%02x%02x%02x" % tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+# ---------------------------------------------------------------- libro
+def libro(d):
+    c = d.get("color", "#2c4fa3")
+    titulo = str(d.get("titulo", "LIBRO")).upper()
+    letra = d.get("color_texto", "#f7d774")
+    lineas = textwrap.wrap(titulo, width=int(d.get("ancho_linea", 13))) or [""]
+    fs = 46 if len(lineas) <= 3 else 40 if len(lineas) <= 4 else 34
+    alto_txt = len(lineas) * fs * 1.12
+    y0 = 360 - alto_txt / 2 + fs * 0.8
+    txt = "".join(f'<text x="250" y="{y0 + i * fs * 1.12:.0f}" text-anchor="middle" font-size="{fs}" font-weight="800" '
+                  f'font-family="Montserrat" fill="{letra}">{_e(l)}</text>' for i, l in enumerate(lineas))
+    etiqueta = ""
+    if d.get("etiqueta"):
+        etiqueta = (f'<rect x="95" y="105" width="310" height="52" fill="#fbfbf7"/>'
+                    f'<text x="250" y="140" text-anchor="middle" font-size="21" font-weight="800" font-family="Montserrat" '
+                    f'fill="#1f2a30">{_e(str(d["etiqueta"]).upper())}</text>')
+    pie = ""
+    if d.get("pie"):
+        pie = (f'<text x="250" y="625" text-anchor="middle" font-size="26" font-weight="700" font-family="Montserrat" '
+               f'fill="{_mix(letra, "#ffffff", 0.4)}">{_e(d["pie"])}</text>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 720">
+<defs>
+<linearGradient id="tapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{_mix(c, "#ffffff", 0.18)}"/>
+<stop offset="0.6" stop-color="{c}"/><stop offset="1" stop-color="{_mix(c, "#000000", 0.35)}"/></linearGradient>
+<linearGradient id="lomo" x1="0" x2="1"><stop offset="0" stop-color="{_mix(c, "#000000", 0.5)}"/>
+<stop offset="1" stop-color="{_mix(c, "#000000", 0.2)}"/></linearGradient>
+</defs>
+<rect x="38" y="22" width="472" height="680" rx="10" fill="#efe6cf"/>
+<path d="M480,30 V694" stroke="#cdbf9c" stroke-width="3"/><path d="M492,34 V690" stroke="#cdbf9c" stroke-width="3"/>
+<rect x="10" y="10" width="470" height="690" rx="12" fill="url(#tapa)"/>
+<rect x="10" y="10" width="34" height="690" rx="10" fill="url(#lomo)"/>
+<rect x="72" y="52" width="380" height="606" rx="6" fill="none" stroke="{letra}" stroke-width="5" opacity="0.9"/>
+<rect x="84" y="64" width="356" height="582" rx="4" fill="none" stroke="{letra}" stroke-width="1.5" opacity="0.6"/>
+{etiqueta}{txt}{pie}
+<rect x="52" y="18" width="420" height="10" rx="5" fill="#ffffff" opacity="0.25"/>
+</svg>'''
+
+
+# ---------------------------------------------------------------- sello
+def sello(d):
+    t = str(d.get("texto", "APROBADO"))
+    c = d.get("color", "#e53935")
+    w = max(300, 60 + len(t) * 46)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 150">
+<rect x="8" y="8" width="{w - 16}" height="134" rx="18" fill="#ffffff" fill-opacity="0.35" stroke="{c}" stroke-width="10"/>
+<rect x="22" y="22" width="{w - 44}" height="106" rx="10" fill="none" stroke="{c}" stroke-width="3"/>
+<text x="{w / 2}" y="100" text-anchor="middle" font-size="72" font-weight="800" font-family="Montserrat" fill="{c}">{_e(t)}</text>
+</svg>'''
+
+
+# ---------------------------------------------------------------- calendario
+def calendario(d):
+    mes = str(d.get("mes", "ENERO")).upper()
+    valor = str(d.get("valor", "1"))
+    c = d.get("color", "#e53935")
+    fs = 150 if len(valor) <= 2 else 120 if len(valor) <= 4 else 90
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400">
+<defs><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{_mix(c, "#ffffff", 0.15)}"/>
+<stop offset="1" stop-color="{_mix(c, "#000000", 0.15)}"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e9ec"/></linearGradient></defs>
+<rect x="14" y="20" width="392" height="370" rx="26" fill="#000000" opacity="0.18"/>
+<rect x="10" y="10" width="392" height="370" rx="26" fill="url(#p)"/>
+<path d="M10,36 Q10,10 36,10 L376,10 Q402,10 402,36 L402,112 L10,112 Z" fill="url(#h)"/>
+<text x="206" y="82" text-anchor="middle" font-size="50" font-weight="800" font-family="Montserrat" fill="#ffffff">{_e(mes)}</text>
+<text x="206" y="{250 + fs * 0.35:.0f}" text-anchor="middle" font-size="{fs}" font-weight="800" font-family="Montserrat" fill="#1c1f22">{_e(valor)}</text>
+</svg>'''
+
+
+# ---------------------------------------------------------------- persona
+def persona(d):
+    piel = d.get("piel", "#b97a4a")
+    ropa = d.get("ropa", "#f1f1f1")
+    pantalon = d.get("pantalon", "#2f4a7a")
+    pelo = d.get("cabello", "#1d1611")
+    chaleco = d.get("chaleco")
+    gorra = d.get("gorra")
+    falda = d.get("falda")
+    brazo = d.get("brazo", "abajo")  # abajo | extendido | arriba
+    texto_chaleco = d.get("texto_chaleco", "")
+    sh, sl = _mix(piel, "#000000", 0.25), _mix(piel, "#ffffff", 0.25)
+    rs, rl = _mix(ropa, "#000000", 0.25), _mix(ropa, "#ffffff", 0.35)
+    ps = _mix(pantalon, "#000000", 0.3)
+    partes = []
+    # piernas o falda
+    if falda:
+        partes.append(f'<path d="M70,300 L150,300 L172,430 L48,430 Z" fill="{falda}"/>'
+                      f'<path d="M90,300 L80,430 M110,300 L110,430 M130,300 L140,430" stroke="{_mix(falda, "#000000", 0.3)}" stroke-width="4"/>'
+                      f'<rect x="78" y="430" width="22" height="50" rx="8" fill="{piel}"/><rect x="120" y="430" width="22" height="50" rx="8" fill="{piel}"/>')
+    else:
+        partes.append(f'<rect x="72" y="290" width="36" height="190" rx="12" fill="{pantalon}"/>'
+                      f'<rect x="112" y="290" width="36" height="190" rx="12" fill="{ps}"/>')
+    partes.append('<ellipse cx="88" cy="486" rx="28" ry="13" fill="#4a2c1a"/><ellipse cx="132" cy="486" rx="28" ry="13" fill="#3a2214"/>')
+    # brazo izquierdo (del espectador)
+    partes.append(f'<rect x="32" y="172" width="34" height="140" rx="16" fill="{rs}"/><circle cx="49" cy="318" r="18" fill="{piel}"/>')
+    # torso
+    partes.append(f'<rect x="56" y="160" width="108" height="150" rx="26" fill="url(#torso)"/>')
+    if chaleco:
+        partes.append(f'<rect x="62" y="172" width="96" height="116" rx="14" fill="{chaleco}"/>'
+                      f'<rect x="62" y="248" width="96" height="9" fill="#ffffff" opacity="0.9"/>'
+                      f'<rect x="62" y="264" width="96" height="9" fill="#ffffff" opacity="0.9"/>')
+        if texto_chaleco:
+            partes.append(f'<text x="110" y="222" text-anchor="middle" font-size="{min(26, int(150 / max(1, len(texto_chaleco))))}" font-weight="800" font-family="Montserrat" '
+                          f'fill="#1b2540">{_e(texto_chaleco)}</text>')
+    # brazo derecho
+    if brazo == "extendido":
+        partes.append(f'<rect x="150" y="172" width="120" height="32" rx="16" fill="{rs}"/><circle cx="276" cy="188" r="18" fill="{piel}"/>')
+    elif brazo == "arriba":
+        partes.append(f'<rect x="156" y="60" width="32" height="140" rx="16" fill="{rs}"/><circle cx="172" cy="56" r="18" fill="{piel}"/>')
+    else:
+        partes.append(f'<rect x="154" y="172" width="34" height="140" rx="16" fill="{rl}"/><circle cx="171" cy="318" r="18" fill="{piel}"/>')
+    # cuello y cabeza
+    partes.append(f'<rect x="96" y="140" width="28" height="26" fill="{sh}"/>')
+    partes.append(f'<circle cx="110" cy="100" r="52" fill="url(#cara)"/>')
+    partes.append('<circle cx="92" cy="100" r="5.5" fill="#1b1410"/><circle cx="128" cy="100" r="5.5" fill="#1b1410"/>'
+                  '<path d="M94,124 Q110,134 126,124" stroke="#4a2c1a" stroke-width="4" fill="none" stroke-linecap="round"/>')
+    if gorra:
+        partes.append(f'<path d="M56,78 Q60,36 110,34 Q160,36 164,78 Z" fill="{gorra}"/>'
+                      f'<path d="M56,76 L176,76 Q184,84 170,88 L56,86 Z" fill="{_mix(gorra, "#000000", 0.35)}"/>'
+                      f'<circle cx="110" cy="56" r="9" fill="{d.get("insignia", "#e6edf5")}"/>')
+    elif d.get("pelo_largo"):
+        partes.append(f'<path d="M58,100 Q56,40 110,42 Q164,40 162,100 L166,170 L140,170 Q150,110 140,70 L80,70 Q70,110 80,170 L54,170 Z" fill="{pelo}"/>')
+    else:
+        partes.append(f'<path d="M60,88 Q60,44 110,44 Q160,44 160,88 Q150,62 110,62 Q70,62 60,88 Z" fill="{pelo}"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {300 if brazo == "extendido" else 220} 510">
+<defs>
+<radialGradient id="cara" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="{sl}"/><stop offset="0.6" stop-color="{piel}"/>
+<stop offset="1" stop-color="{sh}"/></radialGradient>
+<linearGradient id="torso" x1="0" x2="1"><stop offset="0" stop-color="{rl}"/><stop offset="0.5" stop-color="{ropa}"/>
+<stop offset="1" stop-color="{rs}"/></linearGradient>
+</defs>
+{"".join(partes)}
+</svg>'''
+
+
+GENERADORES = {"libro": libro, "sello": sello, "calendario": calendario, "persona": persona}

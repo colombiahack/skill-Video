@@ -108,8 +108,8 @@ class Escena:
         self.trans_foco = self._foco_trans(tr)
         self.eventos = []
         for o in self.objetos:
-            if o.entra == "pop":
-                self.eventos.append(o.t_in)
+            if o.entra in ("pop", "sello"):
+                self.eventos.append(o.t_in + (0.2 if o.entra == "sello" else 0))
         for e in self.elementos:
             if e.__class__.__name__ == "Cifra":
                 self.eventos.append(e.t0)
@@ -173,6 +173,7 @@ class Subtitulos:
         self.activo = cfg is not False
         self.S = int(ctx.W * 0.064 * float(self.cfg.get("tamano", 1.0)) * (1.0 if ctx.H >= ctx.W else 0.8))
         self.y = float(self.cfg.get("y", 0.15 if ctx.H > ctx.W * 1.2 else 0.12))
+        self.estilo = self.cfg.get("estilo", "brillo")  # brillo | caja
         self.bloques = self._agrupar(palabras)
         self._cache = {}
 
@@ -237,10 +238,28 @@ class Subtitulos:
                     spr = self._spr(w)
                     m = S * 0.35
                     dy = (1 - ease_out(p)) * S * 0.25
+                    if self.estilo == "caja" and actual and p > 0.3:
+                        self._caja(frame, x, yc, anchos[k], S, ease_out(p))
                     M = traslacion(x - m, yc - spr.shape[0] / 2 + dy)
                     componer(frame, spr, M, op)
                     x += anchos[k] + esp
             break
+
+    def _caja(self, frame, x, yc, ancho, S, p):
+        """Recuadro azul de selección alrededor de la palabra que suena."""
+        az = (59, 130, 246)
+        pad = S * 0.14
+        x0, x1 = int(x - pad), int(x + ancho + pad)
+        y0, y1 = int(yc - S * 0.52 - pad * 0.3), int(yc + S * 0.42 + pad * 0.3)
+        g = max(2, int(S * 0.05))
+        roi = frame[max(0, y0 - 10):y1 + 10, max(0, x0 - 10):x1 + 10]
+        capa = roi.copy()
+        cv2.rectangle(capa, (x0 - max(0, x0 - 10), y0 - max(0, y0 - 10)), (x1 - max(0, x0 - 10), y1 - max(0, y0 - 10)),
+                      az, g, cv2.LINE_AA)
+        for cx, cy in ((x0, y0), (x1, y1)):
+            cv2.circle(capa, (cx - max(0, x0 - 10), cy - max(0, y0 - 10)), int(g * 1.6), (255, 255, 255), -1, cv2.LINE_AA)
+            cv2.circle(capa, (cx - max(0, x0 - 10), cy - max(0, y0 - 10)), int(g * 1.6), az, max(1, g // 2), cv2.LINE_AA)
+        roi[:] = cv2.addWeighted(roi, 1 - p, capa, p, 0)
 
     def srt(self):
         def ts(t):
@@ -329,6 +348,21 @@ class Produccion:
                 cache_p[pp] = Sprite(crear_primer_plano(pp, self.W, self.H, self.semilla))
             self.escenas.append(Escena(self.ctx, d, tm["buscar"], tm["dur"], i, cache_f[clave], cache_p.get(pp)))
         self.subs = Subtitulos(self.ctx, self.palabras, g.get("subtitulos", True))
+        self._vinetas = {}
+
+    def _vineta(self, datos):
+        """Oscurece bordes y la franja de subtítulos (luz de lámpara). 'vineta' 0-1, global o por escena."""
+        v = float(datos.get("vineta", self.g.get("vineta", 0)) or 0)
+        if v <= 0:
+            return None
+        if v not in self._vinetas:
+            ys, xs = np.mgrid[0:self.H, 0:self.W].astype(np.float32)
+            d = np.sqrt(((xs - self.W / 2) / (self.W * 0.75)) ** 2 + ((ys - self.H * 0.55) / (self.H * 0.7)) ** 2)
+            m = 1 - v * np.clip(d - 0.35, 0, 1) ** 1.4
+            arriba = 1 - v * 0.55 * np.clip(1 - ys / (self.H * 0.3), 0, 1) ** 1.5
+            m = np.clip(m * arriba, 0, 1)
+            self._vinetas[v] = cv2.merge([(m * 255).astype(np.uint8)] * 3)
+        return self._vinetas[v]
 
     # -------------------------------------------------------------- cuadro global
     def cuadro(self, gt, subtitulos=True):
@@ -349,6 +383,9 @@ class Produccion:
             e = self.escenas[k]
             t = gt - tomas[k]["t0"]
             frame = e.dibujar(t, e.camara(t))
+        vin = self._vineta(self.tomas[k]["datos"])
+        if vin is not None:
+            frame = cv2.multiply(frame, vin, scale=1 / 255)
         if subtitulos:
             self.subs.dibujar(frame, gt)
         return frame
@@ -519,6 +556,15 @@ class Produccion:
             filas.append(np.hstack(fila))
         cv2.imwrite(str(ruta), cv2.cvtColor(np.vstack(filas), cv2.COLOR_RGB2BGR))
 
+    def _publicacion(self):
+        g = self.g
+        titulo = g.get("titulo", "").replace("*", "")
+        desc = g.get("descripcion") or titulo
+        tags = g.get("hashtags") or []
+        tags = " ".join(t if t.startswith("#") else "#" + t for t in tags)
+        txt = f"{titulo}\n\n{desc}\n\n{tags}\n".replace("\n\n\n", "\n\n")
+        (self.salida / "publicacion.txt").write_text(txt, encoding="utf-8")
+
     def ejecutar(self, solo_vista_previa=False):
         self.salida.mkdir(parents=True, exist_ok=True)
         t0 = time.time()
@@ -538,6 +584,8 @@ class Produccion:
         (self.salida / "subtitulos.srt").write_text(self.subs.srt(), encoding="utf-8")
         portadas = self.portadas()
         (self.salida / "guion.json").write_text(json.dumps(self.g, ensure_ascii=False, indent=2), encoding="utf-8")
+        self._publicacion()
         self.avisar(f"Listo en {time.time() - t0:.0f}s: {mp4}")
         return dict(video=str(mp4), subtitulos=str(self.salida / "subtitulos.srt"),
+                    publicacion=str(self.salida / "publicacion.txt"),
                     portadas=[str(p) for p in portadas], duracion=round(self.total, 1), voz=self.voz.motor)
