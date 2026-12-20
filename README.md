@@ -12,7 +12,7 @@ Incluye:
 - **cifras animadas** en etiquetas ("200 litros"),
 - **atleta articulado** que hace 12 ejercicios (sentadillas, tijeras, marcha, torsión…) para rutinas,
 - **documentos con resaltador** que barre la frase mientras la voz la lee, **sellos**, libros, calendarios y **personajes** configurables (agentes, ciudadanos),
-- partículas (rociado, gotas, chorro, burbujas, humo, chispas, confeti, brillos),
+- partículas (rociado, gotas, chorro, burbujas, humo, chispas, confeti, brillos, lluvia),
 - subtítulos estilo `brillo` o `caja` (recuadro de selección en la palabra actual), viñeta de luz,
 - texto del post listo (`publicacion.txt` con descripción y hashtags),
 - **11 fondos**: con profundidad (campo, cielo, estudio, ciudad, océano, noche, interior) e ilustrados (escritorio, carretera, barrio, escenario), y follaje en primer plano con paralaje,
@@ -72,6 +72,7 @@ El resultado queda en `videos/<titulo>/`: `video.mp4`, `portada_1..3.png`, `subt
 | `ejemplos/calistenia.json` | Rutina de ejercicios |
 | `ejemplos/ataques_drones.json` | Noticia con cifras (barras verticales) |
 | `ejemplos/vitamina_c.json` | Comparativo con datos (barras horizontales) |
+| `ejemplos/lluvia_colombia.json` | Dato curioso con estadísticas (lluvia, pluviómetros) |
 
 ## Estructura
 

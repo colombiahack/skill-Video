@@ -171,6 +171,7 @@ Entra con `sello` y suena un golpe; trae `rotacion` de −10 por defecto.
 | `humo` | Bocanadas que suben y crecen |
 | `chispas` / `confeti` | Estallido desde un punto (energía, celebrar) |
 | `brillos` | Destellos que titilan alrededor (algo nuevo, limpio, mágico) |
+| `lluvia` | Trazos de lluvia que caen en un rectángulo (centro `x`, `y`; tamaño `ancho` × `alto`). Con `"objeto": "nube"` llueve desde la nube que se mueve; con `z` > 90 cae delante de todo |
 
 - **Seguir un objeto:** `"objeto": "id"` más `dx`, `dy` (fracciones del ancho y alto del video, desde el centro del objeto). El desplazamiento gira y escala con el objeto. Para ubicar un punto del SVG: `dx = (px / ancho_viewbox − 0.5) × ancho_objeto` y `dy = (py / alto_viewbox − 0.5) × alto_objeto × W / H`. Ejemplo: boquilla del dron en (325, 448) de 900×520 con `ancho` 0.8 → dx = −0.11, dy = 0.094.
 - `en` / `hasta`: palabra o segundos.

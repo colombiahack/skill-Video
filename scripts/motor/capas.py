@@ -551,7 +551,7 @@ class Efecto(Elemento):
         self.x2, self.y2 = float(d.get("x2", self.x)), float(d.get("y2", self.y + self.alto))
         self.color = _hex(d.get("color", {"rociado": "#ffffff", "gotas": "#7fd3ff", "chorro": "#3cb371",
                                           "burbujas": "#ffffff", "chispas": "#ffd54a", "humo": "#c8c8c8",
-                                          "brillos": "#ffffff", "confeti": "#ff6b6b"}.get(self.tipo, "#ffffff")))
+                                          "brillos": "#ffffff", "confeti": "#ff6b6b", "lluvia": "#d6ecff"}.get(self.tipo, "#ffffff")))
         self.t0 = reloj.t(d.get("en"), 0.0)
         self.t1 = reloj.t(d.get("hasta"), 1e9) if d.get("hasta") is not None else 1e9
         self.dens = float(d.get("densidad", 1.0))
@@ -651,6 +651,9 @@ class Efecto(Elemento):
         elif tipo == "chorro":
             self._chorro(frame, tl, fin, o, cam)
             return
+        elif tipo == "lluvia":
+            self._lluvia(frame, tl, fin, o, cam)
+            return
         else:
             return
         n = len(pts)
@@ -692,6 +695,40 @@ class Efecto(Elemento):
         color = np.array(self.color, np.uint16)
         a = capa[..., None].astype(np.uint16)
         roi[:] = ((roi.astype(np.uint16) * (255 - a) + color * a + 127) // 255).astype(np.uint8)
+
+    def _lluvia(self, frame, tl, fin, o, cam):
+        """Gotas en trazo inclinado que caen en un rectángulo (centro x, y; tamaño ancho × alto)."""
+        ctx = cam.ctx
+        W, H = ctx.W, ctx.H
+        n = int(160 * self.dens)
+        r = self.semilla
+        if len(r) < n:
+            r = np.random.default_rng(7).random((n, 6))
+        vel = 1.6  # recorridos por segundo
+        fade = min(1.0, tl / 0.4) * (1 - min(1.0, max(0.0, (tl - fin) / 0.5)))
+        if fade <= 0:
+            return
+        p = (tl * vel * (0.8 + 0.4 * r[:n, 2]) + r[:n, 1]) % 1.0
+        x = o[0] + (r[:n, 0] - 0.5) * self.ancho - p * 0.04
+        y = o[1] - self.alto / 2 + p * self.alto
+        largo = 0.035 * (0.6 + 0.8 * r[:n, 3])
+        P0 = np.c_[x * W, y * H, np.ones(n)] @ cam.M.T
+        P1 = np.c_[(x + largo * 0.25) * W, (y - largo) * H, np.ones(n)] @ cam.M.T
+        x0 = max(0, int(min(P0[:, 0].min(), P1[:, 0].min())) - 4)
+        y0 = max(0, int(min(P0[:, 1].min(), P1[:, 1].min())) - 4)
+        x1 = min(W, int(max(P0[:, 0].max(), P1[:, 0].max())) + 4)
+        y1 = min(H, int(max(P0[:, 1].max(), P1[:, 1].max())) + 4)
+        if x1 <= x0 or y1 <= y0:
+            return
+        capa = np.zeros((y1 - y0, x1 - x0), np.uint8)
+        g = max(1, int(2.2 * W / 1080 * cam.s))
+        for a, b, rr in zip(P0, P1, r[:n, 4]):
+            cv2.line(capa, (int(a[0] - x0), int(a[1] - y0)), (int(b[0] - x0), int(b[1] - y0)),
+                     int(255 * fade * (0.35 + 0.4 * rr)), g, cv2.LINE_AA)
+        roi = frame[y0:y1, x0:x1]
+        al = capa[..., None].astype(np.uint16)
+        col = np.array(self.color, np.uint16)
+        roi[:] = ((roi.astype(np.uint16) * (255 - al) + col * al + 127) // 255).astype(np.uint8)
 
     def _chorro(self, frame, tl, fin, o, cam):
         ctx = cam.ctx

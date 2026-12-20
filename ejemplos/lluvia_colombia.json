@@ -1,0 +1,526 @@
+{
+  "titulo": "Donde *más llueve* en Colombia",
+  "formato": "9:16",
+  "fondo": {
+    "tipo": "noche",
+    "color": "#2b3a4f"
+  },
+  "vineta": 0.45,
+  "voz": "em_alex",
+  "velocidad": 1.08,
+  "musica": "suave",
+  "subtitulos": {
+    "estilo": "caja"
+  },
+  "descripcion": "¿Dónde llueve más en Colombia? En Lloró, Chocó, caen en promedio unos 13.000 mm al año, uno de los registros más altos del planeta. Le siguen López de Micay (Cauca), Tutunendo y Quibdó. El promedio del país es de 3.240 mm, mientras en la alta Guajira cae menos de 500 mm. Recuerda: 1 mm de lluvia = 1 litro por metro cuadrado. ¿Cuánto llueve donde vives?",
+  "hashtags": [
+    "Colombia",
+    "Lluvia",
+    "Choco",
+    "Lloro",
+    "Clima",
+    "SabiasQue"
+  ],
+  "escenas": [
+    {
+      "narracion": "¿Sabías que en Colombia hay un pueblo donde caen unos {13.000|trece mil} milímetros de lluvia al año?",
+      "camara": {
+        "zoom": [
+          1.0,
+          1.06
+        ]
+      },
+      "objetos": [
+        {
+          "id": "nube",
+          "svg": "lluvia_colombia/nube.svg",
+          "x": 0.5,
+          "y": 0.33,
+          "ancho": 0.78,
+          "movimiento": "flotar",
+          "entra": "bajar",
+          "dur": 0.9
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "lluvia",
+          "x": 0.5,
+          "y": 0.65,
+          "ancho": 0.9,
+          "alto": 0.6,
+          "densidad": 1.6,
+          "z": 60,
+          "en": 0.6
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "13.000",
+          "unidad": "mm al año",
+          "x": 0.5,
+          "y": 0.72,
+          "en": "trece"
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.6
+        ]
+      }
+    },
+    {
+      "narracion": "Es Lloró, en el Chocó, uno de los lugares más lluviosos del planeta.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#2f6b3a"
+      },
+      "vineta": 0.4,
+      "primer_plano": "hojas",
+      "objetos": [
+        {
+          "svg": "lluvia_colombia/pin.svg",
+          "x": 0.5,
+          "y": 0.42,
+          "ancho": 0.26,
+          "entra": "bajar",
+          "en": "lloro",
+          "dur": 0.6,
+          "movimiento": "flotar",
+          "z": 20
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "lluvia",
+          "x": 0.5,
+          "y": 0.5,
+          "ancho": 1.3,
+          "alto": 1.1,
+          "densidad": 2.2,
+          "z": 95
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "Lloró",
+          "unidad": "Chocó",
+          "x": 0.5,
+          "y": 0.6,
+          "en": "lloro",
+          "contar": false
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "Para entenderlo: un milímetro es un litro de agua por cada metro cuadrado. Allí caen unos trece mil litros por metro cuadrado al año.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#2b3a4f"
+      },
+      "objetos": [
+        {
+          "id": "pluv",
+          "tipo": "tanque",
+          "x": 0.5,
+          "y": 0.58,
+          "ancho": 0.5,
+          "proporcion": 1.1,
+          "color": "#3d8bfd",
+          "nivel": [
+            0.05,
+            0.9
+          ],
+          "llenar_en": "caen",
+          "dur_llenado": 2.5,
+          "entra": "crecer"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "lluvia",
+          "x": 0.5,
+          "y": 0.42,
+          "ancho": 0.45,
+          "alto": 0.3,
+          "densidad": 0.8,
+          "en": 0.3
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "1 mm",
+          "unidad": "= 1 litro por m²",
+          "x": 0.5,
+          "y": 0.27,
+          "en": "milimetro",
+          "contar": false,
+          "tamano": 0.8
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "narracion": "Le siguen López de Micay, en el Cauca, Tutunendo, y Quibdó, la capital del Chocó, con más de {8.000|ocho mil}.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#2b3a4f"
+      },
+      "objetos": [
+        {
+          "svg": "lluvia_colombia/barra_lloro.svg",
+          "x": 0.17,
+          "y": 0.64162109375,
+          "ancho": 0.17,
+          "entra": "subir",
+          "en": 0.2,
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "lluvia_colombia/barra_lopez.svg",
+          "x": 0.39,
+          "y": 0.65357421875,
+          "ancho": 0.17,
+          "entra": "subir",
+          "en": "lopez",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "lluvia_colombia/barra_tutunendo.svg",
+          "x": 0.61,
+          "y": 0.66552734375,
+          "ancho": 0.17,
+          "entra": "subir",
+          "en": "tutunendo",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        },
+        {
+          "svg": "lluvia_colombia/barra_quibdo.svg",
+          "x": 0.8300000000000001,
+          "y": 0.70138671875,
+          "ancho": 0.17,
+          "entra": "subir",
+          "en": "quibdo",
+          "dur": 0.6,
+          "movimiento": "ninguno"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "13.000",
+          "x": 0.17,
+          "y": 0.4532421875,
+          "en": 0.5,
+          "tamano": 0.42,
+          "contar": false,
+          "color": "#ffd54a"
+        },
+        {
+          "valor": "Lloró",
+          "x": 0.17,
+          "y": 0.835,
+          "en": 0.2,
+          "tamano": 0.32,
+          "contar": false
+        },
+        {
+          "valor": "12.000+",
+          "x": 0.39,
+          "y": 0.4771484375,
+          "en": "lopez+0.3",
+          "tamano": 0.42,
+          "contar": false,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "López de Micay",
+          "x": 0.39,
+          "y": 0.875,
+          "en": "lopez",
+          "tamano": 0.32,
+          "contar": false
+        },
+        {
+          "valor": "11.000",
+          "x": 0.61,
+          "y": 0.5010546874999999,
+          "en": "tutunendo+0.3",
+          "tamano": 0.42,
+          "contar": false,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "Tutunendo",
+          "x": 0.61,
+          "y": 0.835,
+          "en": "tutunendo",
+          "tamano": 0.32,
+          "contar": false
+        },
+        {
+          "valor": "8.000",
+          "x": 0.8300000000000001,
+          "y": 0.5727734375,
+          "en": "quibdo+0.3",
+          "tamano": 0.42,
+          "contar": false,
+          "color": "#ffffff"
+        },
+        {
+          "valor": "Quibdó",
+          "x": 0.8300000000000001,
+          "y": 0.875,
+          "en": "quibdo",
+          "tamano": 0.32,
+          "contar": false
+        },
+        {
+          "valor": "mm de lluvia al año",
+          "x": 0.5,
+          "y": 0.25,
+          "en": 0.1,
+          "contar": false,
+          "tamano": 0.45
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "El promedio de Colombia es de {3.240|tres mil doscientos cuarenta} milímetros. Y en partes de Cundinamarca caen entre {500|quinientos} y {1.000|mil}.",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#2b3a4f"
+      },
+      "objetos": [
+        {
+          "tipo": "tanque",
+          "x": 0.2,
+          "y": 0.6,
+          "ancho": 0.27,
+          "proporcion": 1.4,
+          "color": "#3d8bfd",
+          "nivel": [
+            0.0,
+            0.88
+          ],
+          "llenar_en": 0.2,
+          "dur_llenado": 1.4,
+          "entra": "subir"
+        },
+        {
+          "tipo": "tanque",
+          "x": 0.5,
+          "y": 0.6,
+          "ancho": 0.27,
+          "proporcion": 1.4,
+          "color": "#5fb0ff",
+          "nivel": [
+            0.0,
+            0.22
+          ],
+          "llenar_en": "promedio",
+          "dur_llenado": 1.2,
+          "entra": "subir",
+          "en": "promedio"
+        },
+        {
+          "tipo": "tanque",
+          "x": 0.8,
+          "y": 0.6,
+          "ancho": 0.27,
+          "proporcion": 1.4,
+          "color": "#9cd0ff",
+          "nivel": [
+            0.0,
+            0.07
+          ],
+          "llenar_en": "cundinamarca",
+          "dur_llenado": 1.0,
+          "entra": "subir",
+          "en": "cundinamarca"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "Lloró",
+          "x": 0.2,
+          "y": 0.84,
+          "en": 0.2,
+          "contar": false,
+          "tamano": 0.45
+        },
+        {
+          "valor": "3.240",
+          "unidad": "Colombia",
+          "x": 0.5,
+          "y": 0.84,
+          "en": "tres mil",
+          "tamano": 0.5
+        },
+        {
+          "valor": "≤1.000",
+          "unidad": "Cundinamarca",
+          "x": 0.8,
+          "y": 0.84,
+          "en": "mil",
+          "contar": false,
+          "tamano": 0.45
+        }
+      ],
+      "transicion": "barrido"
+    },
+    {
+      "narracion": "En cambio, en la alta Guajira llueve menos de {500|quinientos} milímetros al año. Lloró recibe más de veintiséis veces esa lluvia.",
+      "fondo": {
+        "tipo": "estudio",
+        "color": "#d99a55"
+      },
+      "vineta": 0.45,
+      "objetos": [
+        {
+          "svg": "lluvia_colombia/sol.svg",
+          "x": 0.5,
+          "y": 0.45,
+          "ancho": 0.6,
+          "entra": "crecer",
+          "movimiento": "girar",
+          "velocidad": 0.05
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "<500",
+          "unidad": "mm · alta Guajira",
+          "x": 0.5,
+          "y": 0.72,
+          "en": "quinientos",
+          "contar": false
+        },
+        {
+          "valor": "x26",
+          "unidad": "más en Lloró",
+          "x": 0.5,
+          "y": 0.82,
+          "en": "veintiseis",
+          "contar": false,
+          "color": "#3d8bfd",
+          "tamano": 0.8
+        }
+      ],
+      "transicion": {
+        "tipo": "zoom",
+        "foco": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "narracion": "¿Por qué? La humedad del Pacífico choca contra la cordillera Occidental, sube, se enfría y cae como lluvia casi todo el año.",
+      "fondo": "cielo",
+      "vineta": 0.35,
+      "objetos": [
+        {
+          "svg": "lluvia_colombia/cordillera.svg",
+          "x": 0.62,
+          "y": 0.78,
+          "ancho": 1.0,
+          "entra": "subir",
+          "movimiento": "ninguno"
+        },
+        {
+          "id": "nube",
+          "svg": "lluvia_colombia/nube.svg",
+          "x": 0.1,
+          "y": 0.5,
+          "ancho": 0.5,
+          "movimiento": "flotar",
+          "entra": "izquierda",
+          "anima": [
+            {
+              "en": "choca",
+              "x": 0.55,
+              "y": 0.36,
+              "dur": 1.6
+            }
+          ]
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "lluvia",
+          "objeto": "nube",
+          "dx": 0,
+          "dy": 0.17,
+          "ancho": 0.4,
+          "alto": 0.25,
+          "densidad": 1.2,
+          "en": "cae"
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "Pacífico",
+          "x": 0.18,
+          "y": 0.68,
+          "en": "pacifico",
+          "contar": false,
+          "tamano": 0.4
+        },
+        {
+          "valor": "Cordillera Occidental",
+          "x": 0.6,
+          "y": 0.92,
+          "en": "cordillera",
+          "contar": false,
+          "tamano": 0.36
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "narracion": "Y con unos {3.240|tres mil doscientos cuarenta} milímetros al año, Colombia figura como el país más lluvioso del mundo. ¿Cuánto llueve donde vives?",
+      "fondo": {
+        "tipo": "noche",
+        "color": "#2b3a4f"
+      },
+      "objetos": [
+        {
+          "svg": "lluvia_colombia/paraguas.svg",
+          "x": 0.5,
+          "y": 0.55,
+          "ancho": 0.6,
+          "entra": "pop",
+          "movimiento": "balancear"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "lluvia",
+          "x": 0.5,
+          "y": 0.35,
+          "ancho": 1.1,
+          "alto": 0.6,
+          "densidad": 1.8
+        }
+      ],
+      "cifras": [
+        {
+          "valor": "#1",
+          "unidad": "país más lluvioso",
+          "x": 0.5,
+          "y": 0.85,
+          "en": "pais",
+          "contar": false,
+          "color": "#ffd54a"
+        }
+      ]
+    }
+  ]
+}

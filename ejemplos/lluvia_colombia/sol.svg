@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.3" stop-color="#fff3b0" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#ffd54a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd54a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nucleo" cx="0.4" cy="0.35" r="0.65">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset="0.45" stop-color="#ffd84d"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="198" fill="url(#halo)"/>
+  <g fill="#ffcf3a" opacity="0.9">
+    <path d="M200,20 L214,80 L186,80 Z"/><path d="M200,380 L186,320 L214,320 Z"/>
+    <path d="M20,200 L80,186 L80,214 Z"/><path d="M380,200 L320,214 L320,186 Z"/>
+    <path d="M73,73 L123,106 L106,123 Z"/><path d="M327,327 L277,294 L294,277 Z"/>
+    <path d="M327,73 L294,123 L277,106 Z"/><path d="M73,327 L106,277 L123,294 Z"/>
+  </g>
+  <circle cx="200" cy="200" r="92" fill="url(#nucleo)"/>
+  <ellipse cx="172" cy="165" rx="38" ry="22" fill="#ffffff" opacity="0.45"/>
+</svg>

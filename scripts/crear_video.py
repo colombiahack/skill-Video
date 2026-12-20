@@ -29,7 +29,7 @@ PRIMEROS = ("cultivo", "pasto", "hojas")
 ENTRADAS = ("pop", "bajar", "subir", "izquierda", "derecha", "fundido", "crecer", "sello", "ninguna")
 TIPOS = ("svg", "tanque", "documento", "libro", "sello", "calendario", "persona", "moneda", "billete", "atleta", "fruta")
 MOVIMIENTOS = ("flotar", "vibrar", "balancear", "girar", "latir", "ninguno")
-EFECTOS = ("rociado", "gotas", "chorro", "burbujas", "humo", "chispas", "brillos", "confeti")
+EFECTOS = ("rociado", "gotas", "chorro", "burbujas", "humo", "chispas", "brillos", "confeti", "lluvia")
 TRANSICIONES = ("zoom", "corte", "fundido", "barrido")
 
 
